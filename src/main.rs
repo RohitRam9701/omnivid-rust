@@ -186,7 +186,7 @@ async fn resolve_provider_config(s:&AppState,headers:&HeaderMap,profile_id:Optio
  }
  Ok(aggregator::ProviderConfig{keys,disabled_providers:disabled})
 }
-#[derive(Deserialize,Default)]#[serde(rename_all="camelCase")]struct TestConnectionBody{provider_id:Option<String>,#[serde(default)]keys:HashMap<String,String>}
+#[derive(Deserialize,Default)]#[serde(rename_all="camelCase")]struct TestConnectionBody{provider_id:Option<String>,profile_id:Option<Uuid>,#[serde(default)]keys:HashMap<String,String>}
 #[derive(Deserialize,Default)]#[serde(rename_all="camelCase")]struct ProviderSettingsBody{#[serde(default)]credentials:HashMap<String,String>,disabled:Option<bool>,clear_credentials:Option<bool>}
 async fn get_profile_providers(State(s):State<Arc<AppState>>,headers:HeaderMap,Path(id):Path<Uuid>)->axum::response::Response{
  let(pool,_)=match section_access(&s,&headers,id).await{Ok(v)=>v,Err(r)=>return r};
@@ -209,10 +209,11 @@ async fn save_profile_provider(State(s):State<Arc<AppState>>,headers:HeaderMap,P
  match sqlx::query("INSERT INTO profile_provider_settings(profile_id,provider_id,credentials_ciphertext,disabled,updated_at) VALUES($1,$2,$3,$4,now()) ON CONFLICT(profile_id,provider_id) DO UPDATE SET credentials_ciphertext=EXCLUDED.credentials_ciphertext,disabled=EXCLUDED.disabled,updated_at=now()").bind(id).bind(provider_id).bind(encrypted).bind(b.disabled.unwrap_or(existing_disabled)).execute(&pool).await{Ok(_)=>Json(serde_json::json!({"saved":true})).into_response(),Err(e)=>api_error(StatusCode::INTERNAL_SERVER_ERROR,e.to_string())}
 }
 
-async fn test_connection(State(s):State<Arc<AppState>>,Json(b):Json<TestConnectionBody>)->axum::response::Response{
+async fn test_connection(State(s):State<Arc<AppState>>,headers:HeaderMap,Json(b):Json<TestConnectionBody>)->axum::response::Response{
  let provider=b.provider_id.as_deref().unwrap_or("vimeo");
  if provider!="vimeo"{return (StatusCode::BAD_REQUEST,Json(serde_json::json!({"ok":false,"message":format!("Testing for {provider} is not yet supported.")}))).into_response()}
- let token=b.keys.get("VIMEO_ACCESS_TOKEN").filter(|v|!v.trim().is_empty()).cloned().or_else(||std::env::var("VIMEO_ACCESS_TOKEN").ok()).unwrap_or_default();
+ let config=match resolve_provider_config(&s,&headers,b.profile_id,b.keys,Vec::new()).await{Ok(v)=>v,Err(r)=>return r};
+ let token=config.keys.get("VIMEO_ACCESS_TOKEN").filter(|v|!v.trim().is_empty()).cloned().or_else(||std::env::var("VIMEO_ACCESS_TOKEN").ok()).unwrap_or_default();
  if token.is_empty(){return (StatusCode::BAD_REQUEST,Json(serde_json::json!({"ok":false,"message":"VIMEO_ACCESS_TOKEN is not set"}))).into_response()}
  let response=match s.http.get("https://api.vimeo.com/me").header("Accept","application/vnd.vimeo.*+json;version=3.4").bearer_auth(token).send().await{Ok(v)=>v,Err(e)=>return Json(serde_json::json!({"ok":false,"message":format!("Connection failed: {e}")})).into_response()};
  if !response.status().is_success(){return Json(serde_json::json!({"ok":false,"message":format!("Vimeo rejected the token (HTTP {})",response.status())})).into_response()}

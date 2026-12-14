@@ -26,7 +26,7 @@ async fn save_provider(profile:&str,provider:&ProviderSetting)->Result<(),String
  if response.ok(){Ok(())}else{Err(format!("Save failed: HTTP {}",response.status()))}
 }
 async fn test_vimeo(keys:HashMap<String,String>)->Result<TestResult,String>{
- let body=serde_json::json!({"providerId":"vimeo","keys":keys});
+ let body=serde_json::json!({"providerId":"vimeo","profileId":profile_id(),"keys":keys});
  let raw=serde_json::to_string(&body).map_err(|e|e.to_string())?;
  let request=Request::post("/api/test-connection").header("Content-Type","application/json").body(raw).map_err(|e|e.to_string())?;
  let response=request.send().await.map_err(|e|e.to_string())?;
