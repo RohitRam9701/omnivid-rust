@@ -60,8 +60,6 @@ fn duration(value:Option<u64>)->String{
     let Some(s)=value else{return String::new()};
     if s>=3600{format!("{}:{:02}:{:02}",s/3600,(s%3600)/60,s%60)}else{format!("{}:{:02}",s/60,s%60)}
 }
-fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>){selected.set(Some(item));}
-
 fn load_platforms(country:String,platforms:WriteSignal<Vec<PlatformEntry>>,error:WriteSignal<String>){let endpoint=if country=="WORLD"{"/api/platforms".to_string()}else{format!("/api/platforms/{country}")};spawn_local(async move{let mut result=match get_json::<Vec<PlatformEntry>>(&endpoint).await{Ok(v)=>v,Err(e)=>{error.set(e);return}};if let Some(profile)=profile_id(){match get_json::<CustomPlatformResponse>(&format!("/api/profiles/{profile}/platforms")).await{Ok(data)=>{for p in data.platforms{if p.country.as_ref().is_some_and(|c|country!="WORLD"&&c!=&country){continue}result.push(PlatformEntry{id:format!("custom-{}",p.id),name:p.name,url:p.url,icon:p.icon.unwrap_or_else(||"↗".into()),color:p.color.unwrap_or_else(||"#64748b".into()),description:p.categories.join(", "),access:p.access,access_note:"Custom profile platform".into()});}},Err(e)=>error.set(e)}}platforms.set(result);});}
 
 fn load_library(entry_type:String,mode:String,items:WriteSignal<Vec<MediaItem>>,entry_ids:WriteSignal<HashMap<String,String>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
