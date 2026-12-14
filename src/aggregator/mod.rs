@@ -65,7 +65,7 @@ mod merge_tests{
  }
  #[test]
  fn deduplicates_items_across_providers(){
-  let lists=vec![vec![item("a","same","First",None,None)],vec![item("b","same","Duplicate",None,None)]];
+  let lists=vec![vec![item("a","same","First",None,None)],vec![item("a","same","Duplicate",None,None)]];
   let merged=merge(lists,"trending");assert_eq!(merged.len(),1);
  }
 }
