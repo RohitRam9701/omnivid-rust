@@ -1,5 +1,6 @@
 mod account;
 mod providers;
+mod sections;
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
@@ -284,11 +285,12 @@ fn App()->impl IntoView{
                             </section>
                         })}
                     </Show>
-                    <Show when=move || ["playlists","my-videos","clips","manage:sections","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
+                    <Show when=move || view.get()=="manage:sections" fallback=|| ()><sections::SectionsPanel active_profile_id=active_profile_id/></Show>
+                    <Show when=move || ["playlists","my-videos","clips","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
                         <section class="section-detail">
                             <div class="eyebrow">"FEATURE PORTING"</div>
-                            <h2>{move || match view.get().as_str(){"playlists"=>"Playlists","my-videos"=>"Your videos","clips"=>"Clips","manage:sections"=>"Custom sections","manage:ai"=>"AI customization",_=>"Feature"}}</h2>
-                            <p>{move || match view.get().as_str(){"playlists"=>"Playlist creation and editing are not connected to the Rust library API yet.","my-videos"=>"Native video upload and storage-provider integration are not ported yet.","clips"=>"Clip creation and time-range editing are not ported yet.","manage:sections"=>"The Rust backend supports custom sections. The Leptos management editor is the next UI port.","manage:ai"=>"The discovery assistant and AI customization workflow are not ported yet.",_=>""}}</p>
+                            <h2>{move || match view.get().as_str(){"playlists"=>"Playlists","my-videos"=>"Your videos","clips"=>"Clips","manage:ai"=>"AI customization",_=>"Feature"}}</h2>
+                            <p>{move || match view.get().as_str(){"playlists"=>"Playlist creation and editing are not connected to the Rust library API yet.","my-videos"=>"Native video upload and storage-provider integration are not ported yet.","clips"=>"Clip creation and time-range editing are not ported yet.","manage:ai"=>"The discovery assistant and AI customization workflow are not ported yet.",_=>""}}</p>
                         </section>
                     </Show>
                     <Show when=move || view.get()=="platforms" fallback=|| ()>
