@@ -1,6 +1,6 @@
 use gloo_net::http::Request;
 use leptos::{prelude::*,task::spawn_local};
-use serde::{Deserialize,Serialize};
+use serde::Deserialize;
 use std::collections::HashMap;
 
 #[derive(Clone,Debug,Deserialize,PartialEq)]
@@ -59,7 +59,7 @@ pub fn ProviderSettingsPanel()->impl IntoView{
       <div class="eyebrow">"PROFILE-SCOPED INTEGRATIONS"</div>
       <h2>"Video provider settings"</h2>
       <p>"Credentials are encrypted at rest and isolated by profile. Providers that do not require keys can still be disabled individually."</p>
-      <div class="account-actions"><button class="secondary" disabled=move || loading.get() on:click=move |_|refresh()>"Refresh"</button><span class="setting-note">{move || if loading.get(){"Loading providers…"}else{format!("{} providers",providers.get().len())}}</span></div>
+      <div class="account-actions"><button class="secondary" disabled=move || loading.get() on:click=move |_|refresh()>"Refresh"</button><span class="setting-note">{move || if loading.get(){"Loading providers…".to_string()}else{format!("{} providers",providers.get().len())}}</span></div>
       <Show when=move || !loading.get() fallback=|| ()>
        <div class="provider-settings-list">
         <For each=move || providers.get() key=|p|p.id.clone() children=move |provider|{

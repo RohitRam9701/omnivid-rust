@@ -21,7 +21,7 @@ fn saved_profile_id()->Option<String>{
     web_sys::window()?.session_storage().ok()??.get_item("omnivid.profileId").ok()?
 }
 fn store_profile_id(id:Option<&str>){
-    if let Some(storage)=web_sys::window().and_then(|w|w.session_storage().ok()){
+    if let Some(storage)=web_sys::window().and_then(|w|w.session_storage().ok().flatten()){
         if let Some(value)=id{let _=storage.set_item("omnivid.profileId",value);}else{let _=storage.remove_item("omnivid.profileId");}
     }
 }
