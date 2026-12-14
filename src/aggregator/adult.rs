@@ -6,7 +6,7 @@ use regex::Regex;
 use reqwest::Client;
 use std::sync::LazyLock;
 
-pub fn provider_status()->Vec<ProviderStatus>{adult_sites::video_sites().into_iter().map(|site|ProviderStatus{id:site.id,name:site.name,configured:true,feeds:vec!["trending".into(),"latest".into(),"popular".into()],search:site.search_url.is_some(),required_env:vec![],countries:serde_json::json!("all")}).collect()}
+pub fn provider_status()->Vec<ProviderStatus>{adult_sites::video_sites().into_iter().map(|site|ProviderStatus{id:site.id,name:site.name,configured:true,feeds:vec!["trending".into(),"latest".into(),"popular".into()],search:site.search_url.is_some(),required_env:vec![],optional_env:vec![],countries:serde_json::json!("all")}).collect()}
 const PER_SITE:usize=30;
 static TITLE:LazyLock<Regex>=LazyLock::new(||Regex::new(r#"(?i)title="([^"]{1,200})""#).unwrap());
 static IMAGE:LazyLock<Regex>=LazyLock::new(||Regex::new(r#"(?i)(?:data-src|src)="(https?://[^"]+\.(?:jpg|jpeg|png|webp)(?:\?[^"]*)?)""#).unwrap());
