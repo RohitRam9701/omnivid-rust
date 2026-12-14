@@ -90,7 +90,7 @@ pub fn SectionsPanel(active_profile_id:ReadSignal<Option<String>>)->impl IntoVie
    <div class="sections-list">
     <Show when=move || sections.get().is_empty() fallback=|| ()><p class="setting-note">"No custom sections yet."</p></Show>
     <For each=move || {let mut v=sections.get();v.sort_by_key(|s|s.sort_order);v} key=|s|s.id.clone() children=move |section|{
-     let id=section.id.clone();let up_id=section.id.clone();let down_id=section.id.clone();let delete_id=section.id.clone();
+     let up_id=section.id.clone();let down_id=section.id.clone();let delete_id=section.id.clone();
      view!{<article class="section-row">
       <span class="section-icon">{section.icon.clone()}</span>
       <div class="section-main"><strong>{section.name.clone()}</strong><small>{section.description.clone().unwrap_or_default()}</small><small>{format!("{} tags · {} video URLs",section.tags.len(),section.video_urls.len())}</small></div>
