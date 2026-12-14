@@ -182,7 +182,6 @@ async fn feed_provider(c:&Client,id:&str,filter:&str,country:&str,cfg:&ProviderC
  "youtube"=>youtube_feed(c,filter,country,cfg).await,
  "twitch" if filter=="live"=>twitch_live(c,cfg).await,
  "bilibili" if filter=="trending"=>bilibili_trending(c).await,
- NaN
  "odysee" if country=="WORLD"=>{let order=match filter{"trending"=>"trending_group","latest"=>"release_time","popular"=>"effective_amount",_=>"trending_group"};odysee_claims(c,None,Some(order)).await},
  "niconico" if country=="WORLD"||country=="JP"=>niconico_query(c,"",false).await,
  "niconico"=>Ok(vec![]),
