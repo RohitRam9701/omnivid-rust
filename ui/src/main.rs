@@ -63,10 +63,10 @@ fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>){selected.
 
 fn load_platforms(country:String,platforms:WriteSignal<Vec<PlatformEntry>>,error:WriteSignal<String>){let endpoint=if country=="WORLD"{"/api/platforms".to_string()}else{format!("/api/platforms/{country}")};spawn_local(async move{let mut result=match get_json::<Vec<PlatformEntry>>(&endpoint).await{Ok(v)=>v,Err(e)=>{error.set(e);return}};if let Some(profile)=profile_id(){match get_json::<CustomPlatformResponse>(&format!("/api/profiles/{profile}/platforms")).await{Ok(data)=>{for p in data.platforms{if p.country.as_ref().is_some_and(|c|country!="WORLD"&&c!=&country){continue}result.push(PlatformEntry{id:format!("custom-{}",p.id),name:p.name,url:p.url,icon:p.icon.unwrap_or_else(||"↗".into()),color:p.color.unwrap_or_else(||"#64748b".into()),description:p.categories.join(", "),access:p.access,access_note:"Custom profile platform".into()});}},Err(e)=>error.set(e)}}platforms.set(result);});}
 
-fn load_library(items:WriteSignal<Vec<MediaItem>>,entry_ids:WriteSignal<HashMap<String,String>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
- let Some(profile)=profile_id()else{error.set("Choose a profile in the Profiles menu first.".into());return};
+fn load_library(entry_type:String,mode:String,items:WriteSignal<Vec<MediaItem>>,entry_ids:WriteSignal<HashMap<String,String>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
+ let Some(profile)=profile_id()else{error.set("Choose a profile in the account menu first.".into());return};
  loading.set(true);error.set(String::new());
- spawn_local(async move{match get_json::<LibraryResponse>(&format!("/api/profiles/{profile}/library?type=saved")).await{Ok(data)=>{let mut ids=HashMap::new();let mut videos=Vec::new();for entry in data.entries{ids.insert(entry.payload.id.clone(),entry.id);videos.push(entry.payload);}entry_ids.set(ids);items.set(videos)},Err(e)=>error.set(e)}loading.set(false);});
+ spawn_local(async move{match get_json::<LibraryResponse>(&format!("/api/profiles/{profile}/library?mode={mode}&type={entry_type}")).await{Ok(data)=>{let mut ids=HashMap::new();let mut videos=Vec::new();for entry in data.entries{ids.insert(entry.payload.id.clone(),entry.id);videos.push(entry.payload);}entry_ids.set(ids);items.set(videos)},Err(e)=>error.set(e)}loading.set(false);});
 }
 async fn delete_saved(entry_id:String)->Result<(),String>{
  let profile=profile_id().ok_or("Choose a profile first.")?;
@@ -102,14 +102,21 @@ fn load_search(query:String,country:String,items:WriteSignal<Vec<MediaItem>>,sou
         loading.set(false);
     });
 }
-async fn save_video(item:MediaItem)->Result<(),String>{
-    let profile=profile_id().ok_or("Choose a profile in the account menu before saving videos.")?;
-    let body=serde_json::json!({"mode":"normal","entryType":"saved","subjectId":item.id,"payload":item});
-    let raw=serde_json::to_string(&body).map_err(|e|e.to_string())?;
-    let req=Request::post(&format!("/api/profiles/{profile}/library")).header("Content-Type","application/json").body(raw).map_err(|e|e.to_string())?;
-    let response=req.send().await.map_err(|e|e.to_string())?;
-    if response.ok(){Ok(())}else{Err(format!("Save failed: HTTP {}",response.status()))}
+async fn add_library_entry(item:MediaItem,entry_type:&str,mode:&str)->Result<(),String>{
+ let profile=profile_id().ok_or("Choose a profile in the account menu first.")?;
+ let body=serde_json::json!({"mode":mode,"entryType":entry_type,"subjectId":item.id,"payload":item});
+ let raw=serde_json::to_string(&body).map_err(|e|e.to_string())?;
+ let req=Request::post(&format!("/api/profiles/{profile}/library")).header("Content-Type","application/json").body(raw).map_err(|e|e.to_string())?;
+ let response=req.send().await.map_err(|e|e.to_string())?;
+ if response.ok(){Ok(())}else{Err(format!("Library update failed: HTTP {}",response.status()))}
 }
+async fn save_video(item:MediaItem,mode:&str)->Result<(),String>{add_library_entry(item,"saved",mode).await}
+async fn like_video(item:MediaItem,mode:&str)->Result<(),String>{add_library_entry(item,"liked",mode).await}
+fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>,mode:String){
+ selected.set(Some(item.clone()));
+ if profile_id().is_some(){spawn_local(async move{let _=add_library_entry(item,"watch_history",&mode).await;});}
+}
+
 
 #[component]
 fn App()->impl IntoView{
@@ -145,7 +152,9 @@ fn App()->impl IntoView{
         match v1.get().as_str(){
             "browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),
             "search"=>{let q=q1.get();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}},
-            "library"=>load_library(i1,ids1,l1,e1),
+            "library"|"watch-later"|"manage:library"=>load_library("saved".into(),"normal".into(),i1,ids1,l1,e1),
+            "history"=>load_library("watch_history".into(),"normal".into(),i1,ids1,l1,e1),
+            "liked"=>load_library("liked".into(),"normal".into(),i1,ids1,l1,e1),
             "adult"=>if au1.get(){load_adult_feed(c1.get(),f1.get(),i1,s1,l1,e1)},
             _=>{}
         }
@@ -178,6 +187,16 @@ fn App()->impl IntoView{
                         load_platforms(country.get(),set_platforms,set_error);
                     }>"▦ "<span>"Platforms"</span></button>
                     <button class=move || if view.get()=="library"{"nav active"}else{"nav"} on:click=move |_|set_view.set("library".into())>"▤ "<span>"Library"</span></button>
+                    <button class=move || if view.get()=="history"{"nav active"}else{"nav"} on:click=move |_|set_view.set("history".into())>"◷ "<span>"History"</span></button>
+                    <button class=move || if view.get()=="playlists"{"nav active"}else{"nav"} on:click=move |_|set_view.set("playlists".into())>"▣ "<span>"Playlists"</span></button>
+                    <button class=move || if view.get()=="watch-later"{"nav active"}else{"nav"} on:click=move |_|set_view.set("watch-later".into())>"◴ "<span>"Watch later"</span></button>
+                    <button class=move || if view.get()=="liked"{"nav active"}else{"nav"} on:click=move |_|set_view.set("liked".into())>"♡ "<span>"Liked videos"</span></button>
+                    <button class=move || if view.get()=="my-videos"{"nav active"}else{"nav"} on:click=move |_|set_view.set("my-videos".into())>"⇧ "<span>"My videos"</span></button>
+                    <button class=move || if view.get()=="clips"{"nav active"}else{"nav"} on:click=move |_|set_view.set("clips".into())>"▣ "<span>"Clips"</span></button>
+                    <div class="side-label">"MANAGE"</div>
+                    <button class=move || if view.get()=="manage:library"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:library".into())>"▤ "<span>"Saved library"</span></button>
+                    <button class=move || if view.get()=="manage:sections"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:sections".into())>"▣ "<span>"Custom sections"</span></button>
+                    <button class=move || if view.get()=="manage:ai"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:ai".into())>"✧ "<span>"AI customization"</span></button>
                     <Show when=move || adult_enabled.get() fallback=|| ()>
                         <button class=move || if view.get()=="adult"{"nav active adult-nav"}else{"nav adult-nav"} on:click=move |_|{set_view.set("adult".into());if adult_unlocked.get(){load_adult_assets(set_adult_sites,set_adult_categories,set_error)}else{set_adult_unlock_open.set(true)}}>"18+ "<span>"Adult Mode"</span></button>
                     </Show>
@@ -206,8 +225,8 @@ fn App()->impl IntoView{
                         <input type="search" placeholder="Search videos across platforms..." prop:value=move || query.get() on:input=move |ev|set_query.set(event_target_value(&ev))/>
                         <button on:click=move |_|{if view.get()=="adult"{load_adult_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}else{set_view.set("search".into());load_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}}>"Search"</button>
                     </section>
-                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library"||view.get()=="adult" fallback=|| ()>
-                        <div class="section-head"><div><div class="eyebrow">{move || if view.get()=="adult"{"ADULT MODE · SEPARATE PROFILE SPACE"}else if view.get()=="search"{"UNIFIED SEARCH"}else if view.get()=="library"{"PERSONAL COLLECTION"}else{"YOUR VIDEO FEED"}}</div><h2>{move || if view.get()=="adult"{format!("Adult videos · {}",filter.get())}else if view.get()=="search"{"Search results".to_string()}else if view.get()=="library"{"Saved videos".to_string()}else{format!("{} videos",filter.get())}}</h2></div><div class="result-meta">{move || format!("{} results",items.get().len())}</div></div>
+                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library"||view.get()=="watch-later"||view.get()=="history"||view.get()=="liked"||view.get()=="manage:library"||view.get()=="adult" fallback=|| ()>
+                        <div class="section-head"><div><div class="eyebrow">{move || if view.get()=="adult"{"ADULT MODE · SEPARATE PROFILE SPACE"}else if view.get()=="search"{"UNIFIED SEARCH"}else if view.get()=="history"{"WATCH HISTORY"}else if view.get()=="liked"{"LIKED VIDEOS"}else if view.get()=="library"||view.get()=="watch-later"||view.get()=="manage:library"{"PERSONAL COLLECTION"}else{"YOUR VIDEO FEED"}}</div><h2>{move || if view.get()=="adult"{format!("Adult videos · {}",filter.get())}else if view.get()=="search"{"Search results".to_string()}else if view.get()=="history"{"Watch history".to_string()}else if view.get()=="liked"{"Liked videos".to_string()}else if view.get()=="watch-later"{"Watch later".to_string()}else if view.get()=="library"||view.get()=="manage:library"{"Saved videos".to_string()}else{format!("{} videos",filter.get())}}</h2></div><div class="result-meta">{move || format!("{} results",items.get().len())}</div></div>
                         <div class="sources"><For each=move || sources.get() key=|s|s.platform_id.clone() children=move |s|view!{<span class=move || format!("source-pill {}",s.state)>{format!("{} · {}{}",s.name,if s.state=="ok"{s.count.to_string()}else{s.state.clone()},s.message.as_deref().map(|m|format!(" · {m}")).unwrap_or_default())}</span>}/></div>
                         <p class="setting-note">{move || error.get()}</p>
                         <p class="setting-note">{move || notice.get()}</p>
@@ -224,9 +243,9 @@ fn App()->impl IntoView{
                                             <div class="video-creator">{item.creator.clone()}</div>
                                             <div class="video-meta"><span>{if item.is_live{format!("LIVE · {} watching",item.viewers.unwrap_or(0))}else{format!("{} views",item.views.unwrap_or(0))}}</span><span>{duration(item.duration_seconds)}</span></div><div class="video-meta"><span>{item.likes.map(|v|format!("{v} likes")).unwrap_or_default()}</span><span>{item.published_at.clone().unwrap_or_default()}</span></div><div class="platform-tag">{item.kind.to_uppercase()}</div>
                                             <div class="platform-tag">{item.platform_id.to_uppercase()}</div>
-                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let item_id=v.id.clone();let n=set_notice;let current_view=view;let ids=entry_ids;let all_items=set_items;let all_ids=set_entry_ids;let load_error=set_error;let load_state=set_loading;spawn_local(async move{if current_view.get_untracked()=="library"{if let Some(id)=ids.get_untracked().get(&item_id).cloned(){n.set(match delete_saved(id).await{Ok(_)=>"Removed from your library.".into(),Err(e)=>e});load_library(all_items,all_ids,load_state,load_error);}}else{n.set(match save_video(v).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});}});}>{move || if view.get()=="library"{"Remove"}else{"＋ Save"}}</button>
+                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let item_id=v.id.clone();let n=set_notice;let current_view=view;let ids=entry_ids;let all_items=set_items;let all_ids=set_entry_ids;let load_error=set_error;let load_state=set_loading;spawn_local(async move{if ["library","watch-later","history","liked","manage:library"].contains(&current_view.get_untracked().as_str()){if let Some(id)=ids.get_untracked().get(&item_id).cloned(){n.set(match delete_saved(id).await{Ok(_)=>"Removed from your library.".into(),Err(e)=>e});let kind=match current_view.get_untracked().as_str(){"history"=>"watch_history","liked"=>"liked",_=>"saved"};load_library(kind.into(),"normal".into(),all_items,all_ids,load_state,load_error);}}else{let mode=if current_view.get_untracked()=="adult"{"adult"}else{"normal"};n.set(match save_video(v,mode).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});}});}>{move || if view.get()=="library"{"Remove"}else{"＋ Save"}}</button>
                                         </div>
-                                        <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected)></button>
+                                        <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected,if view.get()=="adult"{"adult".into()}else{"normal".into()})></button>
                                     </article>
                                 }
                             }/>
