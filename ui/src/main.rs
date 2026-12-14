@@ -18,7 +18,7 @@ struct MediaItem {
 }
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all="camelCase")]
-struct FeedResponse { items:Vec<MediaItem>, sources:Vec<SourceStatus>, error:Option<String> }
+struct FeedResponse { items:Vec<MediaItem>, sources:Vec<SourceStatus>, #[serde(default)] error:Option<String> }
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
 struct CategoryTopic { name:String, sub_related_terms:Vec<String> }
@@ -130,13 +130,13 @@ fn App()->impl IntoView{
                     <div class="side-label region-label">"REGION"</div>
                     <select on:change=move |ev|set_country.set(event_target_value(&ev))>
                         <option value="WORLD">"Worldwide"</option>
-                        <For each=move || countries.get() key=|c|c.code.clone() children=move |c|view!{<option value=c.code>{c.name}</option>}/>
+                        <For each=move || countries.get() key=|c|c.code.clone() children=move |c|view!{<option value=c.code>{format!("{} · {}",c.name,c.continent)}</option>}/>
                     </select>
                     <div class="side-label">"FEED TYPE"</div>
                     <div class="feed-filters">
                         {["trending","latest","popular","shorts","live"].into_iter().map(|f|{
-                            let value=f.to_string();
-                            view!{<button class=move || if filter.get()==value{"filter active"}else{"filter"} on:click=move |_|{set_view.set("browse".into());set_filter.set(value.clone())}>{f.to_string()}</button>}
+                            let value=f.to_string();let active_value=value.clone();
+                            view!{<button class=move || if filter.get()==active_value{"filter active"}else{"filter"} on:click=move |_|{set_view.set("browse".into());set_filter.set(value.clone())}>{f.to_string()}</button>}
                         }).collect_view()}
                     </div>
                     <div class="sidebar-foot">"Rust backend · Leptos UI"<br/><span>"Independent implementation"</span></div>
@@ -151,23 +151,23 @@ fn App()->impl IntoView{
                         <input type="search" placeholder="Search videos across platforms..." prop:value=move || query.get() on:input=move |ev|set_query.set(event_target_value(&ev))/>
                         <button on:click=move |_|{set_view.set("search".into());load_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}>"Search"</button>
                     </section>
-                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library">
+                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library" fallback=|| ()>
                         <div class="section-head"><div><div class="eyebrow">{move || if view.get()=="search"{"UNIFIED SEARCH"}else if view.get()=="library"{"PERSONAL COLLECTION"}else{"YOUR VIDEO FEED"}}</div><h2>{move || if view.get()=="search"{"Search results".to_string()}else if view.get()=="library"{"Saved videos".to_string()}else{format!("{} videos",filter.get())}}</h2></div><div class="result-meta">{move || format!("{} results",items.get().len())}</div></div>
-                        <div class="sources"><For each=move || sources.get() key=|s|s.platform_id.clone() children=move |s|view!{<span class=move || format!("source-pill {}",s.state)>{format!("{} · {}",s.name,if s.state=="ok"{s.count.to_string()}else{s.state.clone()})}</span>}/></div>
+                        <div class="sources"><For each=move || sources.get() key=|s|s.platform_id.clone() children=move |s|view!{<span class=move || format!("source-pill {}",s.state)>{format!("{} · {}{}",s.name,if s.state=="ok"{s.count.to_string()}else{s.state.clone()},s.message.as_deref().map(|m|format!(" · {m}")).unwrap_or_default())}</span>}/></div>
                         <p class="setting-note">{move || error.get()}</p>
                         <p class="setting-note">{move || notice.get()}</p>
                         <section class="video-grid">
-                            <Show when=move || loading.get()><div class="loading">"Loading provider results…"</div></Show>
-                            <Show when=move || !loading.get()&&items.get().is_empty()><div class="empty">"No videos found. Check provider status or search another term."</div></Show>
+                            <Show when=move || loading.get() fallback=|| ()><div class="loading">"Loading provider results…"</div></Show>
+                            <Show when=move || !loading.get()&&items.get().is_empty() fallback=|| ()><div class="empty">"No videos found. Check provider status or search another term."</div></Show>
                             <For each=move || items.get() key=|v|v.id.clone() children=move |item|{
                                 let item_for_player=item.clone();let item_for_save=item.clone();
                                 view!{
                                     <article class="video-card">
                                         <div class="thumb">{if let Some(url)=item.thumbnail.clone(){view!{<img src=url alt="" loading="lazy"/>}.into_any()}else{view!{<span>"▶"</span>}.into_any()}}</div>
                                         <div class="video-info">
-                                            <div class="video-title">{item.title.clone()}</div>
+                                            <div class="video-title" title=item.description.clone().unwrap_or_default()>{item.title.clone()}</div>
                                             <div class="video-creator">{item.creator.clone()}</div>
-                                            <div class="video-meta"><span>{item.views.map(|v|format!("{v} views")).unwrap_or_default()}</span><span>{duration(item.duration_seconds)}</span></div>
+                                            <div class="video-meta"><span>{if item.is_live{format!("LIVE · {} watching",item.viewers.unwrap_or(0))}else{format!("{} views",item.views.unwrap_or(0))}}</span><span>{duration(item.duration_seconds)}</span></div><div class="video-meta"><span>{item.likes.map(|v|format!("{v} likes")).unwrap_or_default()}</span><span>{item.published_at.clone().unwrap_or_default()}</span></div><div class="platform-tag">{item.kind.to_uppercase()}</div>
                                             <div class="platform-tag">{item.platform_id.to_uppercase()}</div>
                                             <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let n=notice;spawn_local(async move{n.set(match save_video(v).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});});}>"＋ Save"</button>
                                         </div>
