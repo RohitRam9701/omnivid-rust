@@ -54,7 +54,7 @@ async fn collect(client:&Client,query:Option<String>)->(Vec<MediaItem>,Vec<Sourc
 }
 pub async fn run_search(client:&Client,query:&str,country:&str)->FeedResponse{
  let q=query.trim();if q.len()<2||q.len()>100{return FeedResponse::error(country,"adult-search",Some(q))}
- let(mut items,sources)=collect(client,Some(q.to_string())).await;let terms:Vec<_>=q.to_lowercase().split_whitespace().collect();items.sort_by_key(|item|std::cmp::Reverse(terms.iter().map(|t|item.title.to_lowercase().matches(t).count() as i32).sum::<i32>()));items.dedup_by(|a,b|a.id==b.id);items.truncate(200);FeedResponse::new(items,sources,country,"adult-search",Some(q))
+ let(mut items,sources)=collect(client,Some(q.to_string())).await;let terms:Vec<_>=q.to_lowercase().split_whitespace().collect();items.sort_by_key(|item|std::cmp::Reverse(terms.iter().map(|t|item.title.to_lowercase().matches(t.as_str()).count() as i32).sum::<i32>()));items.dedup_by(|a,b|a.id==b.id);items.truncate(200);FeedResponse::new(items,sources,country,"adult-search",Some(q))
 }
 pub async fn run_feed(client:&Client,filter:&str,country:&str)->FeedResponse{
  if !["trending","latest","popular"].contains(&filter){return FeedResponse::error(country,filter,None)}
