@@ -220,7 +220,7 @@ fn bilibili_item(v:&Value)->MediaItem{
  m.duration_seconds=n(v,"duration").or_else(||parse_clock(&s(v,"duration")));
  m.views=n(v,"play").or_else(||n(&v["stat"],"view"));
  m.likes=n(v,"like").or_else(||n(&v["stat"],"like"));
- m.tags=Some(s(v,"tag").split(|c|c==','||c=='，').filter(|x|!x.is_empty()).map(str::to_owned).collect()).filter(|x: &Vec<String>|!x.is_empty());
+ m.tags=Some(s(v,"tag").split([',','，']).filter(|x|!x.is_empty()).map(str::to_owned).collect()).filter(|x: &Vec<String>|!x.is_empty());
  m.published_at=v["pubdate"].as_i64().and_then(|t|chrono::DateTime::from_timestamp(t,0)).map(|d|d.to_rfc3339());
  m.kind=kind(m.duration_seconds,false);m
 }
