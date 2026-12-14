@@ -13,7 +13,7 @@ const PROVIDERS:&[(&str,&str,&[&str],&[&str])]=&[
  ("twitch","Twitch",&["live"],&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"]),
  ("reddit-video","Reddit",&["trending","latest","popular"],&[]),
  ("odysee","Odysee",&[],&[]),
- ("bilibili","Bilibili",&[],&[]),
+ ("bilibili","Bilibili",&["trending"],&[]),
  ("niconico","Niconico",&[],&["NICONICO_ACCESS_TOKEN"]),
  ("tiktok","TikTok",&[],&["TIKTOK_ACCESS_TOKEN"]),
  ("instagram","Instagram",&[],&["INSTAGRAM_ACCESS_TOKEN"]),
@@ -53,10 +53,10 @@ async fn search_provider(c:&Client,id:&str,q:&str,country:&str,cfg:&ProviderConf
 }
 async fn youtube_feed(c:&Client,filter:&str,country:&str,cfg:&ProviderConfig)->Result<Vec<MediaItem>,String>{
  let key=key(cfg,"YOUTUBE_API_KEY")?;
- let mut params=vec![("part","snippet".into()),("type","video".into()),("maxResults","50".into()),("regionCode",if country=="WORLD"{String::new()}else{country.into()}),("key",key.clone())];
  let endpoint=if filter=="trending"||filter=="popular"{"https://www.googleapis.com/youtube/v3/videos"}else{"https://www.googleapis.com/youtube/v3/search"};
- if endpoint.ends_with("/videos"){params.push(("chart","mostPopular".into()));params.push(("part","snippet,statistics,contentDetails".into()));}
- else{params.push(("order",if filter=="latest"{"date".into()}else{"relevance".into()}));if filter=="shorts"{params.push(("q","shorts".into()));params.push(("videoDuration","short".into()));}if filter=="live"{params.push(("eventType","live".into()));}}
+ let mut params=vec![("regionCode",if country=="WORLD"{String::new()}else{country.into()}),("key",key.clone())];
+ if endpoint.ends_with("/videos"){params.push(("part","snippet,statistics,contentDetails".into()));params.push(("chart","mostPopular".into()));params.push(("maxResults","50".into()));}
+ else{params.push(("part","snippet".into()));params.push(("type","video".into()));params.push(("maxResults","50".into()));params.push(("order",if filter=="latest"{"date".into()}else{"relevance".into()}));if filter=="latest"{params.push(("q","videos".into()));}if filter=="shorts"{params.push(("q","shorts".into()));params.push(("videoDuration","short".into()));}if filter=="live"{params.push(("q","live".into()));params.push(("eventType","live".into()));}}
  let data=get(c,&search_url(endpoint,&params),&[]).await?;
  let ids:Vec<String>=data["items"].as_array().into_iter().flatten().filter_map(|x|{if endpoint.ends_with("/videos"){x["id"].as_str().map(str::to_owned)}else{x["id"]["videoId"].as_str().map(str::to_owned)}}).collect();
  let mut out=Vec::new();
@@ -89,7 +89,7 @@ async fn twitch_live(c:&Client,cfg:&ProviderConfig)->Result<Vec<MediaItem>,Strin
 async fn bilibili_search(c:&Client,q:&str)->Result<Vec<MediaItem>,String>{
  let url=search_url("https://api.bilibili.com/x/web-interface/search/type",&[("search_type","video".into()),("keyword",q.into()),("page","1".into())]);
  let d=get(c,&url,&[("Referer","https://www.bilibili.com/".into())]).await?;
- if d["code"].as_i64().unwrap_or(0)!=0{return Err(format!("Bilibili API: {}",s(&d["message"],"message")))}
+ if d["code"].as_i64().unwrap_or(0)!=0{return Err(format!("Bilibili API: {}",d["message"].as_str().unwrap_or("unknown error")))}
  Ok(d["data"]["result"].as_array().into_iter().flatten().map(|v|bilibili_item(v)).collect())
 }
 async fn bilibili_trending(c:&Client)->Result<Vec<MediaItem>,String>{
