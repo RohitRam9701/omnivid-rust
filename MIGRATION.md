@@ -40,7 +40,7 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Account registration, login, sessions, profile creation, owner protection, profile switching/deletion and PIN controls | API and Leptos UI implemented; security/integration testing remains |
 | Per-profile encrypted provider credentials and provider enable/disable controls | API and Leptos settings UI implemented; saved values are never returned to the client |
 | Per-profile saved/watch-later/history/liked library API and UI | Initial implementation; playlist membership and clips pending |
-| Custom category CRUD API | Initial implementation; category editor UI pending |
+
 | Custom section CRUD API and Leptos editor | Implemented |
 | Channel CRUD and active-channel switching | API and Leptos UI implemented |\n| Custom platform CRUD | API and Leptos editor implemented; automatic search adapters for user-added platforms are not included |\n| Upload pipeline, captions, comments and clip creation | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
