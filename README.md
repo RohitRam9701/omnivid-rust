@@ -81,7 +81,7 @@ The Leptos 0.8 + WebAssembly UI is built from `ui/` with Trunk and served at `/r
 - `GET /api/profiles/{id}/providers`
 - `PUT /api/profiles/{id}/providers/{provider_id}`
 - `GET /api/profiles/{id}/library`
-- `POST /api/profiles/{id}/library`
+- `POST /api/profiles/{id}/library` (includes validated `clip` entries with source video and start/end time metadata)
 - `POST /api/profiles/{id}/adult-mode`
 - `POST /api/profiles/{id}/adult-mode/unlock`
 - `GET /api/profiles/{id}/adult-mode`
@@ -100,6 +100,6 @@ For profile-scoped provider credentials, configure `OMNIVID_CREDENTIALS_KEY` as 
 
 ## Port status
 
-This is an active rewrite, not yet a feature-complete clone. The Rust API and Leptos UI cover the core discovery, directory, profile, provider-settings, channel, section, category and Adult Mode flows. Remaining work includes provider endpoint reliability/parity tests, test-connection coverage beyond Vimeo, native video upload and storage adapters, clip creation, AI discovery/customization, broader mobile/accessibility testing, and desktop support. The Rust UI is still served separately at `/rust-ui/`; the integration shell remains at `/` until parity is sufficient to switch the default route.
+This is an active rewrite, not yet a feature-complete clone. The Rust API and Leptos UI cover the core discovery, directory, profile, provider-settings, channel, section, category and Adult Mode flows. Remaining work includes provider endpoint reliability/parity tests, test-connection coverage beyond Vimeo, native video upload and storage adapters, clip creation/browsing UI, AI discovery/customization, broader mobile/accessibility testing, and desktop support. The Rust UI is still served separately at `/rust-ui/`; the integration shell remains at `/` until parity is sufficient to switch the default route.
 
 See [MIGRATION.md](MIGRATION.md) and [BENCHMARKS.md](BENCHMARKS.md).
