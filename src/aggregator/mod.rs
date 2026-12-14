@@ -35,7 +35,8 @@ fn merge(lists:Vec<Vec<MediaItem>>,filter:&str)->Vec<MediaItem>{
   for index in 0..longest{for list in &lists{if let Some(item)=list.get(index){items.push(item.clone());}}}
   items
  };
- let mut seen=HashSet::new();combined.retain(|item|seen.insert(item.id.clone()));
+ let mut seen=HashSet::new();
+ combined.retain(|item|seen.insert((item.platform_id.clone(),item.id.clone())));
  combined.truncate(200);combined
 }
 pub fn provider_status()->Vec<ProviderStatus>{providers::status()}
@@ -64,8 +65,15 @@ mod merge_tests{
   let merged=merge(lists,"popular");assert_eq!(merged[0].title,"High");
  }
  #[test]
- fn deduplicates_items_across_providers(){
+ fn removes_duplicate_ids_from_the_same_provider(){
   let lists=vec![vec![item("a","same","First",None,None)],vec![item("a","same","Duplicate",None,None)]];
   let merged=merge(lists,"trending");assert_eq!(merged.len(),1);
+ }
+ #[test]
+ fn preserves_matching_ids_from_different_providers(){
+  let lists=vec![vec![item("youtube","123","YouTube video",None,None)],vec![item("dailymotion","123","Dailymotion video",None,None)]];
+  let merged=merge(lists,"trending");
+  assert_eq!(merged.len(),2);
+  assert_eq!(merged.iter().map(|x|x.title.as_str()).collect::<Vec<_>>(),vec!["YouTube video","Dailymotion video"]);
  }
 }
