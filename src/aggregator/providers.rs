@@ -90,12 +90,12 @@ async fn bilibili_search(c:&Client,q:&str)->Result<Vec<MediaItem>,String>{
  let url=search_url("https://api.bilibili.com/x/web-interface/search/type",&[("search_type","video".into()),("keyword",q.into()),("page","1".into())]);
  let d=get(c,&url,&[("Referer","https://www.bilibili.com/".into())]).await?;
  if d["code"].as_i64().unwrap_or(0)!=0{return Err(format!("Bilibili API: {}",d["message"].as_str().unwrap_or("unknown error")))}
- Ok(d["data"]["result"].as_array().into_iter().flatten().map(|v|bilibili_item(v)).collect())
+ Ok(d["data"]["result"].as_array().into_iter().flatten().map(bilibili_item).collect())
 }
 async fn bilibili_trending(c:&Client)->Result<Vec<MediaItem>,String>{
  let d=get(c,"https://api.bilibili.com/x/web-interface/popular?ps=50&pn=1",&[("Referer","https://www.bilibili.com/".into())]).await?;
  if d["code"].as_i64().unwrap_or(0)!=0{return Err("Bilibili popular API returned an error".into())}
- Ok(d["data"]["list"].as_array().into_iter().flatten().map(|v|bilibili_item(v)).collect())
+ Ok(d["data"]["list"].as_array().into_iter().flatten().map(bilibili_item).collect())
 }
 fn bilibili_item(v:&Value)->MediaItem{
  let idv=s(v,"bvid");let title=clean_text(&s(v,"title"));let url=if !s(v,"arcurl").is_empty(){s(v,"arcurl")}else{format!("https://www.bilibili.com/video/{idv}/")};
