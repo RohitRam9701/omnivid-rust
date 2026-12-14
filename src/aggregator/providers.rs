@@ -196,7 +196,7 @@ async fn bilibili_search(c:&Client,q:&str)->Result<Vec<MediaItem>,String>{
  if img.is_empty()||sub.is_empty(){return Err("Bilibili WBI keys are unavailable".into())}
  let mixin=bilibili_mixin_key(&img,&sub);
  let params=bilibili_wbi_sign(&[("search_type","video".into()),("keyword",q.into()),("page","1".into()),("order","totalrank".into())],&mixin,chrono::Utc::now().timestamp());
- let url=search_url("https://api.bilibili.com/x/web-interface/wbi/search/type",&params);
+ let url=search_url_owned("https://api.bilibili.com/x/web-interface/wbi/search/type",&params);
  let data=get(c,&url,&[("User-Agent",user_agent),("Referer","https://search.bilibili.com".into()),("Cookie",format!("buvid3={buvid3}"))]).await?;
  if data["code"].as_i64().unwrap_or(-1)!=0{return Err(format!("Bilibili search error: {}",s(&data,"message")))}
  Ok(data["data"]["result"].as_array().into_iter().flatten().map(bilibili_item).collect())
