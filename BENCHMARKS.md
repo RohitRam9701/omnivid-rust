@@ -74,6 +74,9 @@ oha -n 1000 -c 20 'http://127.0.0.1:3000/api/feed?filter=trending&country=WORLD'
 
 # Benchmark an already-started API endpoint
 hyperfine --warmup 2 'curl -fsS http://127.0.0.1:3000/api/health >/dev/null'
+
+# Repeat against either app by changing BASE_URL
+k6 run -e BASE_URL=http://127.0.0.1:3000 -e VUS=10 -e DURATION=30s benchmarks/k6.js
 ~~~
 
 For the original application, use its production build and production start command. Do not use npm run dev as the comparison target.
