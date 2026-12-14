@@ -2,3 +2,7 @@
 target = "index.html"
 dist = "../dist"
 public_url = "/rust-ui/"
+
+[[proxy]]
+backend = "http://localhost:3000/api/"
+rewrite = "/api/"
