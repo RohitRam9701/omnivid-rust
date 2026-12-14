@@ -44,7 +44,7 @@ fn scrape_html(html:&str,site:&AdultSite,limit:usize)->Vec<MediaItem>{
 }
 async fn scrape_site(client:&Client,site:AdultSite,query:Option<String>)->Result<Vec<MediaItem>,String>{
  let page=if let Some(q)=query{let template=site.search_url.as_deref().ok_or("Site does not expose a search URL")?;template.replace("{q}",&urlencoding::encode(&q))}else{site.url.clone()};
- let response=client.get(&page).header("User-Agent","Mozilla/5.0 (compatible; OmniVid/1.0; +https://github.com/RohitRam9701/omnivid-rust)").header("Accept","text/html,application/xhtml+xml").send().await.map_err(|e|e.to_string())?;
+ let response=client.get(&page).header("User-Agent","Mozilla/5.0 (compatible; OmniVid/1.0; +https://github.com/RohitRam9701/omnivid-rust)").header("Accept","text/html,application/xhtml+xml").timeout(std::time::Duration::from_secs(8)).send().await.map_err(|e|e.to_string())?;
  if !response.status().is_success(){return Err(format!("HTTP {}",response.status()))}
  let html=response.text().await.map_err(|e|e.to_string())?;Ok(scrape_html(&html,&site,PER_SITE))
 }
