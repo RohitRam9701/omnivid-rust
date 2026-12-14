@@ -30,6 +30,8 @@ struct CategorySubcategory { id:String, name:String, topics:Vec<CategoryTopic> }
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 struct CategorySubject { id:String, name:String, icon:String, color:String, description:String, subcategories:Vec<CategorySubcategory> }
 #[derive(Deserialize)]struct CategoryResponse{categories:Vec<CategorySubject>}
+#[derive(Clone,Debug,Deserialize)]#[serde(rename_all="camelCase")]struct AdultModeStatus{configured:bool,enabled:bool,unlocked:bool,locked:bool}
+#[derive(Clone,Debug,Deserialize)]#[serde(rename_all="camelCase")]struct AdultSite{id:String,name:String,url:String,#[serde(default)]categories:Vec<String>,#[serde(default)]kind:String,search_url:Option<String>}
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
 struct PlatformEntry { id:String, name:String, url:String, icon:String, color:String, description:String, access:String, access_note:String }
@@ -65,6 +67,11 @@ async fn delete_saved(entry_id:String)->Result<(),String>{
  let response=Request::delete(&format!("/api/profiles/{profile}/library/{entry_id}")).send().await.map_err(|e|e.to_string())?;
  if response.ok(){Ok(())}else{Err(format!("Remove failed: HTTP {}",response.status()))}
 }
+
+
+fn load_adult_feed(country:String,filter:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){let Some(profile)=profile_id()else{error.set("Choose a profile before entering Adult Mode.".into());return};loading.set(true);error.set(String::new());spawn_local(async move{let body=serde_json::json!({"profileId":profile,"filter":filter,"country":country});match post_json::<FeedResponse,_>("/api/adult/feed",&body).await{Ok(data)=>{items.set(data.items);sources.set(data.sources);if let Some(e)=data.error{error.set(e)}},Err(e)=>error.set(e)}loading.set(false);});}
+fn load_adult_search(query:String,country:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){let Some(profile)=profile_id()else{error.set("Choose a profile before searching Adult Mode.".into());return};if query.trim().len()<2{error.set("Enter at least two characters to search.".into());return}loading.set(true);error.set(String::new());spawn_local(async move{let body=serde_json::json!({"profileId":profile,"q":query,"country":country});match post_json::<FeedResponse,_>("/api/adult/search",&body).await{Ok(data)=>{items.set(data.items);sources.set(data.sources);if let Some(e)=data.error{error.set(e)}},Err(e)=>error.set(e)}loading.set(false);});}
+fn load_adult_assets(sites:WriteSignal<Vec<AdultSite>>,categories:WriteSignal<Vec<CategorySubject>>,error:WriteSignal<String>){let Some(profile)=profile_id()else{return};spawn_local(async move{match get_json::<Vec<AdultSite>>(&format!("/api/adult/sites?profileId={profile}")).await{Ok(v)=>sites.set(v),Err(e)=>error.set(e)}match get_json::<CategoryResponse>(&format!("/api/adult/categories?profileId={profile}")).await{Ok(v)=>categories.set(v.categories),Err(e)=>error.set(e)}});}
 
 fn load_feed(country:String,filter:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
     loading.set(true);error.set(String::new());
