@@ -1,4 +1,4 @@
-mod providers;mod search;mod types;
+mod providers;mod search;mod types;pub mod adult;
 pub use types::{FeedResponse,ProviderStatus,SourceStatus};
 use crate::domain::media::MediaItem;
 use reqwest::Client;
