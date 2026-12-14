@@ -61,8 +61,6 @@ async fn add_library(State(s):State<Arc<AppState>>,headers:HeaderMap,Path(id):Pa
 async fn delete_library(State(s):State<Arc<AppState>>,headers:HeaderMap,Path((profile_id,entry_id)):Path<(Uuid,Uuid)>)->axum::response::Response{let(pool,user)=match authenticated(&s,&headers).await{Ok(v)=>v,Err((status,msg))=>return api_error(status,msg)};if !profile_owned(&pool,profile_id,user.id).await{return api_error(StatusCode::NOT_FOUND,"Profile not found.".into())}let token=cookie_token(&headers).unwrap_or_default();if !profile_unlocked(&pool,profile_id,user.id,&token).await{return api_error(StatusCode::FORBIDDEN,"Profile PIN is locked.".into())}match sqlx::query("DELETE FROM library_entries WHERE id=$1 AND profile_id=$2").bind(entry_id).bind(profile_id).execute(&pool).await{Ok(r)if r.rows_affected()==1=>StatusCode::NO_CONTENT.into_response(),Ok(_)=>api_error(StatusCode::NOT_FOUND,"Library entry not found.".into()),Err(e)=>api_error(StatusCode::INTERNAL_SERVER_ERROR,e.to_string())}}
 
 
-#[derive(Deserialize)]struct AdultSetupBody{#[serde(rename="dateOfBirth")]date_of_birth:String,pin:String}
-
 #[derive(Deserialize)]#[serde(rename_all="camelCase")]struct AdultSetupBody{date_of_birth:String,pin:String}
 #[derive(Deserialize,Default)]#[serde(rename_all="camelCase")]struct AdultRequest{profile_id:Option<Uuid>,country:Option<String>,filter:Option<String>,q:Option<String>}
 #[derive(Deserialize)]#[serde(rename_all="camelCase")]struct AdultProfileQuery{profile_id:Uuid}
