@@ -9,5 +9,5 @@ pub fn score(item:&MediaItem,terms:&[String])->u32{
  if tags.contains(term){score+=5;}if desc.contains(term){score+=3;}}
  if terms.len()>1&&matched==terms.len(){score+=10;}score
 }
-pub fn rank(items:&mut Vec<MediaItem>,query:&str){let terms=tokenize(query);items.sort_by(|a,b|score(b,&terms).cmp(&score(a,&terms)).then_with(||a.platform_id.cmp(&b.platform_id)).then_with(||a.id.cmp(&b.id)));}
+pub fn rank(items:&mut [MediaItem],query:&str){let terms=tokenize(query);items.sort_by(|a,b|score(b,&terms).cmp(&score(a,&terms)).then_with(||a.platform_id.cmp(&b.platform_id)).then_with(||a.id.cmp(&b.id)));}
 #[cfg(test)]mod tests{use super::*;#[test]fn stop_words_removed(){assert_eq!(tokenize("the best video about rust"),vec!["best","video","rust"]);}}
