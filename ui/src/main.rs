@@ -35,6 +35,8 @@ struct CategorySubject { id:String, name:String, icon:String, color:String, desc
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
 struct PlatformEntry { id:String, name:String, url:String, icon:String, color:String, description:String, access:String, access_note:String }
+#[derive(Deserialize)]struct CustomPlatformResponse{platforms:Vec<CustomPlatform>}
+#[derive(Deserialize)]#[serde(rename_all="camelCase")]struct CustomPlatform{id:String,name:String,url:String,icon:Option<String>,color:Option<String>,#[serde(default)]categories:Vec<String>,country:Option<String>,access:String}
 
 async fn get_json<T:for<'de> Deserialize<'de>>(url:&str)->Result<T,String>{
     let response=Request::get(url).send().await.map_err(|e|e.to_string())?;
@@ -56,6 +58,8 @@ fn duration(value:Option<u64>)->String{
     if s>=3600{format!("{}:{:02}:{:02}",s/3600,(s%3600)/60,s%60)}else{format!("{}:{:02}",s/60,s%60)}
 }
 fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>){selected.set(Some(item));}
+
+fn load_platforms(country:String,platforms:WriteSignal<Vec<PlatformEntry>>,error:WriteSignal<String>){let code=if country=="WORLD"{"IN".to_string()}else{country.clone()};spawn_local(async move{let mut result=match get_json::<Vec<PlatformEntry>>(&format!("/api/platforms/{code}")).await{Ok(v)=>v,Err(e)=>{error.set(e);return}};if let Some(profile)=profile_id(){match get_json::<CustomPlatformResponse>(&format!("/api/profiles/{profile}/platforms")).await{Ok(data)=>{for p in data.platforms{if p.country.as_ref().is_some_and(|c|country!="WORLD"&&c!=&country){continue}result.push(PlatformEntry{id:format!("custom-{}",p.id),name:p.name,url:p.url,icon:p.icon.unwrap_or_else(||"↗".into()),color:p.color.unwrap_or_else(||"#64748b".into()),description:p.categories.join(", "),access:p.access,access_note:"Custom profile platform".into()});}},Err(e)=>error.set(e)}}platforms.set(result);});}
 
 fn load_library(items:WriteSignal<Vec<MediaItem>>,entry_ids:WriteSignal<HashMap<String,String>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
  let Some(profile)=profile_id()else{error.set("Choose a profile in the Profiles menu first.".into());return};
@@ -116,6 +120,9 @@ fn App()->impl IntoView{
     let (categories,set_categories)=signal(Vec::<CategorySubject>::new());
     let (selected_category,set_selected_category)=signal(None::<CategorySubject>);
     let (platforms,set_platforms)=signal(Vec::<PlatformEntry>::new());
+    let (custom_platform_name,set_custom_platform_name)=signal(String::new());
+    let (custom_platform_url,set_custom_platform_url)=signal(String::new());
+    let (custom_platform_categories,set_custom_platform_categories)=signal(String::new());
     let (selected,set_selected)=signal(None::<MediaItem>);
     let (loading,set_loading)=signal(false);
     let (error,set_error)=signal(String::new());
@@ -162,8 +169,7 @@ fn App()->impl IntoView{
                     <button class=move || if view.get()=="categories"{"nav active"}else{"nav"} on:click=move |_|set_view.set("categories".into())>"◈ "<span>"Categories"</span></button>
                     <button class=move || if view.get()=="platforms"{"nav active"}else{"nav"} on:click=move |_|{
                         set_view.set("platforms".into());
-                        let code=if country.get()=="WORLD"{"IN".to_string()}else{country.get()};
-                        spawn_local(async move{match get_json::<Vec<PlatformEntry>>(&format!("/api/platforms/{code}")).await{Ok(v)=>set_platforms.set(v),Err(e)=>set_error.set(e)}});
+                        load_platforms(country.get(),set_platforms,set_error);
                     }>"▦ "<span>"Platforms"</span></button>
                     <button class=move || if view.get()=="library"{"nav active"}else{"nav"} on:click=move |_|set_view.set("library".into())>"▤ "<span>"Library"</span></button>
                     <Show when=move || adult_enabled.get() fallback=|| ()>
