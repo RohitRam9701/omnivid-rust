@@ -1,3 +1,842 @@
 {
-  "adultSites": []
+  "adultSites": [
+    {
+      "id": "spectrum",
+      "name": "Spectrum",
+      "url": "https://spectrum.omnvid.local",
+      "categories": [
+        "video-platforms-in-app-platform"
+      ],
+      "kind": "video"
+    },
+    {
+      "id": "pornhub",
+      "name": "Pornhub",
+      "url": "https://www.pornhub.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.pornhub.com/search?q={q}",
+      "watchUrl": "https://www.pornhub.com/view_video.php?viewkey={id}",
+      "embedUrl": "https://www.pornhub.com/embed/{id}",
+      "thumbPattern": "https://ci.phncdn.com/videos/{id}/"
+    },
+    {
+      "id": "xvideos",
+      "name": "XVideos",
+      "url": "https://www.xvideos.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.xvideos.com/?q={q}&stype=relevance",
+      "watchUrl": "https://www.xvideos.com/video{id}/",
+      "embedUrl": "https://www.xvideos.com/embedframe/{id}"
+    },
+    {
+      "id": "xnxx",
+      "name": "XNXX",
+      "url": "https://www.xnxx.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.xnxx.com/search?q={q}",
+      "watchUrl": "https://www.xnxx.com/video-{id}/"
+    },
+    {
+      "id": "xhamster",
+      "name": "XHamster",
+      "url": "https://xhamster.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://xhamster.com/search?q={q}",
+      "watchUrl": "https://xhamster.com/videos/{id}",
+      "embedUrl": "https://xhamster.com/xembed.php?video={id}"
+    },
+    {
+      "id": "redtube",
+      "name": "RedTube",
+      "url": "https://www.redtube.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.redtube.com/?q={q}",
+      "watchUrl": "https://www.redtube.com/{id}",
+      "embedUrl": "https://embed.redtube.com/?id={id}"
+    },
+    {
+      "id": "youporn",
+      "name": "YouPorn",
+      "url": "https://www.youporn.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.youporn.com/search/?q={q}",
+      "watchUrl": "https://www.youporn.com/watch/{id}",
+      "embedUrl": "https://www.youporn.com/embed/{id}"
+    },
+    {
+      "id": "eporner",
+      "name": "EPorner",
+      "url": "https://www.eporner.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.eporner.com/search/?q={q}",
+      "watchUrl": "https://www.eporner.com/video/{id}/",
+      "embedUrl": "https://www.eporner.com/embed/{id}/"
+    },
+    {
+      "id": "spankbang",
+      "name": "SpankBang",
+      "url": "https://spankbang.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://spankbang.com/s/{q}",
+      "watchUrl": "https://spankbang.com/{id}/",
+      "embedUrl": "https://spankbang.com/{id}/embed/"
+    },
+    {
+      "id": "tnaflix",
+      "name": "TNAFlix",
+      "url": "https://www.tnaflix.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ]
+    },
+    {
+      "id": "porn300",
+      "name": "Porn300",
+      "url": "https://www.porn300.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ]
+    },
+    {
+      "id": "beeg",
+      "name": "Beeg",
+      "url": "https://beeg.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://beeg.com/?q={q}",
+      "watchUrl": "https://beeg.com/?v={id}",
+      "embedUrl": "https://beeg.com/-{id}"
+    },
+    {
+      "id": "tube8",
+      "name": "Tube8",
+      "url": "https://www.tube8.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://www.tube8.com/search?q={q}",
+      "watchUrl": "https://www.tube8.com/{id}",
+      "embedUrl": "https://www.tube8.com/embed/{id}/"
+    },
+    {
+      "id": "pornone",
+      "name": "PornOne",
+      "url": "https://pornone.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ]
+    },
+    {
+      "id": "hqporner",
+      "name": "HQPorner",
+      "url": "https://hqporner.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ],
+      "kind": "video",
+      "searchUrl": "https://hqporner.com/search?q={q}",
+      "watchUrl": "https://hqporner.com/video/{id}",
+      "embedUrl": "https://hqporner.com/embed/{id}"
+    },
+    {
+      "id": "erome",
+      "name": "Erome",
+      "url": "https://www.erome.com",
+      "categories": [
+        "video-platforms-free-tube-sites"
+      ]
+    },
+    {
+      "id": "brazzers",
+      "name": "Brazzers",
+      "url": "https://www.brazzers.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "evil-angel",
+      "name": "Evil Angel",
+      "url": "https://www.evilangel.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "vixen",
+      "name": "Vixen",
+      "url": "https://www.vixen.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "bellesa",
+      "name": "Bellesa",
+      "url": "https://www.bellesa.co",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "adult-time",
+      "name": "Adult Time",
+      "url": "https://www.adulttime.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "bangbros",
+      "name": "BangBros",
+      "url": "https://bangbros.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "reality-kings",
+      "name": "Reality Kings",
+      "url": "https://www.realitykings.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "pure-taboo",
+      "name": "Pure Taboo",
+      "url": "https://www.puretaboo.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "tushy",
+      "name": "Tushy",
+      "url": "https://www.tushy.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "deeper",
+      "name": "Deeper",
+      "url": "https://deeper.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "blacked",
+      "name": "Blacked",
+      "url": "https://www.blacked.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "girlsway",
+      "name": "Girlsway",
+      "url": "https://www.girlsway.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "team-skeet",
+      "name": "Team Skeet",
+      "url": "https://teamskeet.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "naughty-america",
+      "name": "Naughty America",
+      "url": "https://www.naughtyamerica.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "digital-playground",
+      "name": "Digital Playground",
+      "url": "https://www.digitalplayground.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "private",
+      "name": "Private",
+      "url": "https://www.private.com",
+      "categories": [
+        "video-platforms-premium-studios"
+      ]
+    },
+    {
+      "id": "onlyfans",
+      "name": "OnlyFans",
+      "url": "https://onlyfans.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "fansly",
+      "name": "Fansly",
+      "url": "https://fansly.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "manyvids",
+      "name": "ManyVids",
+      "url": "https://www.manyvids.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "clips4sale",
+      "name": "Clips4Sale",
+      "url": "https://www.clips4sale.com",
+      "categories": [
+        "creator-platforms-clip-markets",
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "loyalfans",
+      "name": "LoyalFans",
+      "url": "https://www.loyalfans.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "fancentro",
+      "name": "FanCentro",
+      "url": "https://fancentro.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "justfor-fans",
+      "name": "JustFor.fans",
+      "url": "https://justfor.fans",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "fanvue",
+      "name": "Fanvue",
+      "url": "https://www.fanvue.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "mym",
+      "name": "MYM",
+      "url": "https://mym.fans",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "admireme",
+      "name": "AdmireMe",
+      "url": "https://admireme.vip",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "iwantclips",
+      "name": "iWantClips",
+      "url": "https://iwantclips.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "passes",
+      "name": "Passes",
+      "url": "https://passes.com",
+      "categories": [
+        "creator-platforms-subscription-platforms"
+      ]
+    },
+    {
+      "id": "chaturbate",
+      "name": "Chaturbate",
+      "url": "https://chaturbate.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "stripchat",
+      "name": "Stripchat",
+      "url": "https://stripchat.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "livejasmin",
+      "name": "LiveJasmin",
+      "url": "https://www.livejasmin.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "camsoda",
+      "name": "CamSoda",
+      "url": "https://www.camsoda.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "bongacams",
+      "name": "BongaCams",
+      "url": "https://bongacams.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "myfreecams",
+      "name": "MyFreeCams",
+      "url": "https://www.myfreecams.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "cam4",
+      "name": "CAM4",
+      "url": "https://www.cam4.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "flirt4free",
+      "name": "Flirt4Free",
+      "url": "https://www.flirt4free.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "streamate",
+      "name": "Streamate",
+      "url": "https://www.streamate.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "jerkmate",
+      "name": "Jerkmate",
+      "url": "https://jerkmate.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "imlive",
+      "name": "ImLive",
+      "url": "https://www.imlive.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "xlovecam",
+      "name": "XLoveCam",
+      "url": "https://www.xlovecam.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "sextpanther",
+      "name": "SextPanther",
+      "url": "https://sextpanther.com",
+      "categories": [
+        "live-cams-live-video-cams"
+      ]
+    },
+    {
+      "id": "niteflirt",
+      "name": "NiteFlirt",
+      "url": "https://www.niteflirt.com",
+      "categories": [
+        "live-cams-phone-chat"
+      ]
+    },
+    {
+      "id": "kink-com",
+      "name": "Kink.com",
+      "url": "https://www.kink.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "fetlife",
+      "name": "FetLife",
+      "url": "https://fetlife.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "alt-com",
+      "name": "Alt.com",
+      "url": "https://www.alt.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "femdom-empire",
+      "name": "Femdom Empire",
+      "url": "https://femdomempire.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "bound-gods",
+      "name": "Bound Gods",
+      "url": "https://www.boundgods.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "house-of-gord",
+      "name": "House of Gord",
+      "url": "https://houseofgord.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "bondage-com",
+      "name": "Bondage.com",
+      "url": "https://www.bondage.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "pascalssubsluts",
+      "name": "PascalsSubSluts",
+      "url": "https://pascalssubsluts.com",
+      "categories": [
+        "fetish-bdsm-bdsm-domination"
+      ]
+    },
+    {
+      "id": "loveherfeet",
+      "name": "LoveHerFeet",
+      "url": "https://loveherfeet.com",
+      "categories": [
+        "fetish-bdsm-fetish-sites"
+      ]
+    },
+    {
+      "id": "thebestfetishsites",
+      "name": "TheBestFetishSites",
+      "url": "https://thebestfetishsites.com",
+      "categories": [
+        "fetish-bdsm-fetish-sites"
+      ]
+    },
+    {
+      "id": "literotica",
+      "name": "Literotica",
+      "url": "https://www.literotica.com",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "lush-stories",
+      "name": "Lush Stories",
+      "url": "https://www.lushstories.com",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "archive-of-our-own",
+      "name": "Archive of Our Own",
+      "url": "https://archiveofourown.org",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "nifty-archive",
+      "name": "Nifty Archive",
+      "url": "https://www.nifty.org",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "kristen-archives",
+      "name": "Kristen Archives",
+      "url": "https://www.kristen-archives.com",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "storiesonline",
+      "name": "StoriesOnline",
+      "url": "https://storiesonline.net",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "bdsm-cafe",
+      "name": "BDSM Cafe",
+      "url": "https://www.bdsmcafe.com",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "mcstories",
+      "name": "MCStories",
+      "url": "https://mcstories.com",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "asstr",
+      "name": "ASSTR",
+      "url": "https://asstr.org",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "bellesa-stories",
+      "name": "Bellesa Stories",
+      "url": "https://www.bellesa.co",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "smutlib",
+      "name": "SmutLib",
+      "url": "https://smutlib.com",
+      "categories": [
+        "erotic-media-erotic-stories"
+      ]
+    },
+    {
+      "id": "quinn",
+      "name": "Quinn",
+      "url": "https://www.tryquinn.com",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "dipsea",
+      "name": "Dipsea",
+      "url": "https://www.dipsea.com",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "bloom-stories",
+      "name": "Bloom Stories",
+      "url": "https://www.bloomstories.com",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "audiodesires",
+      "name": "Audiodesires",
+      "url": "https://audiodesires.com",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "ferly",
+      "name": "Ferly",
+      "url": "https://weareferly.com",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "bellesa-audio",
+      "name": "Bellesa Audio",
+      "url": "https://www.bellesa.co",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "r-gonewildaudio",
+      "name": "r/GoneWildAudio",
+      "url": "https://www.reddit.com/r/gonewildaudio/",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "soundgasm",
+      "name": "Soundgasm",
+      "url": "https://soundgasm.net",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "literotica-audio",
+      "name": "Literotica Audio",
+      "url": "https://www.literotica.com",
+      "categories": [
+        "erotic-media-erotic-audio"
+      ]
+    },
+    {
+      "id": "planned-parenthood",
+      "name": "Planned Parenthood",
+      "url": "https://www.plannedparenthood.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "scarleteen",
+      "name": "Scarleteen",
+      "url": "https://www.scarleteen.com",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "bedsider",
+      "name": "Bedsider",
+      "url": "https://www.bedsider.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "sex-etc",
+      "name": "Sex, Etc.",
+      "url": "https://sexetc.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "amaze",
+      "name": "AMAZE",
+      "url": "https://amaze.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "go-ask-alice",
+      "name": "Go Ask Alice!",
+      "url": "https://goaskalice.columbia.edu",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "i-wanna-know",
+      "name": "I Wanna Know",
+      "url": "https://www.iwannaknow.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "power-to-decide",
+      "name": "Power to Decide",
+      "url": "https://powertodecide.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "guerrilla-sex-ed",
+      "name": "Guerrilla Sex Ed",
+      "url": "https://guerrillasexed.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "sex-positive-families",
+      "name": "Sex Positive Families",
+      "url": "https://sexpositivefamilies.com",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    },
+    {
+      "id": "kinsey-institute",
+      "name": "Kinsey Institute",
+      "url": "https://kinseyinstitute.org",
+      "categories": [
+        "sex-education-health-sex-education"
+      ]
+    }
+  ]
 }
