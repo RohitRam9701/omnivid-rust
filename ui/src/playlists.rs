@@ -1,7 +1,7 @@
 use gloo_net::http::Request;
 use leptos::{prelude::*,task::spawn_local};
 use serde::{Deserialize,Serialize};
-use crate::domain::media::MediaItem;
+use crate::MediaItem;
 
 #[derive(Clone,Debug,Deserialize,Serialize,PartialEq)]
 #[serde(rename_all="camelCase")]
