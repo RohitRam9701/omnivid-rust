@@ -329,7 +329,7 @@ fn App()->impl IntoView{
                         </div>
                     </div>
                 </div>
-            })})}
+            }})}
         </div>
     }
 }
