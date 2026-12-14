@@ -1,0 +1,2188 @@
+{
+  "global": {
+    "code": "WORLD",
+    "name": "Global",
+    "continent": null,
+    "keyword": "",
+    "languages": [],
+    "redditSubs": [
+      "videos"
+    ],
+    "archiveLanguages": []
+  },
+  "countries": [
+    {
+      "code": "AF",
+      "name": "Afghanistan",
+      "continent": "asia",
+      "keyword": "Afghanistan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AM",
+      "name": "Armenia",
+      "continent": "asia",
+      "keyword": "Armenia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AZ",
+      "name": "Azerbaijan",
+      "continent": "asia",
+      "keyword": "Azerbaijan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BH",
+      "name": "Bahrain",
+      "continent": "asia",
+      "keyword": "Bahrain",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "continent": "asia",
+      "keyword": "Bangladesh",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BT",
+      "name": "Bhutan",
+      "continent": "asia",
+      "keyword": "Bhutan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BN",
+      "name": "Brunei",
+      "continent": "asia",
+      "keyword": "Brunei",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KH",
+      "name": "Cambodia",
+      "continent": "asia",
+      "keyword": "Cambodia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "continent": "asia",
+      "keyword": "China",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CY",
+      "name": "Cyprus",
+      "continent": "asia",
+      "keyword": "Cyprus",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
+      "continent": "asia",
+      "keyword": "Georgia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "continent": "asia",
+      "keyword": "India",
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "redditSubs": [
+        "india",
+        "bollywood",
+        "IndiaSpeaks"
+      ],
+      "archiveLanguages": [
+        "hindi",
+        "tamil",
+        "telugu",
+        "bengali"
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "continent": "asia",
+      "keyword": "Indonesia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IR",
+      "name": "Iran",
+      "continent": "asia",
+      "keyword": "Iran",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IQ",
+      "name": "Iraq",
+      "continent": "asia",
+      "keyword": "Iraq",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "continent": "asia",
+      "keyword": "Israel",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "continent": "asia",
+      "keyword": "Japan",
+      "languages": [
+        "ja"
+      ],
+      "redditSubs": [
+        "japan",
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "JO",
+      "name": "Jordan",
+      "continent": "asia",
+      "keyword": "Jordan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "continent": "asia",
+      "keyword": "Kazakhstan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KW",
+      "name": "Kuwait",
+      "continent": "asia",
+      "keyword": "Kuwait",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KG",
+      "name": "Kyrgyzstan",
+      "continent": "asia",
+      "keyword": "Kyrgyzstan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LA",
+      "name": "Laos",
+      "continent": "asia",
+      "keyword": "Laos",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LB",
+      "name": "Lebanon",
+      "continent": "asia",
+      "keyword": "Lebanon",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "continent": "asia",
+      "keyword": "Malaysia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MV",
+      "name": "Maldives",
+      "continent": "asia",
+      "keyword": "Maldives",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MN",
+      "name": "Mongolia",
+      "continent": "asia",
+      "keyword": "Mongolia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MM",
+      "name": "Myanmar",
+      "continent": "asia",
+      "keyword": "Myanmar",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NP",
+      "name": "Nepal",
+      "continent": "asia",
+      "keyword": "Nepal",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KP",
+      "name": "North Korea",
+      "continent": "asia",
+      "keyword": "North Korea",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "OM",
+      "name": "Oman",
+      "continent": "asia",
+      "keyword": "Oman",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PK",
+      "name": "Pakistan",
+      "continent": "asia",
+      "keyword": "Pakistan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PS",
+      "name": "Palestine",
+      "continent": "asia",
+      "keyword": "Palestine",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "continent": "asia",
+      "keyword": "Philippines",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
+      "continent": "asia",
+      "keyword": "Qatar",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "continent": "asia",
+      "keyword": "Saudi Arabia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "continent": "asia",
+      "keyword": "Singapore",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "continent": "asia",
+      "keyword": "South Korea",
+      "languages": [
+        "ko"
+      ],
+      "redditSubs": [
+        "korea",
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LK",
+      "name": "Sri Lanka",
+      "continent": "asia",
+      "keyword": "Sri Lanka",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SY",
+      "name": "Syria",
+      "continent": "asia",
+      "keyword": "Syria",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TJ",
+      "name": "Tajikistan",
+      "continent": "asia",
+      "keyword": "Tajikistan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "continent": "asia",
+      "keyword": "Thailand",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TL",
+      "name": "Timor-Leste",
+      "continent": "asia",
+      "keyword": "Timor-Leste",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "continent": "asia",
+      "keyword": "Turkey",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TM",
+      "name": "Turkmenistan",
+      "continent": "asia",
+      "keyword": "Turkmenistan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "continent": "asia",
+      "keyword": "United Arab Emirates",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "UZ",
+      "name": "Uzbekistan",
+      "continent": "asia",
+      "keyword": "Uzbekistan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "continent": "asia",
+      "keyword": "Vietnam",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "YE",
+      "name": "Yemen",
+      "continent": "asia",
+      "keyword": "Yemen",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "DZ",
+      "name": "Algeria",
+      "continent": "africa",
+      "keyword": "Algeria",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AO",
+      "name": "Angola",
+      "continent": "africa",
+      "keyword": "Angola",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BJ",
+      "name": "Benin",
+      "continent": "africa",
+      "keyword": "Benin",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BW",
+      "name": "Botswana",
+      "continent": "africa",
+      "keyword": "Botswana",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BF",
+      "name": "Burkina Faso",
+      "continent": "africa",
+      "keyword": "Burkina Faso",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BI",
+      "name": "Burundi",
+      "continent": "africa",
+      "keyword": "Burundi",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CV",
+      "name": "Cabo Verde",
+      "continent": "africa",
+      "keyword": "Cabo Verde",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CM",
+      "name": "Cameroon",
+      "continent": "africa",
+      "keyword": "Cameroon",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CF",
+      "name": "Central African Republic",
+      "continent": "africa",
+      "keyword": "Central African Republic",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TD",
+      "name": "Chad",
+      "continent": "africa",
+      "keyword": "Chad",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KM",
+      "name": "Comoros",
+      "continent": "africa",
+      "keyword": "Comoros",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CD",
+      "name": "Democratic Republic of the Congo",
+      "continent": "africa",
+      "keyword": "Democratic Republic of the Congo",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CG",
+      "name": "Republic of the Congo",
+      "continent": "africa",
+      "keyword": "Republic of the Congo",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CI",
+      "name": "Côte d'Ivoire",
+      "continent": "africa",
+      "keyword": "Côte d'Ivoire",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "DJ",
+      "name": "Djibouti",
+      "continent": "africa",
+      "keyword": "Djibouti",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "EG",
+      "name": "Egypt",
+      "continent": "africa",
+      "keyword": "Egypt",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GQ",
+      "name": "Equatorial Guinea",
+      "continent": "africa",
+      "keyword": "Equatorial Guinea",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ER",
+      "name": "Eritrea",
+      "continent": "africa",
+      "keyword": "Eritrea",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SZ",
+      "name": "Eswatini",
+      "continent": "africa",
+      "keyword": "Eswatini",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopia",
+      "continent": "africa",
+      "keyword": "Ethiopia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GA",
+      "name": "Gabon",
+      "continent": "africa",
+      "keyword": "Gabon",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GM",
+      "name": "Gambia",
+      "continent": "africa",
+      "keyword": "Gambia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GH",
+      "name": "Ghana",
+      "continent": "africa",
+      "keyword": "Ghana",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GN",
+      "name": "Guinea",
+      "continent": "africa",
+      "keyword": "Guinea",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GW",
+      "name": "Guinea-Bissau",
+      "continent": "africa",
+      "keyword": "Guinea-Bissau",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KE",
+      "name": "Kenya",
+      "continent": "africa",
+      "keyword": "Kenya",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LS",
+      "name": "Lesotho",
+      "continent": "africa",
+      "keyword": "Lesotho",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LR",
+      "name": "Liberia",
+      "continent": "africa",
+      "keyword": "Liberia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LY",
+      "name": "Libya",
+      "continent": "africa",
+      "keyword": "Libya",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MG",
+      "name": "Madagascar",
+      "continent": "africa",
+      "keyword": "Madagascar",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MW",
+      "name": "Malawi",
+      "continent": "africa",
+      "keyword": "Malawi",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ML",
+      "name": "Mali",
+      "continent": "africa",
+      "keyword": "Mali",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MR",
+      "name": "Mauritania",
+      "continent": "africa",
+      "keyword": "Mauritania",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MU",
+      "name": "Mauritius",
+      "continent": "africa",
+      "keyword": "Mauritius",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
+      "continent": "africa",
+      "keyword": "Morocco",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MZ",
+      "name": "Mozambique",
+      "continent": "africa",
+      "keyword": "Mozambique",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NA",
+      "name": "Namibia",
+      "continent": "africa",
+      "keyword": "Namibia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NE",
+      "name": "Niger",
+      "continent": "africa",
+      "keyword": "Niger",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NG",
+      "name": "Nigeria",
+      "continent": "africa",
+      "keyword": "Nigeria",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "RW",
+      "name": "Rwanda",
+      "continent": "africa",
+      "keyword": "Rwanda",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ST",
+      "name": "Sao Tome and Principe",
+      "continent": "africa",
+      "keyword": "Sao Tome and Principe",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SN",
+      "name": "Senegal",
+      "continent": "africa",
+      "keyword": "Senegal",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SC",
+      "name": "Seychelles",
+      "continent": "africa",
+      "keyword": "Seychelles",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SL",
+      "name": "Sierra Leone",
+      "continent": "africa",
+      "keyword": "Sierra Leone",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SO",
+      "name": "Somalia",
+      "continent": "africa",
+      "keyword": "Somalia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "continent": "africa",
+      "keyword": "South Africa",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SS",
+      "name": "South Sudan",
+      "continent": "africa",
+      "keyword": "South Sudan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SD",
+      "name": "Sudan",
+      "continent": "africa",
+      "keyword": "Sudan",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TZ",
+      "name": "Tanzania",
+      "continent": "africa",
+      "keyword": "Tanzania",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TG",
+      "name": "Togo",
+      "continent": "africa",
+      "keyword": "Togo",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TN",
+      "name": "Tunisia",
+      "continent": "africa",
+      "keyword": "Tunisia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "UG",
+      "name": "Uganda",
+      "continent": "africa",
+      "keyword": "Uganda",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ZM",
+      "name": "Zambia",
+      "continent": "africa",
+      "keyword": "Zambia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ZW",
+      "name": "Zimbabwe",
+      "continent": "africa",
+      "keyword": "Zimbabwe",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AL",
+      "name": "Albania",
+      "continent": "europe",
+      "keyword": "Albania",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AD",
+      "name": "Andorra",
+      "continent": "europe",
+      "keyword": "Andorra",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "continent": "europe",
+      "keyword": "Austria",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BY",
+      "name": "Belarus",
+      "continent": "europe",
+      "keyword": "Belarus",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "continent": "europe",
+      "keyword": "Belgium",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BA",
+      "name": "Bosnia and Herzegovina",
+      "continent": "europe",
+      "keyword": "Bosnia and Herzegovina",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BG",
+      "name": "Bulgaria",
+      "continent": "europe",
+      "keyword": "Bulgaria",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "HR",
+      "name": "Croatia",
+      "continent": "europe",
+      "keyword": "Croatia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CZ",
+      "name": "Czechia",
+      "continent": "europe",
+      "keyword": "Czechia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "continent": "europe",
+      "keyword": "Denmark",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "EE",
+      "name": "Estonia",
+      "continent": "europe",
+      "keyword": "Estonia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
+      "continent": "europe",
+      "keyword": "Finland",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "continent": "europe",
+      "keyword": "France",
+      "languages": [
+        "fr"
+      ],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "continent": "europe",
+      "keyword": "Germany",
+      "languages": [
+        "de"
+      ],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GR",
+      "name": "Greece",
+      "continent": "europe",
+      "keyword": "Greece",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "VA",
+      "name": "Holy See (Vatican City)",
+      "continent": "europe",
+      "keyword": "Holy See (Vatican City)",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "HU",
+      "name": "Hungary",
+      "continent": "europe",
+      "keyword": "Hungary",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IS",
+      "name": "Iceland",
+      "continent": "europe",
+      "keyword": "Iceland",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "continent": "europe",
+      "keyword": "Ireland",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "continent": "europe",
+      "keyword": "Italy",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LV",
+      "name": "Latvia",
+      "continent": "europe",
+      "keyword": "Latvia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LI",
+      "name": "Liechtenstein",
+      "continent": "europe",
+      "keyword": "Liechtenstein",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LT",
+      "name": "Lithuania",
+      "continent": "europe",
+      "keyword": "Lithuania",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LU",
+      "name": "Luxembourg",
+      "continent": "europe",
+      "keyword": "Luxembourg",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MT",
+      "name": "Malta",
+      "continent": "europe",
+      "keyword": "Malta",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MD",
+      "name": "Moldova",
+      "continent": "europe",
+      "keyword": "Moldova",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MC",
+      "name": "Monaco",
+      "continent": "europe",
+      "keyword": "Monaco",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ME",
+      "name": "Montenegro",
+      "continent": "europe",
+      "keyword": "Montenegro",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "continent": "europe",
+      "keyword": "Netherlands",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MK",
+      "name": "North Macedonia",
+      "continent": "europe",
+      "keyword": "North Macedonia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "continent": "europe",
+      "keyword": "Norway",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "continent": "europe",
+      "keyword": "Poland",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PT",
+      "name": "Portugal",
+      "continent": "europe",
+      "keyword": "Portugal",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "continent": "europe",
+      "keyword": "Romania",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "continent": "europe",
+      "keyword": "Russia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SM",
+      "name": "San Marino",
+      "continent": "europe",
+      "keyword": "San Marino",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "RS",
+      "name": "Serbia",
+      "continent": "europe",
+      "keyword": "Serbia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SK",
+      "name": "Slovakia",
+      "continent": "europe",
+      "keyword": "Slovakia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SI",
+      "name": "Slovenia",
+      "continent": "europe",
+      "keyword": "Slovenia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "continent": "europe",
+      "keyword": "Spain",
+      "languages": [
+        "es"
+      ],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "continent": "europe",
+      "keyword": "Sweden",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "continent": "europe",
+      "keyword": "Switzerland",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "continent": "europe",
+      "keyword": "Ukraine",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "continent": "europe",
+      "keyword": "United Kingdom",
+      "languages": [],
+      "redditSubs": [
+        "unitedkingdom",
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AG",
+      "name": "Antigua and Barbuda",
+      "continent": "north-america",
+      "keyword": "Antigua and Barbuda",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BS",
+      "name": "Bahamas",
+      "continent": "north-america",
+      "keyword": "Bahamas",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BB",
+      "name": "Barbados",
+      "continent": "north-america",
+      "keyword": "Barbados",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BZ",
+      "name": "Belize",
+      "continent": "north-america",
+      "keyword": "Belize",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "continent": "north-america",
+      "keyword": "Canada",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CR",
+      "name": "Costa Rica",
+      "continent": "north-america",
+      "keyword": "Costa Rica",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CU",
+      "name": "Cuba",
+      "continent": "north-america",
+      "keyword": "Cuba",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "DM",
+      "name": "Dominica",
+      "continent": "north-america",
+      "keyword": "Dominica",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "DO",
+      "name": "Dominican Republic",
+      "continent": "north-america",
+      "keyword": "Dominican Republic",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SV",
+      "name": "El Salvador",
+      "continent": "north-america",
+      "keyword": "El Salvador",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GD",
+      "name": "Grenada",
+      "continent": "north-america",
+      "keyword": "Grenada",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GT",
+      "name": "Guatemala",
+      "continent": "north-america",
+      "keyword": "Guatemala",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "HT",
+      "name": "Haiti",
+      "continent": "north-america",
+      "keyword": "Haiti",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "HN",
+      "name": "Honduras",
+      "continent": "north-america",
+      "keyword": "Honduras",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "JM",
+      "name": "Jamaica",
+      "continent": "north-america",
+      "keyword": "Jamaica",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "continent": "north-america",
+      "keyword": "Mexico",
+      "languages": [
+        "es"
+      ],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NI",
+      "name": "Nicaragua",
+      "continent": "north-america",
+      "keyword": "Nicaragua",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
+      "continent": "north-america",
+      "keyword": "Panama",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KN",
+      "name": "Saint Kitts and Nevis",
+      "continent": "north-america",
+      "keyword": "Saint Kitts and Nevis",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "LC",
+      "name": "Saint Lucia",
+      "continent": "north-america",
+      "keyword": "Saint Lucia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "continent": "north-america",
+      "keyword": "Saint Vincent and the Grenadines",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TT",
+      "name": "Trinidad and Tobago",
+      "continent": "north-america",
+      "keyword": "Trinidad and Tobago",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "continent": "north-america",
+      "keyword": "United States",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "continent": "south-america",
+      "keyword": "Argentina",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
+      "continent": "south-america",
+      "keyword": "Bolivia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "continent": "south-america",
+      "keyword": "Brazil",
+      "languages": [
+        "pt"
+      ],
+      "redditSubs": [
+        "brasil",
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CL",
+      "name": "Chile",
+      "continent": "south-america",
+      "keyword": "Chile",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "continent": "south-america",
+      "keyword": "Colombia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "EC",
+      "name": "Ecuador",
+      "continent": "south-america",
+      "keyword": "Ecuador",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "GY",
+      "name": "Guyana",
+      "continent": "south-america",
+      "keyword": "Guyana",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PY",
+      "name": "Paraguay",
+      "continent": "south-america",
+      "keyword": "Paraguay",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
+      "continent": "south-america",
+      "keyword": "Peru",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SR",
+      "name": "Suriname",
+      "continent": "south-america",
+      "keyword": "Suriname",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "UY",
+      "name": "Uruguay",
+      "continent": "south-america",
+      "keyword": "Uruguay",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "VE",
+      "name": "Venezuela",
+      "continent": "south-america",
+      "keyword": "Venezuela",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "continent": "oceania",
+      "keyword": "Australia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "FJ",
+      "name": "Fiji",
+      "continent": "oceania",
+      "keyword": "Fiji",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "KI",
+      "name": "Kiribati",
+      "continent": "oceania",
+      "keyword": "Kiribati",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "MH",
+      "name": "Marshall Islands",
+      "continent": "oceania",
+      "keyword": "Marshall Islands",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "FM",
+      "name": "Micronesia",
+      "continent": "oceania",
+      "keyword": "Micronesia",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NR",
+      "name": "Nauru",
+      "continent": "oceania",
+      "keyword": "Nauru",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
+      "continent": "oceania",
+      "keyword": "New Zealand",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PW",
+      "name": "Palau",
+      "continent": "oceania",
+      "keyword": "Palau",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "PG",
+      "name": "Papua New Guinea",
+      "continent": "oceania",
+      "keyword": "Papua New Guinea",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "WS",
+      "name": "Samoa",
+      "continent": "oceania",
+      "keyword": "Samoa",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "SB",
+      "name": "Solomon Islands",
+      "continent": "oceania",
+      "keyword": "Solomon Islands",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TO",
+      "name": "Tonga",
+      "continent": "oceania",
+      "keyword": "Tonga",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "TV",
+      "name": "Tuvalu",
+      "continent": "oceania",
+      "keyword": "Tuvalu",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    },
+    {
+      "code": "VU",
+      "name": "Vanuatu",
+      "continent": "oceania",
+      "keyword": "Vanuatu",
+      "languages": [],
+      "redditSubs": [
+        "videos"
+      ],
+      "archiveLanguages": []
+    }
+  ]
+}
