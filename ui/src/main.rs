@@ -1,0 +1,219 @@
+use gloo_net::http::Request;
+use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all="camelCase")]
+struct Country { code:String, name:String, continent:String }
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all="camelCase")]
+struct SourceStatus { platform_id:String, name:String, state:String, count:usize, message:Option<String> }
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all="camelCase")]
+struct MediaItem {
+    id:String, platform_id:String, title:String, creator:String, url:String,
+    thumbnail:Option<String>, embed_url:Option<String>, description:Option<String>,
+    duration_seconds:Option<u64>, views:Option<u64>, likes:Option<u64>, viewers:Option<u64>,
+    published_at:Option<String>, is_live:bool, kind:String, note:Option<String>
+}
+#[derive(Clone, Debug, Deserialize)]
+#[serde(rename_all="camelCase")]
+struct FeedResponse { items:Vec<MediaItem>, sources:Vec<SourceStatus>, error:Option<String> }
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all="camelCase")]
+struct CategoryTopic { name:String, sub_related_terms:Vec<String> }
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+struct CategorySubcategory { id:String, name:String, topics:Vec<CategoryTopic> }
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+struct CategorySubject { id:String, name:String, icon:String, color:String, description:String, subcategories:Vec<CategorySubcategory> }
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all="camelCase")]
+struct PlatformEntry { id:String, name:String, url:String, icon:String, color:String, description:String, access:String, access_note:String }
+
+async fn get_json<T:for<'de> Deserialize<'de>>(url:&str)->Result<T,String>{
+    let response=Request::get(url).send().await.map_err(|e|e.to_string())?;
+    if !response.ok(){return Err(format!("Request failed: HTTP {}",response.status()));}
+    response.json::<T>().await.map_err(|e|e.to_string())
+}
+async fn post_json<T:for<'de> Deserialize<'de>,B:Serialize>(url:&str,body:&B)->Result<T,String>{
+    let body=serde_json::to_string(body).map_err(|e|e.to_string())?;
+    let request=Request::post(url).header("Content-Type","application/json").body(body).map_err(|e|e.to_string())?;
+    let response=request.send().await.map_err(|e|e.to_string())?;
+    if !response.ok(){return Err(format!("Request failed: HTTP {}",response.status()));}
+    response.json::<T>().await.map_err(|e|e.to_string())
+}
+fn profile_id()->Option<String>{
+    web_sys::window()?.session_storage().ok()??.get_item("omnivid.profileId").ok()?
+}
+fn duration(value:Option<u64>)->String{
+    let Some(s)=value else{return String::new()};
+    if s>=3600{format!("{}:{:02}:{:02}",s/3600,(s%3600)/60,s%60)}else{format!("{}:{:02}",s/60,s%60)}
+}
+fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>){selected.set(Some(item));}
+
+fn load_feed(country:String,filter:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
+    loading.set(true);error.set(String::new());
+    spawn_local(async move{
+        let url=format!("/api/feed?filter={filter}&country={country}");
+        match get_json::<FeedResponse>(&url).await{
+            Ok(data)=>{items.set(data.items);sources.set(data.sources);if let Some(e)=data.error{error.set(e)}},
+            Err(e)=>error.set(e)
+        }
+        loading.set(false);
+    });
+}
+fn load_search(query:String,country:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
+    if query.trim().len()<2{error.set("Enter at least two characters to search.".into());return;}
+    loading.set(true);error.set(String::new());
+    spawn_local(async move{
+        let body=serde_json::json!({"q":query,"country":country});
+        match post_json::<FeedResponse,_>("/api/search",&body).await{
+            Ok(data)=>{items.set(data.items);sources.set(data.sources);if let Some(e)=data.error{error.set(e)}},
+            Err(e)=>error.set(e)
+        }
+        loading.set(false);
+    });
+}
+async fn save_video(item:MediaItem)->Result<(),String>{
+    let profile=profile_id().ok_or("Choose a profile in the account menu before saving videos.")?;
+    let body=serde_json::json!({"mode":"normal","entryType":"saved","subjectId":item.id,"payload":item});
+    let raw=serde_json::to_string(&body).map_err(|e|e.to_string())?;
+    let req=Request::post(&format!("/api/profiles/{profile}/library")).header("Content-Type","application/json").body(raw).map_err(|e|e.to_string())?;
+    let response=req.send().await.map_err(|e|e.to_string())?;
+    if response.ok(){Ok(())}else{Err(format!("Save failed: HTTP {}",response.status()))}
+}
+
+#[component]
+fn App()->impl IntoView{
+    let (country,set_country)=signal("WORLD".to_string());
+    let (countries,set_countries)=signal(Vec::<Country>::new());
+    let (filter,set_filter)=signal("trending".to_string());
+    let (query,set_query)=signal(String::new());
+    let (items,set_items)=signal(Vec::<MediaItem>::new());
+    let (sources,set_sources)=signal(Vec::<SourceStatus>::new());
+    let (categories,set_categories)=signal(Vec::<CategorySubject>::new());
+    let (selected_category,set_selected_category)=signal(None::<CategorySubject>);
+    let (platforms,set_platforms)=signal(Vec::<PlatformEntry>::new());
+    let (selected,set_selected)=signal(None::<MediaItem>);
+    let (loading,set_loading)=signal(false);
+    let (error,set_error)=signal(String::new());
+    let (notice,set_notice)=signal(String::new());
+    let (view,set_view)=signal("browse".to_string());
+
+    let c1=country;let f1=filter;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;
+    Effect::new(move |_|{load_feed(c1.get(),f1.get(),i1,s1,l1,e1);});
+    Effect::new(move |_|{
+        spawn_local(async move{
+            match get_json::<Vec<Country>>("/api/countries").await{Ok(v)=>set_countries.set(v),Err(e)=>set_error.set(e)}
+            match get_json::<Vec<CategorySubject>>("/api/categories").await{Ok(v)=>set_categories.set(v),Err(e)=>set_error.set(e)}
+        });
+    });
+
+    view!{
+        <div class="app">
+            <header class="topbar">
+                <a class="brand" href="/">"omni"<span>"vid"</span></a>
+                <div class="top-actions"><span class="edition">"RUST · LEPTOS"</span><a class="account-btn" href="/">"Profiles"</a><a class="icon-btn" href="/">"⚙"</a></div>
+            </header>
+            <div class="layout">
+                <aside class="sidebar">
+                    <div class="side-label">"DISCOVER"</div>
+                    <button class=move || if view.get()=="browse"{"nav active"}else{"nav"} on:click=move |_|set_view.set("browse".into())>"⌂ "<span>"Browse"</span></button>
+                    <button class=move || if view.get()=="search"{"nav active"}else{"nav"} on:click=move |_|set_view.set("search".into())>"⌕ "<span>"Search"</span></button>
+                    <button class=move || if view.get()=="categories"{"nav active"}else{"nav"} on:click=move |_|set_view.set("categories".into())>"◈ "<span>"Categories"</span></button>
+                    <button class=move || if view.get()=="platforms"{"nav active"}else{"nav"} on:click=move |_|{
+                        set_view.set("platforms".into());
+                        let code=if country.get()=="WORLD"{"IN".to_string()}else{country.get()};
+                        spawn_local(async move{match get_json::<Vec<PlatformEntry>>(&format!("/api/platforms/{code}")).await{Ok(v)=>set_platforms.set(v),Err(e)=>set_error.set(e)}});
+                    }>"▦ "<span>"Platforms"</span></button>
+                    <button class=move || if view.get()=="library"{"nav active"}else{"nav"} on:click=move |_|set_view.set("library".into())>"▤ "<span>"Library"</span></button>
+                    <div class="side-label region-label">"REGION"</div>
+                    <select on:change=move |ev|set_country.set(event_target_value(&ev))>
+                        <option value="WORLD">"Worldwide"</option>
+                        <For each=move || countries.get() key=|c|c.code.clone() children=move |c|view!{<option value=c.code>{c.name}</option>}/>
+                    </select>
+                    <div class="side-label">"FEED TYPE"</div>
+                    <div class="feed-filters">
+                        {["trending","latest","popular","shorts","live"].into_iter().map(|f|{
+                            let value=f.to_string();
+                            view!{<button class=move || if filter.get()==value{"filter active"}else{"filter"} on:click=move |_|{set_view.set("browse".into());set_filter.set(value.clone())}>{f.to_string()}</button>}
+                        }).collect_view()}
+                    </div>
+                    <div class="sidebar-foot">"Rust backend · Leptos UI"<br/><span>"Independent implementation"</span></div>
+                </aside>
+                <main class="main">
+                    <section class="hero">
+                        <div><div class="eyebrow">"ONE PLACE FOR VIDEO DISCOVERY"</div><h1>"Explore beyond"<br/><em>"one platform."</em></h1><p>"Search and discover videos across independent platforms in one place."</p></div>
+                        <div class="hero-stat"><strong>"195"</strong><span>"COUNTRIES"</span></div>
+                    </section>
+                    <section class="searchbar">
+                        <span>"⌕"</span>
+                        <input type="search" placeholder="Search videos across platforms..." prop:value=move || query.get() on:input=move |ev|set_query.set(event_target_value(&ev))/>
+                        <button on:click=move |_|{set_view.set("search".into());load_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}>"Search"</button>
+                    </section>
+                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library">
+                        <div class="section-head"><div><div class="eyebrow">{move || if view.get()=="search"{"UNIFIED SEARCH"}else if view.get()=="library"{"PERSONAL COLLECTION"}else{"YOUR VIDEO FEED"}}</div><h2>{move || if view.get()=="search"{"Search results".to_string()}else if view.get()=="library"{"Saved videos".to_string()}else{format!("{} videos",filter.get())}}</h2></div><div class="result-meta">{move || format!("{} results",items.get().len())}</div></div>
+                        <div class="sources"><For each=move || sources.get() key=|s|s.platform_id.clone() children=move |s|view!{<span class=move || format!("source-pill {}",s.state)>{format!("{} · {}",s.name,if s.state=="ok"{s.count.to_string()}else{s.state.clone()})}</span>}/></div>
+                        <p class="setting-note">{move || error.get()}</p>
+                        <p class="setting-note">{move || notice.get()}</p>
+                        <section class="video-grid">
+                            <Show when=move || loading.get()><div class="loading">"Loading provider results…"</div></Show>
+                            <Show when=move || !loading.get()&&items.get().is_empty()><div class="empty">"No videos found. Check provider status or search another term."</div></Show>
+                            <For each=move || items.get() key=|v|v.id.clone() children=move |item|{
+                                let item_for_player=item.clone();let item_for_save=item.clone();
+                                view!{
+                                    <article class="video-card">
+                                        <div class="thumb">{if let Some(url)=item.thumbnail.clone(){view!{<img src=url alt="" loading="lazy"/>}.into_any()}else{view!{<span>"▶"</span>}.into_any()}}</div>
+                                        <div class="video-info">
+                                            <div class="video-title">{item.title.clone()}</div>
+                                            <div class="video-creator">{item.creator.clone()}</div>
+                                            <div class="video-meta"><span>{item.views.map(|v|format!("{v} views")).unwrap_or_default()}</span><span>{duration(item.duration_seconds)}</span></div>
+                                            <div class="platform-tag">{item.platform_id.to_uppercase()}</div>
+                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let n=notice;spawn_local(async move{n.set(match save_video(v).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});});}>"＋ Save"</button>
+                                        </div>
+                                        <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected)></button>
+                                    </article>
+                                }
+                            }/>
+                        </section>
+                    </Show>
+                    <Show when=move || view.get()=="categories">
+                        <div class="section-head"><div><div class="eyebrow">"SUBJECT NAVIGATION"</div><h2>"Explore by category"</h2></div></div>
+                        <div class="category-grid">
+                            <For each=move || categories.get() key=|c|c.id.clone() children=move |category|{
+                                let c=category.clone();
+                                view!{<button class="category-card" on:click=move |_|set_selected_category.set(Some(c.clone()))><span>{category.icon.clone()}</span><strong>{category.name.clone()}</strong><small>{category.description.clone()}</small></button>}
+                            }/>
+                        </div>
+                        {move || selected_category.get().map(|category|view!{
+                            <section class="category-detail"><h3>{category.name.clone()}</h3>
+                                <For each=move || category.subcategories.clone() key=|s|s.id.clone() children=move |sub|{
+                                    view!{<div class="topic-group"><h4>{sub.name.clone()}</h4>
+                                        <For each=move || sub.topics.clone() key=|t|t.name.clone() children=move |topic|{
+                                            let terms=topic.sub_related_terms.clone();let name=topic.name.clone();
+                                            view!{<button class="topic-chip" title=terms.join(", ") on:click=move |_|{let q=std::iter::once(name.clone()).chain(terms.clone()).collect::<Vec<_>>().join(" ");set_query.set(q.clone());set_view.set("search".into());load_search(q,country.get(),set_items,set_sources,set_loading,set_error)}>{topic.name.clone()}</button>}
+                                        }/>
+                                    </div>}
+                                }/>
+                            </section>
+                        })}
+                    </Show>
+                    <Show when=move || view.get()=="platforms">
+                        <div class="section-head"><div><div class="eyebrow">"DIRECTORY"</div><h2>"Platforms by country"</h2></div></div>
+                        <div class="platform-grid"><For each=move || platforms.get() key=|p|p.id.clone() children=move |p|view!{<a class="platform-card" href=p.url target="_blank" rel="noopener noreferrer"><span class="platform-icon" style:background=p.color>{p.icon}</span><span><strong>{p.name}</strong><small>{p.access_note}</small></span></a>}/></div>
+                    </Show>
+                </main>
+            </div>
+            {move || selected.get().map(|item|view!{
+                <div class="player-overlay" on:click=move |_|set_selected.set(None)>
+                    <div class="player-panel" on:click=|ev|ev.stop_propagation()>
+                        <button class="close" on:click=move |_|set_selected.set(None)>"✕"</button>
+                        <h2>{item.title.clone()}</h2>
+                        {if let Some(url)=item.embed_url.clone(){view!{<iframe src=url title=item.title.clone() allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=true></iframe>}.into_any()}else{view!{<p>{item.note.clone().unwrap_or_else(||"This source does not provide an embeddable player.".into())}</p><a class="primary" href=item.url.clone() target="_blank" rel="noopener noreferrer">"Watch on source platform ↗"</a>}.into_any()}}
+                    </div>
+                </div>
+            })}
+        </div>
+    }
+}
+fn main(){mount_to_body(||view!{<App/>});}

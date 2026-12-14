@@ -1,0 +1,13 @@
+[package]
+name = "omnivid-ui"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+gloo-net = "0.6"
+leptos = { version = "0.8", features = ["csr"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Window", "Storage"] }
