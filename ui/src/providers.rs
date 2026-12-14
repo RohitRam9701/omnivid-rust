@@ -25,6 +25,13 @@ async fn save_provider(profile:&str,provider:&ProviderSetting)->Result<(),String
  let response=request.send().await.map_err(|e|e.to_string())?;
  if response.ok(){Ok(())}else{Err(format!("Save failed: HTTP {}",response.status()))}
 }
+async fn clear_provider(profile:&str,provider:&ProviderSetting)->Result<(),String>{
+ let body=serde_json::json!({"clearCredentials":true,"disabled":provider.disabled});
+ let raw=serde_json::to_string(&body).map_err(|e|e.to_string())?;
+ let request=Request::put(&format!("/api/profiles/{profile}/providers/{}",provider.id)).header("Content-Type","application/json").body(raw).map_err(|e|e.to_string())?;
+ let response=request.send().await.map_err(|e|e.to_string())?;
+ if response.ok(){Ok(())}else{Err(format!("Clear credentials failed: HTTP {}",response.status()))}
+}
 async fn test_vimeo(keys:HashMap<String,String>)->Result<TestResult,String>{
  let body=serde_json::json!({"providerId":"vimeo","profileId":profile_id(),"keys":keys});
  let raw=serde_json::to_string(&body).map_err(|e|e.to_string())?;
@@ -63,7 +70,7 @@ pub fn ProviderSettingsPanel()->impl IntoView{
       <Show when=move || !loading.get() fallback=|| ()>
        <div class="provider-settings-list">
         <For each=move || providers.get() key=|p|p.id.clone() children=move |provider|{
-         let id=provider.id.clone();let field_prefix=provider.id.clone();let value_id=provider.id.clone();let toggle_id=provider.id.clone();
+         let id=provider.id.clone();let clear_id=provider.id.clone();let field_prefix=provider.id.clone();let value_id=provider.id.clone();let toggle_id=provider.id.clone();
          let envs=provider.required_env.iter().chain(provider.optional_env.iter()).cloned().collect::<Vec<_>>();let is_vimeo=provider.id=="vimeo";
          view!{
           <article class="provider-setting">
@@ -90,6 +97,12 @@ pub fn ProviderSettingsPanel()->impl IntoView{
              set_busy.set(true);set_error.set(String::new());set_notice.set(String::new());
              spawn_local(async move{match save_provider(&profile,&current).await{Ok(_)=>set_notice.set(format!("{} settings saved.",current.name)),Err(e)=>set_error.set(e)}set_busy.set(false);});
             }>"Save"</button>
+            {if !provider.required_env.is_empty()||!provider.optional_env.is_empty(){view!{<button class="secondary" disabled=move || busy.get() on:click=move |_|{
+             let Some(profile)=profile_id()else{set_error.set("Select a profile first.".into());return};
+             let Some(current)=providers.get().into_iter().find(|p|p.id==clear_id)else{return};
+             set_busy.set(true);set_error.set(String::new());set_notice.set(String::new());
+             spawn_local(async move{match clear_provider(&profile,&current).await{Ok(_)=>{match load_providers(&profile).await{Ok(list)=>set_providers.set(list),Err(e)=>set_error.set(e)}set_notice.set(format!("{} saved keys cleared.",current.name));},Err(e)=>set_error.set(e)}set_busy.set(false);});
+            }>"Clear saved keys"</button>}.into_any()}else{().into_any()}}
             {if is_vimeo{view!{<button class="secondary" disabled=move || busy.get() on:click=move |_|{
              let Some(current)=providers.get().into_iter().find(|p|p.id=="vimeo")else{return};
              set_busy.set(true);set_test_result.set(String::new());
