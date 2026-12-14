@@ -49,7 +49,7 @@ Do not interpret a slow external provider as evidence that either language is sl
 
 ## 4. Tools
 
-Use the same tool versions for both implementations where possible:
+Use the same tool versions for both implementations where possible. For cold-start timing, use a small external harness that starts the process, polls the health endpoint until it returns HTTP 200, and records time from process spawn to readiness. Use hyperfine for repeatable commands and endpoint timings:
 
 - **HTTP load:** k6 or oha.
 - **Command timing:** hyperfine.
@@ -72,8 +72,8 @@ cd ..
 # HTTP load against the same endpoint and test data
 oha -n 1000 -c 20 'http://127.0.0.1:3000/api/feed?filter=trending&country=WORLD'
 
-# Repeated startup timing
-hyperfine --warmup 1 'target/release/omnivid-rust'
+# Benchmark an already-started API endpoint
+hyperfine --warmup 2 'curl -fsS http://127.0.0.1:3000/api/health >/dev/null'
 ~~~
 
 For the original application, use its production build and production start command. Do not use npm run dev as the comparison target.
