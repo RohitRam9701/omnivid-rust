@@ -39,7 +39,7 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Custom profile category CRUD | API and Leptos create/edit/delete UI implemented; nested subcategory/topic editor pending |
 | Account registration, login, sessions, profile creation, owner protection, profile switching/deletion and PIN controls | API and Leptos UI implemented; security/integration testing remains |
 | Per-profile encrypted provider credentials and provider enable/disable controls | API and Leptos settings UI implemented; saved values are never returned to the client |
-| Per-profile saved/watch-later/history/liked library API and UI | Initial implementation; playlist membership and clips pending |
+| Per-profile saved/watch-later/history/liked library and playlist CRUD/membership | API and Leptos UI implemented; clips pending |
 
 | Custom section CRUD API and Leptos editor | Implemented |
 | Channel CRUD and active-channel switching | API and Leptos UI implemented |
@@ -47,7 +47,7 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Upload pipeline, captions, comments and clip creation | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
-| Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |
+| Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |\n| Missing runtime support tables for profile unlocks, PIN attempts, active channels, custom platforms and Adult Mode unlocks | Added in migration 0002; runtime migration still needs database-backed smoke testing |
 | Leptos 0.8 + WASM discovery UI | `/rust-ui/` includes feed/search, global and country directories, account/profiles, provider settings, history/liked/watch-later, custom categories/sections/channels, Adult Mode management and browsing; playlists, clips, upload and AI parity remain |
 | Tauri desktop app | Later milestone |
 
