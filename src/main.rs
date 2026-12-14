@@ -3,9 +3,7 @@ use serde::Serialize;
 use std::net::SocketAddr;
 use tower_http::{compression::CompressionLayer, trace::TraceLayer};
 
-mod catalog;
-mod domain;
-mod search;
+use omnivid_rust::catalog;
 
 #[derive(Serialize)]
 struct Health { status: String, service: String }
