@@ -1,32 +1,81 @@
-use super::{ProviderConfig,types::SourceStatus};
+use super::{types::SourceStatus, ProviderConfig};
 use crate::domain::media::MediaItem;
-use reqwest::{Client,Url};
+use reqwest::{Client, Url};
 use serde_json::Value;
 use std::time::Duration;
 
-const PROVIDERS:&[(&str,&str,&[&str],&[&str],bool,Option<&[&str]>)]=&[
- ("youtube","YouTube",&["trending","latest","popular","shorts","live"],&["YOUTUBE_API_KEY"],true,None),
- ("dailymotion","Dailymotion",&["trending","latest","popular"],&[],true,None),
- ("peertube","PeerTube",&["trending","latest","popular","live"],&[],true,None),
- ("vimeo","Vimeo",&["trending","latest","popular"],&["VIMEO_ACCESS_TOKEN"],true,None),
- ("internet-archive","Internet Archive",&["trending","latest","popular"],&[],true,Some(&["IN","WORLD"])) ,
- ("twitch","Twitch",&["live"],&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"],false,None),
- ("reddit-video","Reddit",&["trending","latest","popular","shorts"],&[],true,None),
- ("odysee","Odysee",&["trending","latest","popular"],&[],true,Some(&["WORLD"])) ,
- ("bilibili","Bilibili",&["trending"],&[],true,Some(&["WORLD"])) ,
- ("niconico","Niconico",&["trending","latest","popular"],&[],true,Some(&["JP","WORLD"])) ,
- ("tiktok","TikTok",&["trending","shorts"],&[],true,None),
- ("instagram-reels","Instagram Reels",&["trending","shorts"],&[],true,None),
- ("x-video","X",&["latest"],&["X_BEARER_TOKEN"],true,None),
-];
-pub fn status()->Vec<super::types::ProviderStatus>{PROVIDERS.iter().map(|(id,name,feeds,keys,search,countries)|super::types::ProviderStatus{id:(*id).into(),name:(*name).into(),configured:keys.is_empty()||keys.iter().all(|k|std::env::var(k).is_ok()),feeds:feeds.iter().map(|s|s.to_string()).collect(),search:*search,required_env:keys.iter().map(|s|s.to_string()).collect(),countries:countries.map(|x|serde_json::json!(x)).unwrap_or_else(||serde_json::json!("all"))}).collect()}
-pub async fn search_all(c:&Client,q:&str,country:&str,platform:Option<&str>,cfg:&ProviderConfig)->Vec<(SourceStatus,Vec<MediaItem>)>{
- let mut jobs=Vec::new();for (id,name,_,keys,search,countries) in PROVIDERS {if !*search{continue;}if platform.is_some_and(|p|p!=*id)||cfg.disabled_providers.iter().any(|x|x==id){continue;}let id=id.to_string();let name=name.to_string();let keys=keys.to_vec();let q=q.to_string();let country=country.to_string();let client=c.clone();let cfg=cfg.clone();let supported=countries.is_none_or(|list|list.contains(&country.as_str()));jobs.push(async move{if !supported{return(SourceStatus{platform_id:id,name,state:"unsupported".into(),count:0,message:Some(if country=="WORLD"{"Not available globally".into()}else{"Global only. No country-specific results.".into()})},vec![])}let work=search_provider(&client,&id,&q,&country,&cfg);run_one(&id,&name,&keys,&cfg,work).await});}
- futures::future::join_all(jobs).await
+#[derive(Clone, Copy)]
+struct ProviderDefinition {
+    id: &'static str,
+    name: &'static str,
+    feeds: &'static [&'static str],
+    required_env: &'static [&'static str],
+    search: bool,
+    countries: Option<&'static [&'static str]>,
 }
-pub async fn feed_all(c:&Client,filter:&str,country:&str,platform:Option<&str>,cfg:&ProviderConfig)->Vec<(SourceStatus,Vec<MediaItem>)>{
- let mut jobs=Vec::new();for (id,name,feeds,keys,_,countries) in PROVIDERS {if !feeds.contains(&filter)||platform.is_some_and(|p|p!=*id)||cfg.disabled_providers.iter().any(|x|x==id){continue;}let id=id.to_string();let name=name.to_string();let keys=keys.to_vec();let filter=filter.to_string();let country=country.to_string();let client=c.clone();let cfg=cfg.clone();let supported=countries.is_none_or(|list|list.contains(&country.as_str()));jobs.push(async move{if !supported{return(SourceStatus{platform_id:id,name,state:"unsupported".into(),count:0,message:Some(if country=="WORLD"{"Not available globally".into()}else{"Global only. No country-specific results.".into()})},vec![])}let work=feed_provider(&client,&id,&filter,&country,&cfg);run_one(&id,&name,&keys,&cfg,work).await});}
- futures::future::join_all(jobs).await
+const PROVIDERS: &[ProviderDefinition] = &[
+    ProviderDefinition { id:"youtube", name:"YouTube", feeds:&["trending","latest","popular","shorts","live"], required_env:&["YOUTUBE_API_KEY"], search:true, countries:None },
+    ProviderDefinition { id:"dailymotion", name:"Dailymotion", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:None },
+    ProviderDefinition { id:"peertube", name:"PeerTube", feeds:&["trending","latest","popular","live"], required_env:&[], search:true, countries:None },
+    ProviderDefinition { id:"vimeo", name:"Vimeo", feeds:&["trending","latest","popular"], required_env:&["VIMEO_ACCESS_TOKEN"], search:true, countries:None },
+    ProviderDefinition { id:"internet-archive", name:"Internet Archive", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["IN","WORLD"]) },
+    ProviderDefinition { id:"twitch", name:"Twitch", feeds:&["live"], required_env:&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"], search:false, countries:None },
+    ProviderDefinition { id:"reddit-video", name:"Reddit", feeds:&["trending","latest","popular","shorts"], required_env:&[], search:true, countries:None },
+    ProviderDefinition { id:"odysee", name:"Odysee", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["WORLD"]) },
+    ProviderDefinition { id:"bilibili", name:"Bilibili", feeds:&["trending"], required_env:&[], search:true, countries:Some(&["WORLD"]) },
+    ProviderDefinition { id:"niconico", name:"Niconico", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["JP","WORLD"]) },
+    ProviderDefinition { id:"tiktok", name:"TikTok", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None },
+    ProviderDefinition { id:"instagram-reels", name:"Instagram Reels", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None },
+    ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], search:true, countries:None },
+];
+
+pub fn status() -> Vec<super::types::ProviderStatus> {
+    PROVIDERS.iter().map(|p| super::types::ProviderStatus {
+        id:p.id.into(), name:p.name.into(),
+        configured:p.required_env.is_empty() || p.required_env.iter().all(|k| std::env::var(k).is_ok()),
+        feeds:p.feeds.iter().map(|s|s.to_string()).collect(),
+        search:p.search,
+        required_env:p.required_env.iter().map(|s|s.to_string()).collect(),
+        countries:p.countries.map(serde_json::json!).unwrap_or_else(||serde_json::json!("all")),
+    }).collect()
+}
+
+pub async fn search_all(c:&Client,q:&str,country:&str,platform:Option<&str>,cfg:&ProviderConfig)->Vec<(SourceStatus,Vec<MediaItem>)> {
+    let mut jobs=Vec::new();
+    for p in PROVIDERS {
+        if !p.search || platform.is_some_and(|id|id!=p.id) || cfg.disabled_providers.iter().any(|x|x==p.id) { continue; }
+        let id=p.id.to_string(); let name=p.name.to_string(); let keys=p.required_env.to_vec();
+        let q=q.to_string(); let country=country.to_string(); let client=c.clone(); let cfg=cfg.clone();
+        let supported=p.countries.is_none_or(|codes|codes.contains(&country.as_str()));
+        jobs.push(async move {
+            if !supported {
+                return (SourceStatus { platform_id:id, name, state:"unsupported".into(), count:0,
+                    message:Some(if country=="WORLD" {"Not available globally".into()} else {"Global only. No country-specific results.".into()}) }, vec![]);
+            }
+            let work=search_provider(&client,&id,&q,&country,&cfg);
+            run_one(&id,&name,&keys,&cfg,work).await
+        });
+    }
+    futures::future::join_all(jobs).await
+}
+
+pub async fn feed_all(c:&Client,filter:&str,country:&str,platform:Option<&str>,cfg:&ProviderConfig)->Vec<(SourceStatus,Vec<MediaItem>)> {
+    let mut jobs=Vec::new();
+    for p in PROVIDERS {
+        if !p.feeds.contains(&filter) || platform.is_some_and(|id|id!=p.id) || cfg.disabled_providers.iter().any(|x|x==p.id) { continue; }
+        let id=p.id.to_string(); let name=p.name.to_string(); let keys=p.required_env.to_vec();
+        let filter=filter.to_string(); let country=country.to_string(); let client=c.clone(); let cfg=cfg.clone();
+        let supported=p.countries.is_none_or(|codes|codes.contains(&country.as_str()));
+        jobs.push(async move {
+            if !supported {
+                return (SourceStatus { platform_id:id, name, state:"unsupported".into(), count:0,
+                    message:Some(if country=="WORLD" {"Not available globally".into()} else {"Global only. No country-specific results.".into()}) }, vec![]);
+            }
+            let work=feed_provider(&client,&id,&filter,&country,&cfg);
+            run_one(&id,&name,&keys,&cfg,work).await
+        });
+    }
+    futures::future::join_all(jobs).await
 }
 async fn run_one<Fut>(id:&str,name:&str,required:&[&str],cfg:&ProviderConfig,work:Fut)->(SourceStatus,Vec<MediaItem>)where Fut:std::future::Future<Output=Result<Vec<MediaItem>,String>>{
  let missing:Vec<_>=required.iter().filter(|k|!cfg.keys.get(**k).map(|v|!v.is_empty()).unwrap_or_else(||std::env::var(**k).map(|v|!v.is_empty()).unwrap_or(false))).copied().collect();
