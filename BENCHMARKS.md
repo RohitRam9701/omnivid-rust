@@ -77,9 +77,12 @@ hyperfine --warmup 2 'curl -fsS http://127.0.0.1:3000/api/health >/dev/null'
 
 # Repeat against either app by changing BASE_URL
 k6 run -e BASE_URL=http://127.0.0.1:3000 -e VUS=10 -e DURATION=30s benchmarks/k6.js
+
+# Optional: test a profile-scoped configuration (keep the session cookie private)
+k6 run -e BASE_URL=http://127.0.0.1:3000 -e PROFILE_ID=<profile-uuid> -e COOKIE=<session-cookie> benchmarks/k6.js
 ~~~
 
-For the original application, use its production build and production start command. Do not use npm run dev as the comparison target.
+The optional PROFILE_ID and COOKIE variables let the script use encrypted per-profile provider credentials. Never put a real session cookie in the repository or benchmark results. For the original application, use its production build and production start command. Do not use npm run dev as the comparison target.
 
 ## 5. Functional and security gates
 
