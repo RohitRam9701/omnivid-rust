@@ -23,22 +23,24 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Unified media contract | Implemented |
 | Concurrent provider fan-out and per-source error isolation | Initial implementation |
 | Unified relevance ranking | Initial implementation |
-| YouTube search and trending | Initial implementation |
+| YouTube search, trending, latest, popular, Shorts-filtered and live feeds | Initial implementation |
 | Dailymotion search and trending/latest/popular | Initial implementation |
 | Reddit public JSON search and video feeds | Initial implementation |
 | PeerTube multi-instance search and feeds | Initial implementation |
 | Internet Archive search and feeds | Initial implementation |
 | Vimeo search | Initial implementation |
-| Twitch live | Pending |
-| Bilibili, Niconico, Odysee, TikTok, Instagram, X | Pending |
+| Twitch live streams (OAuth client credentials) | Initial implementation |
+| Bilibili search and trending | Initial implementation |
+| Niconico, Odysee, TikTok, Instagram, X | Pending |
 | Provider test-connection and full settings parity | Pending |
 | Full country-aware behavior and language/subreddit mapping | Pending |
 | Unified player and provider-specific fallbacks | Basic embed/external player implemented |
-| Built-in category taxonomy and custom taxonomy | Pending |
+| Original 26-category taxonomy and topic/sub-related-term model | Imported and exposed in Leptos UI |
+| Custom profile category CRUD | Initial implementation; category editor UI pending |
 | Account registration, login, sessions, profile creation, owner protection and profile PIN APIs | Initial implementation |
 | Per-profile encrypted provider credentials and provider enable/disable controls | Initial implementation |
 | Per-profile saved-video library API and UI | Initial implementation; other entry types pending |
-| Custom category CRUD API and original 26 built-in categories | Initial implementation; category editor UI pending |
+| Custom category CRUD API | Initial implementation; category editor UI pending |
 | Custom section CRUD API | Initial implementation; UI and channels pending |
 | Upload pipeline, captions, comments and likes | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |

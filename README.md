@@ -27,7 +27,7 @@ The Compose database password is for local development only. Set `POSTGRES_PASSW
 - Original country directory: 195 countries, 195 country mappings and 47 platform metadata entries.
 - Original 26 built-in categories with subcategories, topics and sub-related terms.
 - Unified media contract, source-level status/error isolation and relevance ranking.
-- Initial adapters: YouTube, Dailymotion, Reddit, PeerTube, Internet Archive and Vimeo.
+- Initial adapters: YouTube (search, trending, latest, popular, Shorts-filtered and live feeds), Dailymotion, Reddit, PeerTube, Internet Archive, Vimeo search, Twitch live streams and Bilibili search/trending.
 - Responsive discovery UI with feed filters, cross-provider search, category navigation, platform directory and embed/external playback.
 - PostgreSQL schema for accounts, sessions, profiles, provider settings, custom categories/sections, channels, library, uploads, storage configuration and Adult Mode state.
 - Argon2 password hashing, SHA-256 session-token hashes, HttpOnly session cookies and XChaCha20-Poly1305 credential encryption primitives.
@@ -59,6 +59,10 @@ The Leptos 0.8 + WebAssembly UI is built from `ui/` with Trunk and served at `/r
 - `POST /api/profiles/{id}/categories`
 - `PUT /api/profiles/{id}/categories/{category_id}`
 - `DELETE /api/profiles/{id}/categories/{category_id}`
+- `GET /api/profiles/{id}/sections`
+- `POST /api/profiles/{id}/sections`
+- `PUT /api/profiles/{profile_id}/sections/{section_id}`
+- `DELETE /api/profiles/{profile_id}/sections/{section_id}`
 - `GET /api/profiles/{id}/providers`
 - `PUT /api/profiles/{id}/providers/{provider_id}`
 - `GET /api/profiles/{id}/library`
@@ -74,6 +78,6 @@ For profile-scoped provider credentials, configure `OMNIVID_CREDENTIALS_KEY` as 
 
 ## Port status
 
-This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the complete Leptos UI, all provider adapters, full profile/library mutations, native uploads/storage backends, discovery assistant, Adult Mode and desktop app remain on the migration ledger.
+This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the Leptos UI is an initial parallel implementation, not yet a full replacement. Remaining work includes provider coverage, category/section editors, full library and profile controls, uploads and storage adapters, the discovery assistant, Adult Mode UI and desktop support.
 
 See [MIGRATION.md](MIGRATION.md) and [BENCHMARKS.md](BENCHMARKS.md).
