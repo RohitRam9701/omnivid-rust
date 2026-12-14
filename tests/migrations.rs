@@ -48,5 +48,13 @@ async fn all_schema_migrations_apply_and_required_tables_exist() {
         assert!(exists, "required table {table} must exist after migrations");
     }
 
+    let clip_supported: bool = sqlx::query_scalar(
+        "SELECT pg_get_constraintdef(oid) LIKE '%clip%' FROM pg_constraint WHERE conname = 'library_entries_entry_type_check'"
+    )
+    .fetch_one(&pool)
+    .await
+    .expect("query library entry type constraint");
+    assert!(clip_supported, "library entry type constraint must allow clip entries");
+
     pool.close().await;
 }
