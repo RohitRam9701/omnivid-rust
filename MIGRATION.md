@@ -44,10 +44,12 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Custom section CRUD API and Leptos editor | Implemented |
 | Channel CRUD and active-channel switching | API and Leptos UI implemented |
 | Custom platform CRUD | API and Leptos editor implemented; automatic search adapters for user-added platforms are not included |
-| Upload pipeline, captions and comments | Pending |\n| Clip metadata and time-range validation in profile library API | Implemented; Leptos clip creation/browsing UI pending |
+| Upload pipeline, captions and comments | Pending | 
+| Clip metadata and time-range validation in profile library API | Implemented; Leptos clip creation/browsing UI pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
-| Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |\n| Missing runtime support tables for profile unlocks, PIN attempts, active channels, custom platforms and Adult Mode unlocks | Added in migration 0002; runtime migration still needs database-backed smoke testing |
+| Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending | 
+| Missing runtime support tables for profile unlocks, PIN attempts, active channels, custom platforms and Adult Mode unlocks | Added in migration 0002; runtime migration still needs database-backed smoke testing |
 | Leptos 0.8 + WASM discovery UI | `/rust-ui/` includes feed/search, global and country directories, account/profiles, provider settings, history/liked/watch-later, custom categories/sections/channels, Adult Mode management and browsing; playlists, clips, upload and AI parity remain |
 | Tauri desktop app | Later milestone |
 
