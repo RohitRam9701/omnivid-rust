@@ -166,6 +166,10 @@ fn App()->impl IntoView{
                         spawn_local(async move{match get_json::<Vec<PlatformEntry>>(&format!("/api/platforms/{code}")).await{Ok(v)=>set_platforms.set(v),Err(e)=>set_error.set(e)}});
                     }>"▦ "<span>"Platforms"</span></button>
                     <button class=move || if view.get()=="library"{"nav active"}else{"nav"} on:click=move |_|set_view.set("library".into())>"▤ "<span>"Library"</span></button>
+                    <Show when=move || adult_enabled.get() fallback=|| ()>
+                        <button class=move || if view.get()=="adult"{"nav active adult-nav"}else{"nav adult-nav"} on:click=move |_|{set_view.set("adult".into());if adult_unlocked.get(){load_adult_assets(set_adult_sites,set_adult_categories,set_error)}else{set_adult_unlock_open.set(true)}}>"18+ "<span>"Adult Mode"</span></button>
+                    </Show>
+
                     <div class="side-label region-label">"REGION"</div>
                     <select on:change=move |ev|set_country.set(event_target_value(&ev))>
                         <option value="WORLD">"Worldwide"</option>
@@ -173,9 +177,9 @@ fn App()->impl IntoView{
                     </select>
                     <div class="side-label">"FEED TYPE"</div>
                     <div class="feed-filters">
-                        {["trending","latest","popular","shorts","live"].into_iter().map(|f|{
+                        {(if view.get()=="adult"{vec!["trending","latest","popular"]}else{vec!["trending","latest","popular","shorts","live"]}).into_iter().map(|f|{
                             let value=f.to_string();let active_value=value.clone();
-                            view!{<button class=move || if filter.get()==active_value{"filter active"}else{"filter"} on:click=move |_|{set_view.set("browse".into());set_filter.set(value.clone())}>{f.to_string()}</button>}
+                            view!{<button class=move || if filter.get()==active_value{"filter active"}else{"filter"} on:click=move |_|{if view.get()!="adult"{set_view.set("browse".into())}set_filter.set(value.clone())}>{f.to_string()}</button>}
                         }).collect_view()}
                     </div>
                     <div class="sidebar-foot">"Rust backend · Leptos UI"<br/><span>"Independent implementation"</span></div>
@@ -188,10 +192,10 @@ fn App()->impl IntoView{
                     <section class="searchbar">
                         <span>"⌕"</span>
                         <input type="search" placeholder="Search videos across platforms..." prop:value=move || query.get() on:input=move |ev|set_query.set(event_target_value(&ev))/>
-                        <button on:click=move |_|{set_view.set("search".into());load_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}>"Search"</button>
+                        <button on:click=move |_|{if view.get()=="adult"{load_adult_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}else{set_view.set("search".into());load_search(query.get(),country.get(),set_items,set_sources,set_loading,set_error)}}>"Search"</button>
                     </section>
-                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library" fallback=|| ()>
-                        <div class="section-head"><div><div class="eyebrow">{move || if view.get()=="search"{"UNIFIED SEARCH"}else if view.get()=="library"{"PERSONAL COLLECTION"}else{"YOUR VIDEO FEED"}}</div><h2>{move || if view.get()=="search"{"Search results".to_string()}else if view.get()=="library"{"Saved videos".to_string()}else{format!("{} videos",filter.get())}}</h2></div><div class="result-meta">{move || format!("{} results",items.get().len())}</div></div>
+                    <Show when=move || view.get()=="browse"||view.get()=="search"||view.get()=="library"||view.get()=="adult" fallback=|| ()>
+                        <div class="section-head"><div><div class="eyebrow">{move || if view.get()=="adult"{"ADULT MODE · SEPARATE PROFILE SPACE"}else if view.get()=="search"{"UNIFIED SEARCH"}else if view.get()=="library"{"PERSONAL COLLECTION"}else{"YOUR VIDEO FEED"}}</div><h2>{move || if view.get()=="adult"{format!("Adult videos · {}",filter.get())}else if view.get()=="search"{"Search results".to_string()}else if view.get()=="library"{"Saved videos".to_string()}else{format!("{} videos",filter.get())}}</h2></div><div class="result-meta">{move || format!("{} results",items.get().len())}</div></div>
                         <div class="sources"><For each=move || sources.get() key=|s|s.platform_id.clone() children=move |s|view!{<span class=move || format!("source-pill {}",s.state)>{format!("{} · {}{}",s.name,if s.state=="ok"{s.count.to_string()}else{s.state.clone()},s.message.as_deref().map(|m|format!(" · {m}")).unwrap_or_default())}</span>}/></div>
                         <p class="setting-note">{move || error.get()}</p>
                         <p class="setting-note">{move || notice.get()}</p>
@@ -216,6 +220,18 @@ fn App()->impl IntoView{
                             }/>
                         </section>
                     </Show>
+
+                    <Show when=move || view.get()=="adult" fallback=|| ()>
+                        <section class="adult-mode-content">
+                            <div class="adult-banner"><div><div class="eyebrow">"PROFILE-ISOLATED CONTENT"</div><h2>"Adult Mode"</h2><p>"Separate adult catalogue and feed. Access is controlled by this profile's Adult Mode PIN and session unlock."</p></div><span>"18+"</span></div>
+                            <div class="section-head"><div><div class="eyebrow">"CURATED SOURCES"</div><h2>"Adult platforms"</h2></div><div class="result-meta">{move || format!("{} listed",adult_sites.get().len())}</div></div>
+                            <div class="adult-site-grid"><For each=move || adult_sites.get() key=|s|s.id.clone() children=move |site|view!{<a class="adult-site-card" href=site.url.clone() target="_blank" rel="noopener noreferrer"><strong>{site.name.clone()}</strong><small>{if site.kind=="video"{"Scraper-backed source"}else{"External site"}}</small></a>}/></div>
+                            <div class="section-head"><div><div class="eyebrow">"ADULT TAXONOMY"</div><h2>"Browse categories"</h2></div></div>
+                            <div class="category-grid"><For each=move || adult_categories.get() key=|c|c.id.clone() children=move |category|{let cat=category.clone();view!{<button class="category-card" style:border-color=category.color.clone() on:click=move |_|set_selected_category.set(Some(cat.clone()))><span>{category.icon.clone()}</span><strong>{category.name.clone()}</strong><small>{category.description.clone()}</small></button>}}/></div>
+                            {move || selected_category.get().map(|category|view!{<section class="category-detail"><h3>{category.name.clone()}</h3><For each=move || category.subcategories.clone() key=|s|s.id.clone() children=move |sub|view!{<div class="topic-group"><h4>{sub.name.clone()}</h4><For each=move || sub.topics.clone() key=|t|t.name.clone() children=move |topic|{let terms=topic.sub_related_terms.clone();let name=topic.name.clone();view!{<button class="topic-chip" title=terms.join(", ") on:click=move |_|{let q=std::iter::once(name.clone()).chain(terms.clone()).collect::<Vec<_>>().join(" ");set_query.set(q.clone());load_adult_search(q,country.get(),set_items,set_sources,set_loading,set_error)}>{topic.name.clone()}</button>}}/></div>}/></section>})}
+                        </section>
+                    </Show>
+
                     <Show when=move || view.get()=="categories" fallback=|| ()>
                         <div class="section-head"><div><div class="eyebrow">"SUBJECT NAVIGATION"</div><h2>"Explore by category"</h2></div></div>
                         <div class="category-grid">
@@ -243,6 +259,17 @@ fn App()->impl IntoView{
                     </Show>
                 </main>
             </div>
+
+            <Show when=move || adult_unlock_open.get() fallback=|| ()>
+                <div class="player-overlay">
+                    <div class="adult-unlock-panel">
+                        <div class="eyebrow">"RESTRICTED PROFILE AREA"</div><h2>"Unlock Adult Mode"</h2><p>"Enter the separate Adult Mode PIN. This unlock is scoped to the current authenticated session."</p>
+                        <input type="password" inputmode="numeric" maxlength="8" placeholder="Adult Mode PIN" prop:value=move || adult_pin.get() on:input=move |ev|set_adult_pin.set(event_target_value(&ev))/>
+                        <div class="account-actions"><button class="primary" on:click=move |_|{let Some(profile)=profile_id()else{set_error.set("Choose a profile first.".into());return};let pin=adult_pin.get();spawn_local(async move{let body=serde_json::json!({"pin":pin});match post_json::<serde_json::Value,_>(&format!("/api/profiles/{profile}/adult-mode/unlock"),&body).await{Ok(_)=>{set_adult_unlocked.set(true);set_adult_unlock_open.set(false);set_adult_pin.set(String::new());load_adult_assets(set_adult_sites,set_adult_categories,set_error);load_adult_feed(country.get(),filter.get(),set_items,set_sources,set_loading,set_error)},Err(e)=>set_error.set(e)}});}> "Unlock" </button><button class="secondary" on:click=move |_|set_adult_unlock_open.set(false)>"Cancel"</button></div>
+                    </div>
+                </div>
+            </Show>
+
             {move || selected.get().map(|item|view!{
                 <div class="player-overlay" on:click=move |_|set_selected.set(None)>
                     <div class="player-panel" on:click=|ev|ev.stop_propagation()>
