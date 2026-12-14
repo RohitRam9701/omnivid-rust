@@ -40,7 +40,7 @@ pub fn AdultSettingsPanel(active_profile_id:ReadSignal<Option<String>>,on_status
  let unlock=move |_|{let Some(profile)=profile_id()else{return};let value=pin.get();set_busy.set(true);set_error.set(String::new());spawn_local(async move{let body=PinBody{pin:value};match post_body(&format!("/api/profiles/{profile}/adult-mode/unlock"),&body).await{Ok(_)=>{set_pin.set(String::new());set_notice.set("Adult Mode unlocked for this session.".into());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});};
  let reenable=move |_|{let Some(profile)=profile_id()else{return};let value=pin.get();set_busy.set(true);set_error.set(String::new());spawn_local(async move{let body=PinBody{pin:value};match post_body(&format!("/api/profiles/{profile}/adult-mode/re-enable"),&body).await{Ok(_)=>{set_pin.set(String::new());set_notice.set("Adult Mode re-enabled and unlocked.".into());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});};
  let disable=move |_|{let Some(profile)=profile_id()else{return};set_busy.set(true);set_error.set(String::new());spawn_local(async move{match delete_url(&format!("/api/profiles/{profile}/adult-mode")).await{Ok(_)=>{set_notice.set("Adult Mode disabled. Its settings are retained.".into());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});};
- let remove_data=move |_|{let Some(profile)=profile_id()else{return};set_busy.set(true);set_error.set(String::new());spawn_local(async move{match delete_url(&format!("/api/profiles/{profile}/adult-mode/data")).await{Ok(_)=>{set_notice.set("Adult Mode settings and PIN data deleted.".into());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});};
+ let remove_data=move ||{let Some(profile)=profile_id()else{return};set_busy.set(true);set_error.set(String::new());spawn_local(async move{match delete_url(&format!("/api/profiles/{profile}/adult-mode/data")).await{Ok(_)=>{set_notice.set("Adult Mode settings and PIN data deleted.".into());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});};
  view!{
   <section class="section-detail adult-settings">
    <div class="eyebrow">"ISOLATED PROFILE SPACE"</div><h2>"Adult Mode settings"</h2>
@@ -67,7 +67,7 @@ pub fn AdultSettingsPanel(active_profile_id:ReadSignal<Option<String>>,on_status
     </div>
    </Show>
    <Show when=move || confirm_delete.get() fallback=|| ()>
-    <div class="pin-box"><strong>"Permanently delete Adult Mode data?"</strong><p class="setting-note">"This removes the date of birth, PIN hash and unlock records. It cannot be undone."</p><button class="secondary danger" disabled=move || busy.get() on:click=move |_|{set_confirm_delete.set(false);remove_data(())}>"Confirm deletion"</button><button class="secondary" on:click=move |_|set_confirm_delete.set(false)>"Cancel"</button></div>
+    <div class="pin-box"><strong>"Permanently delete Adult Mode data?"</strong><p class="setting-note">"This removes the date of birth, PIN hash and unlock records. It cannot be undone."</p><button class="secondary danger" disabled=move || busy.get() on:click=move |_|{set_confirm_delete.set(false);remove_data()}>"Confirm deletion"</button><button class="secondary" on:click=move |_|set_confirm_delete.set(false)>"Cancel"</button></div>
    </Show>
    <div class="account-actions"><button class="secondary" disabled=move || busy.get() on:click=move |_|refresh()>"Refresh status"</button></div>
    <p class="setting-note">{move || error.get()}</p><p class="setting-note">{move || notice.get()}</p>
