@@ -33,6 +33,7 @@ pub fn AdultSettingsPanel(active_profile_id:ReadSignal<Option<String>>,on_status
  let (status,set_status)=signal(AdultStatus::default());
  let (dob,set_dob)=signal(String::new());let (pin,set_pin)=signal(String::new());
  let (busy,set_busy)=signal(false);let (error,set_error)=signal(String::new());let (notice,set_notice)=signal(String::new());
+ let (confirm_delete,set_confirm_delete)=signal(false);
  let refresh=move ||{let Some(profile)=profile_id()else{set_status.set(AdultStatus::default());set_error.set("Choose a profile first.".into());on_status_change.run((false,false));return};set_busy.set(true);set_error.set(String::new());spawn_local(async move{match get_status(&profile).await{Ok(value)=>{on_status_change.run((value.enabled,value.unlocked));set_status.set(value)},Err(e)=>set_error.set(e)}set_busy.set(false);});};
  Effect::new(move |_|{let _=active_profile_id.get();refresh();});
  let setup=move |_|{let Some(profile)=profile_id()else{set_error.set("Choose a profile first.".into());return};let date=dob.get();let pin_value=pin.get();if date.is_empty(){set_error.set("Enter your date of birth.".into());return}if pin_value.len()<4||pin_value.len()>8||!pin_value.chars().all(|c|c.is_ascii_digit()){set_error.set("Adult Mode PIN must contain 4 to 8 digits.".into());return}set_busy.set(true);set_error.set(String::new());spawn_local(async move{let body=SetupBody{date_of_birth:date,pin:pin_value};match post_body(&format!("/api/profiles/{profile}/adult-mode"),&body).await{Ok(_)=>{set_notice.set("Adult Mode enabled. Unlock it separately before browsing.".into());set_pin.set(String::new());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});};
@@ -59,11 +60,14 @@ pub fn AdultSettingsPanel(active_profile_id:ReadSignal<Option<String>>,on_status
     </div>
     <label>"Adult Mode PIN"<input type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" prop:value=move || pin.get() on:input=move |ev|set_pin.set(event_target_value(&ev)) /></label>
     <div class="account-actions">
-     <Show when=move || status.get().enabled&&!status.get().unlocked fallback=|| ()><button class="primary" disabled=move || busy.get() on:click=unlock>"Unlock"</button></Show>
-     <Show when=move || !status.get().enabled fallback=|| ()><button class="primary" disabled=move || busy.get() on:click=reenable>"Re-enable and unlock"</button></Show>
+     <Show when=move || status.get().enabled&&!status.get().unlocked fallback=|| ()><button class="primary" disabled=move || busy.get()||status.get().locked on:click=unlock>"Unlock"</button></Show>
+     <Show when=move || !status.get().enabled fallback=|| ()><button class="primary" disabled=move || busy.get()||status.get().locked on:click=reenable>"Re-enable and unlock"</button></Show>
      <Show when=move || status.get().enabled fallback=|| ()><button class="secondary" disabled=move || busy.get() on:click=disable>"Disable"</button></Show>
-     <button class="secondary danger" disabled=move || busy.get() on:click=remove_data>"Delete settings and PIN"</button>
+     <button class="secondary danger" disabled=move || busy.get() on:click=move |_|set_confirm_delete.set(true)>"Delete settings and PIN"</button>
     </div>
+   </Show>
+   <Show when=move || confirm_delete.get() fallback=|| ()>
+    <div class="pin-box"><strong>"Permanently delete Adult Mode data?"</strong><p class="setting-note">"This removes the date of birth, PIN hash and unlock records. It cannot be undone."</p><button class="secondary danger" disabled=move || busy.get() on:click=move |_|{set_confirm_delete.set(false);remove_data(())}>"Confirm deletion"</button><button class="secondary" on:click=move |_|set_confirm_delete.set(false)>"Cancel"</button></div>
    </Show>
    <div class="account-actions"><button class="secondary" disabled=move || busy.get() on:click=move |_|refresh()>"Refresh status"</button></div>
    <p class="setting-note">{move || error.get()}</p><p class="setting-note">{move || notice.get()}</p>
