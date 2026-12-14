@@ -2,6 +2,7 @@ mod account;
 mod providers;
 mod sections;
 mod channels;
+mod categories;
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
@@ -197,6 +198,7 @@ fn App()->impl IntoView{
                     <button class=move || if view.get()=="manage:library"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:library".into())>"▤ "<span>"Saved library"</span></button>
                     <button class=move || if view.get()=="manage:sections"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:sections".into())>"▣ "<span>"Custom sections"</span></button>
                     <button class=move || if view.get()=="manage:channels"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:channels".into())>"◉ "<span>"Channels"</span></button>
+                    <button class=move || if view.get()=="manage:categories"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:categories".into())>"✦ "<span>"Custom categories"</span></button>
                     <button class=move || if view.get()=="manage:ai"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:ai".into())>"✧ "<span>"AI customization"</span></button>
                     <Show when=move || adult_enabled.get() fallback=|| ()>
                         <button class=move || if view.get()=="adult"{"nav active adult-nav"}else{"nav adult-nav"} on:click=move |_|{set_view.set("adult".into());if adult_unlocked.get(){load_adult_assets(set_adult_sites,set_adult_categories,set_error)}else{set_adult_unlock_open.set(true)}}>"18+ "<span>"Adult Mode"</span></button>
@@ -286,6 +288,7 @@ fn App()->impl IntoView{
                         })}
                     </Show>
                     <Show when=move || view.get()=="manage:sections" fallback=|| ()><sections::SectionsPanel active_profile_id=active_profile_id/></Show>
+                    <Show when=move || view.get()=="manage:categories" fallback=|| ()><categories::CategoriesPanel active_profile_id=active_profile_id/></Show>
                     <Show when=move || view.get()=="manage:channels" fallback=|| ()><channels::ChannelsPanel active_profile_id=active_profile_id/></Show>
                     <Show when=move || ["playlists","my-videos","clips","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
                         <section class="section-detail">
