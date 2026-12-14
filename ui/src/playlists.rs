@@ -78,7 +78,7 @@ pub fn AddToPlaylist(item:MediaItem,mode:String,active_profile_id:ReadSignal<Opt
 }
 
 #[component]
-pub fn PlaylistsPanel(active_profile_id:ReadSignal<Option<String>>,on_play:Callback<MediaItem>)->impl IntoView{
+pub fn PlaylistsPanel(active_profile_id:ReadSignal<Option<String>>,on_play:Callback<(MediaItem,String)>)->impl IntoView{
  let (playlists,set_playlists)=signal(Vec::<Playlist>::new());
  let (mode,set_mode)=signal("normal".to_string());
  let (name,set_name)=signal(String::new());
@@ -140,7 +140,7 @@ pub fn PlaylistsPanel(active_profile_id:ReadSignal<Option<String>>,on_play:Callb
       let found=detail_items.get().into_iter().find(|item|item.id==video_id);
       view!{<div class="playlist-video-row">
        <div class="playlist-video-meta"><strong>{found.as_ref().map(|i|i.title.clone()).unwrap_or_else(||format!("Video {}",video_id))}</strong><small>{found.as_ref().map(|i|i.creator.clone()).unwrap_or_else(||"Video is no longer in saved/history/liked records.".into())}</small></div>
-       {if let Some(item)=found{view!{<button class="secondary" on:click=move |_|on_play.run(item.clone())>"Play"</button>}.into_any()}else{().into_any()}}
+       {if let Some(item)=found{view!{<button class="secondary" on:click=move |_|on_play.run((item.clone(),mode.get()))>"Play"</button>}.into_any()}else{().into_any()}}
        <button class="secondary danger" disabled=move || busy.get() on:click=move |_|remove_item(id_for_remove.clone())>"Remove"</button>
       </div>}
      }/>

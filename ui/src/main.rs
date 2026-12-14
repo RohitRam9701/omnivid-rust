@@ -116,8 +116,8 @@ async fn add_library_entry(item:MediaItem,entry_type:&str,mode:&str)->Result<(),
 }
 async fn save_video(item:MediaItem,mode:&str)->Result<(),String>{add_library_entry(item,"saved",mode).await}
 async fn like_video(item:MediaItem,mode:&str)->Result<(),String>{add_library_entry(item,"liked",mode).await}
-fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>,mode:String){
- selected.set(Some(item.clone()));
+fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>,selected_mode:WriteSignal<String>,mode:String){
+ selected.set(Some(item.clone()));selected_mode.set(mode.clone());
  if profile_id().is_some(){spawn_local(async move{let _=add_library_entry(item,"watch_history",&mode).await;});}
 }
 
@@ -137,6 +137,7 @@ fn App()->impl IntoView{
     let (custom_platform_url,set_custom_platform_url)=signal(String::new());
     let (custom_platform_categories,set_custom_platform_categories)=signal(String::new());
     let (selected,set_selected)=signal(None::<MediaItem>);
+    let (selected_mode,set_selected_mode)=signal("normal".to_string());
     let (loading,set_loading)=signal(false);
     let (error,set_error)=signal(String::new());
     let (notice,set_notice)=signal(String::new());
@@ -253,7 +254,7 @@ fn App()->impl IntoView{
                                             <div class="platform-tag">{item.platform_id.to_uppercase()}</div>
                                             <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let item_id=v.id.clone();let n=set_notice;let current_view=view;let ids=entry_ids;let all_items=set_items;let all_ids=set_entry_ids;let load_error=set_error;let load_state=set_loading;spawn_local(async move{if ["library","watch-later","history","liked","manage:library"].contains(&current_view.get_untracked().as_str()){if let Some(id)=ids.get_untracked().get(&item_id).cloned(){n.set(match delete_saved(id).await{Ok(_)=>"Removed from your library.".into(),Err(e)=>e});let kind=match current_view.get_untracked().as_str(){"history"=>"watch_history","liked"=>"liked",_=>"saved"};load_library(kind.into(),"normal".into(),all_items,all_ids,load_state,load_error);}}else{let mode=if current_view.get_untracked()=="adult"{"adult"}else{"normal"};n.set(match save_video(v,mode).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});}});}>{move || if ["library","watch-later","history","liked","manage:library"].contains(&view.get().as_str()){"Remove"}else{"＋ Save"}}</button>
                                         </div>
-                                        <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected,if view.get()=="adult"{"adult".into()}else{"normal".into()})></button>
+                                        <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected,set_selected_mode,if view.get()=="adult"{"adult".into()}else{"normal".into()})></button>
                                     </article>
                                 }
                             }/>
@@ -297,7 +298,7 @@ fn App()->impl IntoView{
                     <Show when=move || view.get()=="manage:adult-settings" fallback=|| ()><adult_settings::AdultSettingsPanel active_profile_id=active_profile_id on_status_change=Callback::new(move |(enabled,unlocked)|{set_adult_enabled.set(enabled);set_adult_unlocked.set(unlocked);})/></Show>
                     <Show when=move || view.get()=="manage:categories" fallback=|| ()><categories::CategoriesPanel active_profile_id=active_profile_id/></Show>
                     <Show when=move || view.get()=="manage:channels" fallback=|| ()><channels::ChannelsPanel active_profile_id=active_profile_id/></Show>
-                    <Show when=move || view.get()=="playlists" fallback=|| ()><playlists::PlaylistsPanel active_profile_id=active_profile_id on_play=Callback::new(move |item|set_selected.set(Some(item))) /></Show>
+                    <Show when=move || view.get()=="playlists" fallback=|| ()><playlists::PlaylistsPanel active_profile_id=active_profile_id on_play=Callback::new(move |(item,mode)|{set_selected_mode.set(mode);set_selected.set(Some(item));}) /></Show>
                     <Show when=move || ["my-videos","clips","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
                         <section class="section-detail">
                             <div class="eyebrow">"FEATURE PORTING"</div>
@@ -338,9 +339,9 @@ fn App()->impl IntoView{
                         <h2>{item.title.clone()}</h2>
                         {if let Some(url)=item.embed_url.clone(){view!{<iframe src=url title=item.title.clone() allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=true></iframe>}.into_any()}else{view!{<p>{item.note.clone().unwrap_or_else(||"This source does not provide an embeddable player.".into())}</p><a class="primary" href=item.url.clone() target="_blank" rel="noopener noreferrer">"Watch on source platform ↗"</a>}.into_any()}}
                         <div class="player-actions">
-                            <playlists::AddToPlaylist item=item.clone() mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()} active_profile_id=active_profile_id/>
-                            <button class="primary" on:click=move |_|{let value=item_for_save.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
-                            <button class="secondary" on:click=move |_|{let value=item_for_like.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
+                            <playlists::AddToPlaylist item=item.clone() mode=selected_mode.get() active_profile_id=active_profile_id/>
+                            <button class="primary" on:click=move |_|{let value=item_for_save.clone();let mode=selected_mode.get();spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
+                            <button class="secondary" on:click=move |_|{let value=item_for_like.clone();let mode=selected_mode.get();spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
                         </div>
                     </div>
                 </div>
