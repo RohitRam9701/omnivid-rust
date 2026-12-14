@@ -6,7 +6,7 @@ use chrono::Utc;
 pub struct SourceStatus{pub platform_id:String,pub name:String,pub state:String,pub count:usize,#[serde(skip_serializing_if="Option::is_none")]pub message:Option<String>}
 #[derive(Clone,Debug,Serialize)]
 #[serde(rename_all="camelCase")]
-pub struct ProviderStatus{pub id:String,pub name:String,pub configured:bool,pub feeds:Vec<String>,pub search:bool,pub required_env:Vec<String>}
+pub struct ProviderStatus{pub id:String,pub name:String,pub configured:bool,pub feeds:Vec<String>,pub search:bool,pub required_env:Vec<String>,pub countries:serde_json::Value}
 #[derive(Clone,Debug,Serialize)]
 #[serde(rename_all="camelCase")]
 pub struct FeedResponse{pub items:Vec<MediaItem>,pub sources:Vec<SourceStatus>,pub country:String,pub filter:String,#[serde(skip_serializing_if="Option::is_none")]pub query:Option<String>,pub fetched_at:String,#[serde(skip_serializing_if="Option::is_none")]pub error:Option<String>}
