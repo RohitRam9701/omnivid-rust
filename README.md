@@ -10,7 +10,7 @@ Install Rust stable and PostgreSQL, set `DATABASE_URL`, then:
 cargo run
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 for the current integration shell, or http://localhost:3000/rust-ui/ for the Rust + Leptos interface.
 
 Or start the full local stack with Docker:
 
@@ -18,7 +18,7 @@ Or start the full local stack with Docker:
 docker compose up --build
 ```
 
-The Compose database password is for local development only. Set `POSTGRES_PASSWORD` before using this setup beyond a local machine.
+The Compose database password is for local development only. Set `POSTGRES_PASSWORD` before using this setup beyond a local machine. The image build compiles the server and the Leptos WebAssembly UI.
 
 ## Current implementation
 
@@ -31,6 +31,10 @@ The Compose database password is for local development only. Set `POSTGRES_PASSW
 - Responsive discovery UI with feed filters, cross-provider search, category navigation, platform directory and embed/external playback.
 - PostgreSQL schema for accounts, sessions, profiles, provider settings, custom categories/sections, channels, library, uploads, storage configuration and Adult Mode state.
 - Argon2 password hashing, SHA-256 session-token hashes, HttpOnly session cookies and XChaCha20-Poly1305 credential encryption primitives.
+
+## UI and API
+
+The Leptos 0.8 + WebAssembly UI is built from `ui/` with Trunk and served at `/rust-ui/`. The integration shell at `/` remains available while UI feature parity is developed. The Leptos screen uses the same Axum APIs and PostgreSQL-backed account/profile session as the shell.
 
 ## API
 
@@ -53,6 +57,9 @@ The Compose database password is for local development only. Set `POSTGRES_PASSW
 - `POST /api/profiles/{id}/unlock`
 - `GET /api/profiles/{id}/library`
 - `POST /api/profiles/{id}/library`
+- `POST /api/profiles/{id}/adult-mode`
+- `POST /api/profiles/{id}/adult-mode/unlock`
+- `DELETE /api/profiles/{id}/adult-mode`
 - `DELETE /api/profiles/{id}/library/{entry_id}`
 
 Account endpoints require `DATABASE_URL`. Migrations run automatically on startup when a database URL is configured. Provider credentials are not committed; see `.env.example`.

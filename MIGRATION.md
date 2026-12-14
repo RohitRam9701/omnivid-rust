@@ -35,15 +35,15 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Full country-aware behavior and language/subreddit mapping | Pending |
 | Unified player and provider-specific fallbacks | Basic embed/external player implemented |
 | Built-in category taxonomy and custom taxonomy | Pending |
-| Family accounts, profiles, PIN and child restrictions | Pending |
+| Account registration, login, sessions, profile creation, owner protection and profile PIN APIs | Initial implementation |
 | Per-profile credential encryption and provider controls | Pending |
-| Per-profile library, playlists, notes, bookmarks, history | Pending |
+| Per-profile saved-video library API and UI | Initial implementation; other entry types pending |
 | Custom sections and channels | Pending |
 | Upload pipeline, captions, comments and likes | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
-| Isolated Adult Mode | Pending |
-| Leptos UI replacement for current HTML/CSS/JS shell | Pending |
+| Isolated Adult Mode setup, PIN lockout, 15-minute unlock and adult library access checks | Initial API implementation; UI and verification hardening pending |
+| Leptos 0.8 + WASM discovery UI | Initial parallel UI at `/rust-ui/`; full feature parity and shell replacement pending |
 | Tauri desktop app | Later milestone |
 
 ## Porting rules
