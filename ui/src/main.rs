@@ -261,7 +261,16 @@ fn App()->impl IntoView{
                     </Show>
                     <Show when=move || view.get()=="platforms" fallback=|| ()>
                         <div class="section-head"><div><div class="eyebrow">"DIRECTORY"</div><h2>"Platforms by country"</h2></div></div>
-                        <div class="platform-grid"><For each=move || platforms.get() key=|p|p.id.clone() children=move |p|view!{<a class="platform-card" href=p.url target="_blank" rel="noopener noreferrer"><span class="platform-icon" style:background=p.color>{p.icon}</span><span><strong>{p.name}</strong><small title=p.description>{p.access_note}</small></span></a>}/></div>
+                        <Show when=move || profile_id().is_some() fallback=|| ()>
+<div class="custom-platform-form">
+<div><strong>"Add a custom platform"</strong><small>"Saved to the selected profile."</small></div>
+<input placeholder="Platform name" prop:value=move || custom_platform_name.get() on:input=move |ev|set_custom_platform_name.set(event_target_value(&ev))/>
+<input placeholder="https://platform.example" prop:value=move || custom_platform_url.get() on:input=move |ev|set_custom_platform_url.set(event_target_value(&ev))/>
+<input placeholder="Categories, separated by commas" prop:value=move || custom_platform_categories.get() on:input=move |ev|set_custom_platform_categories.set(event_target_value(&ev))/>
+<button class="primary" on:click=move |_|{let Some(profile)=profile_id()else{return};let name=custom_platform_name.get();let url=custom_platform_url.get();if name.trim().is_empty()||url.trim().is_empty(){set_error.set("Enter a platform name and URL.".into());return}let categories=custom_platform_categories.get().split(',').map(str::trim).filter(|x|!x.is_empty()).map(str::to_owned).collect::<Vec<_>>();let selected_country=country.get();spawn_local(async move{let body=serde_json::json!({"name":name,"url":url,"categories":categories,"access":"link"});match post_json::<serde_json::Value,_>(&format!("/api/profiles/{profile}/platforms"),&body).await{Ok(_)=>{set_custom_platform_name.set(String::new());set_custom_platform_url.set(String::new());set_custom_platform_categories.set(String::new());set_notice.set("Custom platform saved to this profile.".into());load_platforms(selected_country,set_platforms,set_error)},Err(e)=>set_error.set(e)}});}> "Add platform" </button>
+</div>
+</Show>
+<div class="platform-grid"><For each=move || platforms.get() key=|p|p.id.clone() children=move |p|view!{<a class="platform-card" href=p.url target="_blank" rel="noopener noreferrer"><span class="platform-icon" style:background=p.color>{p.icon}</span><span><strong>{p.name}</strong><small title=p.description>{p.access_note}</small></span></a>}/></div>
                     </Show>
                 </main>
             </div>
