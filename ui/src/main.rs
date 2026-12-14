@@ -1,3 +1,4 @@
+mod account;
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
@@ -129,6 +130,7 @@ fn App()->impl IntoView{
     let (notice,set_notice)=signal(String::new());
     let (entry_ids,set_entry_ids)=signal(HashMap::<String,String>::new());
     let (view,set_view)=signal("browse".to_string());
+    let (active_profile_id,set_active_profile_id)=signal(None::<String>);
     let (adult_enabled,set_adult_enabled)=signal(false);
     let (adult_unlocked,set_adult_unlocked)=signal(false);
     let (adult_pin,set_adult_pin)=signal(String::new());
@@ -136,8 +138,9 @@ fn App()->impl IntoView{
     let (adult_sites,set_adult_sites)=signal(Vec::<AdultSite>::new());
     let (adult_categories,set_adult_categories)=signal(Vec::<CategorySubject>::new());
 
-    let c1=country;let f1=filter;let q1=query;let v1=view;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;let ids1=set_entry_ids;let au1=adult_unlocked;
+    let c1=country;let f1=filter;let q1=query;let v1=view;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;let ids1=set_entry_ids;let au1=adult_unlocked;let p1=active_profile_id;
     Effect::new(move |_|{
+        let _profile=p1.get();
         match v1.get().as_str(){
             "browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),
             "search"=>{let q=q1.get();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}},
@@ -153,13 +156,13 @@ fn App()->impl IntoView{
         });
     });
 
-    Effect::new(move |_|{if let Some(profile)=profile_id(){spawn_local(async move{match get_json::<AdultModeStatus>(&format!("/api/profiles/{profile}/adult-mode")).await{Ok(status)=>{set_adult_enabled.set(status.configured&&status.enabled);set_adult_unlocked.set(status.unlocked);if status.locked{set_error.set("Adult Mode is temporarily locked after failed PIN attempts.".into())}if status.enabled&&status.unlocked{load_adult_assets(set_adult_sites,set_adult_categories,set_error)}},Err(e)=>set_error.set(e)}});}});
+    Effect::new(move |_|{if let Some(profile)=active_profile_id.get(){spawn_local(async move{match get_json::<AdultModeStatus>(&format!("/api/profiles/{profile}/adult-mode")).await{Ok(status)=>{set_adult_enabled.set(status.configured&&status.enabled);set_adult_unlocked.set(status.unlocked);if status.locked{set_error.set("Adult Mode is temporarily locked after failed PIN attempts.".into())}if status.enabled&&status.unlocked{load_adult_assets(set_adult_sites,set_adult_categories,set_error)}},Err(e)=>{set_adult_enabled.set(false);set_adult_unlocked.set(false);set_error.set(e)}}});}else{set_adult_enabled.set(false);set_adult_unlocked.set(false);}});
 
     view!{
         <div class="app">
             <header class="topbar">
                 <a class="brand" href="/">"omni"<span>"vid"</span></a>
-                <div class="top-actions"><span class="edition">"RUST · LEPTOS"</span><a class="account-btn" href="/">"Profiles"</a><a class="icon-btn" href="/">"⚙"</a></div>
+                <div class="top-actions"><span class="edition">"RUST · LEPTOS"</span><account::AccountPanel on_profile_change=Callback::new(move |id|set_active_profile_id.set(id))/><a class="icon-btn" href="/">"⚙"</a></div>
             </header>
             <div class="layout">
                 <aside class="sidebar">
