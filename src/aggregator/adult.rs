@@ -50,16 +50,37 @@ async fn scrape_site(client:&Client,site:AdultSite,query:Option<String>)->Result
  let html=response.text().await.map_err(|e|e.to_string())?;Ok(scrape_html(&html,&site,PER_SITE))
 }
 async fn collect(client:&Client,query:Option<String>)->(Vec<MediaItem>,Vec<SourceStatus>){
- let sites=adult_sites::video_sites();let tasks=sites.into_iter().map(|site|{let c=client.clone();let q=query.clone();async move{let id=site.id.clone();let name=site.name.clone();match scrape_site(&c,site,q).await{Ok(items)=>{let count=items.len();(SourceStatus{platform_id:id,name,state:"ok".into(),count,message:None},items)},Err(e)=>(SourceStatus{platform_id:id,name,state:"error".into(),count:0,message:Some(e)},vec![])}}});
- let mut items=Vec::new();let mut sources=Vec::new();for(status,mut found)in join_all(tasks).await{sources.push(status);items.append(&mut found);} (items,sources)
+ let sites=adult_sites::video_sites();
+ let tasks=sites.into_iter().map(|site|{
+  let c=client.clone();let q=query.clone();
+  async move{
+   let id=site.id.clone();let name=site.name.clone();
+   match scrape_site(&c,site,q).await{
+    Ok(items)=>{let count=items.len();(SourceStatus{platform_id:id,name,state:if count>0{"ok".into()}else{"empty".into()},count,message:None},items)},
+    Err(e)=>(SourceStatus{platform_id:id,name,state:"error".into(),count:0,message:Some(e)},vec![])
+   }
+  }
+ });
+ let mut lists=Vec::new();let mut sources=Vec::new();
+ for(status,found)in join_all(tasks).await{sources.push(status);lists.push(found);}
+ let longest=lists.iter().map(Vec::len).max().unwrap_or(0);let mut items=Vec::new();
+ for index in 0..longest{for list in &lists{if let Some(item)=list.get(index){items.push(item.clone());}}}
+ (items,sources)
 }
 pub async fn run_search(client:&Client,query:&str,country:&str)->FeedResponse{
  let q=query.trim();if q.len()<2||q.len()>100{return FeedResponse::error(country,"adult-search",Some(q))}
- let(mut items,sources)=collect(client,Some(q.to_string())).await;let terms:Vec<String>=q.to_lowercase().split_whitespace().map(str::to_owned).collect();items.sort_by_key(|item|std::cmp::Reverse(terms.iter().map(|t|item.title.to_lowercase().matches(t).count() as i32).sum::<i32>()));items.dedup_by(|a,b|a.id==b.id);items.truncate(200);FeedResponse::new(items,sources,country,"adult-search",Some(q))
+ let(mut items,sources)=collect(client,Some(q.to_string())).await;
+ let mut seen=std::collections::HashSet::new();items.retain(|item|seen.insert(item.id.clone()));
+ super::search::rank(&mut items,q);items.truncate(200);
+ FeedResponse::new(items,sources,country,"adult-search",Some(q))
 }
 pub async fn run_feed(client:&Client,filter:&str,country:&str)->FeedResponse{
  if !["trending","latest","popular"].contains(&filter){return FeedResponse::error(country,filter,None)}
- let(mut items,sources)=collect(client,None).await;let mut seen=std::collections::HashSet::new();items.retain(|x|seen.insert(x.id.clone()));if filter=="latest"{items.sort_by(|a,b|b.published_at.cmp(&a.published_at));}items.truncate(200);FeedResponse::new(items,sources,country,filter,None)
+ let(mut items,sources)=collect(client,None).await;
+ let mut seen=std::collections::HashSet::new();items.retain(|item|seen.insert(item.id.clone()));
+ if filter=="latest"{items.sort_by(|a,b|b.published_at.cmp(&a.published_at));}
+ else if filter=="popular"{items.sort_by_key(|item|std::cmp::Reverse(item.views.or(item.likes).unwrap_or(0)));}
+ items.truncate(200);FeedResponse::new(items,sources,country,filter,None)
 }
 
 #[cfg(test)]mod tests{use super::*;#[test]fn matches_source_watch_url_template(){let r=id_regex("https://www.pornhub.com/view_video.php?viewkey={id}").unwrap();let c=r.captures("https://www.pornhub.com/view_video.php?viewkey=abc123").unwrap();assert_eq!(&c[1],"abc123");}#[test]fn parses_runtime(){assert_eq!(parse_runtime("1:02:03"),Some(3723));}#[test]fn parses_compact_views(){assert_eq!(parse_count("1.2M views"),Some(1_200_000));}#[test]fn scrapes_video_metadata(){let site=AdultSite{id:"example".into(),name:"Example".into(),url:"https://example.test".into(),categories:vec!["video-platforms".into()],kind:"video".into(),search_url:Some("https://example.test/search?q={q}".into()),watch_url:Some("https://example.test/watch/{id}".into()),embed_url:Some("https://example.test/embed/{id}".into()),thumb_pattern:None};let html=r#"<a href="https://example.test/watch/vid123" title="Test clip"><img src="https://example.test/thumb.jpg"></a>"#;let items=scrape_html(html,&site,30);assert_eq!(items.len(),1);assert_eq!(items[0].title,"Test clip");assert_eq!(items[0].embed_url.as_deref(),Some("https://example.test/embed/vid123"));}}
