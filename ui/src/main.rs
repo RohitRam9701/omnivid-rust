@@ -29,6 +29,7 @@ struct CategoryTopic { name:String, sub_related_terms:Vec<String> }
 struct CategorySubcategory { id:String, name:String, topics:Vec<CategoryTopic> }
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 struct CategorySubject { id:String, name:String, icon:String, color:String, description:String, subcategories:Vec<CategorySubcategory> }
+#[derive(Deserialize)]struct CategoryResponse{categories:Vec<CategorySubject>}
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
 struct PlatformEntry { id:String, name:String, url:String, icon:String, color:String, description:String, access:String, access_note:String }
@@ -120,7 +121,7 @@ fn App()->impl IntoView{
     Effect::new(move |_|{
         spawn_local(async move{
             match get_json::<Vec<Country>>("/api/countries").await{Ok(v)=>set_countries.set(v),Err(e)=>set_error.set(e)}
-            match get_json::<Vec<CategorySubject>>("/api/categories").await{Ok(v)=>set_categories.set(v),Err(e)=>set_error.set(e)}
+            if let Some(profile)=profile_id(){match get_json::<CategoryResponse>(&format!("/api/profiles/{profile}/categories")).await{Ok(v)=>set_categories.set(v.categories),Err(e)=>set_error.set(e)}}else{match get_json::<Vec<CategorySubject>>("/api/categories").await{Ok(v)=>set_categories.set(v),Err(e)=>set_error.set(e)}}
         });
     });
 

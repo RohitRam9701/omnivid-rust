@@ -38,6 +38,7 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Account registration, login, sessions, profile creation, owner protection and profile PIN APIs | Initial implementation |
 | Per-profile encrypted provider credentials and provider enable/disable controls | Initial implementation |
 | Per-profile saved-video library API and UI | Initial implementation; other entry types pending |
+| Custom category CRUD API and original 26 built-in categories | Initial implementation; category editor UI pending |
 | Custom section CRUD API | Initial implementation; UI and channels pending |
 | Upload pipeline, captions, comments and likes | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |

@@ -55,6 +55,10 @@ The Leptos 0.8 + WebAssembly UI is built from `ui/` with Trunk and served at `/r
 - `DELETE /api/profiles/{id}`
 - `PUT /api/profiles/{id}/pin`
 - `POST /api/profiles/{id}/unlock`
+- `GET /api/profiles/{id}/categories`
+- `POST /api/profiles/{id}/categories`
+- `PUT /api/profiles/{id}/categories/{category_id}`
+- `DELETE /api/profiles/{id}/categories/{category_id}`
 - `GET /api/profiles/{id}/providers`
 - `PUT /api/profiles/{id}/providers/{provider_id}`
 - `GET /api/profiles/{id}/library`
