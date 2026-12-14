@@ -36,7 +36,7 @@ pub fn status() -> Vec<super::types::ProviderStatus> {
         feeds:p.feeds.iter().map(|s|s.to_string()).collect(),
         search:p.search,
         required_env:p.required_env.iter().map(|s|s.to_string()).collect(),
-        countries:p.countries.map(serde_json::json!).unwrap_or_else(||serde_json::json!("all")),
+        countries:match p.countries { Some(codes)=>serde_json::json!(codes), None=>serde_json::json!("all") },
     }).collect()
 }
 
