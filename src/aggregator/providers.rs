@@ -160,26 +160,68 @@ async fn twitch_live(c:&Client,cfg:&ProviderConfig)->Result<Vec<MediaItem>,Strin
   let thumb=s(v,"thumbnail_url").replace("{width}","320").replace("{height}","180");m.thumbnail=Some(thumb);m.viewers=n(v,"viewer_count");m.published_at=Some(s(v,"started_at"));m.is_live=true;m.kind="live".into();m.note=Some("Twitch playback opens on Twitch; its embed player requires a configured parent domain.".into());m
  }).collect())
 }
+
+const BILIBILI_MIXIN_KEY_TABLE:[usize;64]=[
+ 46,47,18,2,53,8,23,32,15,50,10,31,58,3,45,35,27,43,5,49,33,9,42,19,29,28,14,39,12,38,41,13,
+ 37,48,7,16,24,55,40,61,26,17,0,1,60,51,30,4,22,25,54,21,56,59,6,63,57,62,11,36,20,34,44,52
+];
+const BILIBILI_USER_AGENT:&str="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+fn bilibili_key_from_url(url:&str)->String{url.rsplit('/').next().unwrap_or("").split('.').next().unwrap_or("").to_string()}
+fn bilibili_mixin_key(img:&str,sub:&str)->String{let raw=format!("{img}{sub}");BILIBILI_MIXIN_KEY_TABLE.iter().filter_map(|i|raw.chars().nth(*i)).take(32).collect()}
+fn bilibili_wbi_sign(params:&[(&str,String)],mixin_key:&str,timestamp:i64)->Vec<(String,String)>{
+ let mut signed:Vec<(String,String)>=params.iter().map(|(k,v)|(k.to_string(),v.clone())).collect();
+ signed.push(("wts".into(),timestamp.to_string()));
+ signed.sort_by(|a,b|a.0.cmp(&b.0));
+ let encoded=signed.iter().map(|(k,v)|{let value:String=v.chars().filter(|c|!matches!(c,'!'|'\''|'('|')'|'*')).collect();format!("{}={}",urlencoding::encode(k),urlencoding::encode(&value))}).collect::<Vec<_>>().join("&");
+ let digest=md5::compute(format!("{encoded}{mixin_key}"));
+ signed.push(("w_rid".into(),format!("{digest:x}")));
+ signed
+}
 async fn bilibili_search(c:&Client,q:&str)->Result<Vec<MediaItem>,String>{
- let url=search_url("https://api.bilibili.com/x/web-interface/search/type",&[("search_type","video".into()),("keyword",q.into()),("page","1".into())]);
- let d=get(c,&url,&[("Referer","https://www.bilibili.com/".into())]).await?;
- if d["code"].as_i64().unwrap_or(0)!=0{return Err(format!("Bilibili API: {}",d["message"].as_str().unwrap_or("unknown error")))}
- Ok(d["data"]["result"].as_array().into_iter().flatten().map(bilibili_item).collect())
+ let user_agent=BILIBILI_USER_AGENT.to_string();
+ let fingerprint=get(c,"https://api.bilibili.com/x/frontend/finger/spi",&[("User-Agent",user_agent.clone())]).await?;
+ if fingerprint["code"].as_i64().unwrap_or(-1)!=0{return Err("Bilibili fingerprint endpoint returned an error".into())}
+ let buvid3=s(&fingerprint["data"],"b_3");if buvid3.is_empty(){return Err("Bilibili fingerprint endpoint returned no buvid3".into())}
+ let nav=get(c,"https://api.bilibili.com/x/web-interface/nav",&[("User-Agent",user_agent.clone())]).await?;
+ if nav["code"].as_i64().unwrap_or(-1)!=0{return Err(format!("Bilibili nav error: {}",s(&nav,"message")))}
+ let img=bilibili_key_from_url(&s(&nav["data"]["wbi_img"],"img_url"));
+ let sub=bilibili_key_from_url(&s(&nav["data"]["wbi_img"],"sub_url"));
+ if img.is_empty()||sub.is_empty(){return Err("Bilibili WBI keys are unavailable".into())}
+ let mixin=bilibili_mixin_key(&img,&sub);
+ let params=bilibili_wbi_sign(&[("search_type","video".into()),("keyword",q.into()),("page","1".into()),("order","totalrank".into())],&mixin,chrono::Utc::now().timestamp());
+ let url=search_url("https://api.bilibili.com/x/web-interface/wbi/search/type",&params);
+ let data=get(c,&url,&[("User-Agent",user_agent),("Referer","https://search.bilibili.com".into()),("Cookie",format!("buvid3={buvid3}"))]).await?;
+ if data["code"].as_i64().unwrap_or(-1)!=0{return Err(format!("Bilibili search error: {}",s(&data,"message")))}
+ Ok(data["data"]["result"].as_array().into_iter().flatten().map(bilibili_item).collect())
 }
 async fn bilibili_trending(c:&Client)->Result<Vec<MediaItem>,String>{
  let d=get(c,"https://api.bilibili.com/x/web-interface/popular?ps=50&pn=1",&[("Referer","https://www.bilibili.com/".into())]).await?;
  if d["code"].as_i64().unwrap_or(0)!=0{return Err("Bilibili popular API returned an error".into())}
  Ok(d["data"]["list"].as_array().into_iter().flatten().map(bilibili_item).collect())
 }
+
 fn bilibili_item(v:&Value)->MediaItem{
- let idv=s(v,"bvid");let title=clean_text(&s(v,"title"));let url=if !s(v,"arcurl").is_empty(){s(v,"arcurl")}else{format!("https://www.bilibili.com/video/{idv}/")};
- let mut m=item("bilibili",idv.clone(),title,s(v,"author"),url);m.embed_url=Some(format!("https://player.bilibili.com/player.html?bvid={idv}&autoplay=0"));
- let pic=s(v,"pic");m.thumbnail=Some(if pic.starts_with("//"){format!("https:{pic}")}else{pic});
- m.description=Some(s(v,"description"));m.duration_seconds=parse_clock(&s(v,"duration"));m.views=n(v,"play");m.likes=n(v,"like");
- m.published_at=v["pubdate"].as_i64().and_then(|t|chrono::DateTime::from_timestamp(t,0)).map(|d|d.to_rfc3339());m.kind=kind(m.duration_seconds,false);m
+ let idv=s(v,"bvid");let title=strip_html(&s(v,"title"));
+ let url=if !s(v,"arcurl").is_empty(){s(v,"arcurl")}else{format!("https://www.bilibili.com/video/{idv}/")};
+ let creator=if s(v,"author").is_empty(){s(&v["owner"],"name")}else{s(v,"author")};
+ let mut m=item("bilibili",idv.clone(),title,creator,url);
+ m.embed_url=Some(format!("https://player.bilibili.com/player.html?bvid={idv}&high_quality=1"));
+ let pic=s(v,"pic");
+ m.thumbnail=Some(if pic.starts_with("//"){format!("https:{pic}")}else{pic.replace("http://","https://")});
+ let description=if s(v,"description").is_empty(){s(v,"desc")}else{s(v,"description")};
+ m.description=Some(description);
+ m.duration_seconds=n(v,"duration").or_else(||parse_clock(&s(v,"duration")));
+ m.views=n(v,"play").or_else(||n(&v["stat"],"view"));
+ m.likes=n(v,"like").or_else(||n(&v["stat"],"like"));
+ m.tags=Some(s(v,"tag").split(|c|c==','||c=='，').filter(|x|!x.is_empty()).map(str::to_owned).collect()).filter(|x: &Vec<String>|!x.is_empty());
+ m.published_at=v["pubdate"].as_i64().and_then(|t|chrono::DateTime::from_timestamp(t,0)).map(|d|d.to_rfc3339());
+ m.kind=kind(m.duration_seconds,false);m
 }
-fn clean_text(value:&str)->String{value.replace("&amp;","&").replace("&quot;","\"").replace("&#39;","'").replace("&lt;","<").replace("&gt;",">")}
-fn parse_clock(value:&str)->Option<u64>{let mut total=0u64;let parts:Vec<_>=value.split(':').collect();if parts.is_empty()||parts.len()>3{return None}for p in parts{total=total.checked_mul(60)?.checked_add(p.parse::<u64>().ok()?)?;}Some(total)}
+fn strip_html(value:&str)->String{
+ let mut out=String::new();let mut inside=false;
+ for ch in value.chars(){if ch=='<'{inside=true}else if ch=='>'&&inside{inside=false}else if !inside{out.push(ch)}}
+ clean_text(&out)
+}
 
 async fn feed_provider(c:&Client,id:&str,filter:&str,country:&str,cfg:&ProviderConfig)->Result<Vec<MediaItem>,String>{
  match id {
