@@ -22,12 +22,12 @@ const PROVIDERS: &[ProviderDefinition] = &[
     ProviderDefinition { id:"vimeo", name:"Vimeo", feeds:&["trending","latest","popular"], required_env:&["VIMEO_ACCESS_TOKEN"], optional_env:&[], search:true, countries:None, country_aware:false },
     ProviderDefinition { id:"internet-archive", name:"Internet Archive", feeds:&["trending","latest","popular"], required_env:&[], optional_env:&[], search:true, countries:Some(&["IN","WORLD"]), country_aware:false },
     ProviderDefinition { id:"twitch", name:"Twitch", feeds:&["live"], required_env:&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"], optional_env:&[], search:false, countries:None, country_aware:false },
-    ProviderDefinition { id:"reddit-video", name:"Reddit", feeds:&["trending","latest","popular","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"reddit-video", name:"Reddit", feeds:&["trending","latest","popular","shorts"], required_env:&[], optional_env:&[], search:true, countries:None, country_aware:false },
     ProviderDefinition { id:"odysee", name:"Odysee", feeds:&["trending","latest","popular"], required_env:&[], optional_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
-    ProviderDefinition { id:"bilibili", name:"Bilibili", feeds:&["trending"], required_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
+    ProviderDefinition { id:"bilibili", name:"Bilibili", feeds:&["trending"], required_env:&[], optional_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
     ProviderDefinition { id:"niconico", name:"Niconico", feeds:&["trending","latest","popular"], required_env:&[], optional_env:&[], search:true, countries:Some(&["JP","WORLD"]), country_aware:false },
-    ProviderDefinition { id:"tiktok", name:"TikTok", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
-    ProviderDefinition { id:"instagram-reels", name:"Instagram Reels", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"tiktok", name:"TikTok", feeds:&["trending","shorts"], required_env:&[], optional_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"instagram-reels", name:"Instagram Reels", feeds:&["trending","shorts"], required_env:&[], optional_env:&[], search:true, countries:None, country_aware:false },
     ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], optional_env:&[], search:true, countries:None, country_aware:false },
 ];
 
