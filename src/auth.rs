@@ -33,4 +33,4 @@ pub async fn current_user(pool:&PgPool,token:&str)->Option<SessionUser>{
  let row=sqlx::query("SELECT a.id,a.email FROM sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.expires_at>now()").bind(hash).fetch_optional(pool).await.ok()??;
  Some(SessionUser{id:row.try_get("id").ok()?,email:row.try_get("email").ok()?})
 }
-pub async fn logout(pool:&PgPool,token:&str){if token.len()==64{let hash=token_hash(token);let _=sqlx::query("DELETE FROM profile_unlocks WHERE session_token_hash=$1").bind(&hash).execute(pool).await;let _=sqlx::query("DELETE FROM sessions WHERE token_hash=$1").bind(hash).execute(pool).await;}}
+pub async fn logout(pool:&PgPool,token:&str){if token.len()==64{let hash=token_hash(token);let _=sqlx::query("DELETE FROM profile_unlocks WHERE session_token_hash=$1").bind(&hash).execute(pool).await;let _=sqlx::query("DELETE FROM adult_mode_unlocks WHERE session_token_hash=$1").bind(&hash).execute(pool).await;let _=sqlx::query("DELETE FROM sessions WHERE token_hash=$1").bind(hash).execute(pool).await;}}
