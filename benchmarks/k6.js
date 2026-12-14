@@ -15,10 +15,13 @@ export const options = {
 };
 
 export default function () {
-  const profileQuery = PROFILE_ID ? `&profileId=${encodeURIComponent(PROFILE_ID)}` : "";
-  const feed = http.get(
-    `${BASE_URL}/api/feed?filter=${encodeURIComponent(FILTER)}&country=${encodeURIComponent(COUNTRY)}${profileQuery}`,
-    { headers: HEADERS, tags: { workload: "feed" } },
+  const feed = http.post(
+    `${BASE_URL}/api/feed`,
+    JSON.stringify({ filter: FILTER, country: COUNTRY, ...(PROFILE_ID ? { profileId: PROFILE_ID } : {}) }),
+    {
+      headers: { ...HEADERS, "Content-Type": "application/json" },
+      tags: { workload: "feed" },
+    },
   );
   check(feed, {
     "feed responds with HTTP 200": (response) => response.status === 200,
