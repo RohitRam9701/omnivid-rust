@@ -56,7 +56,7 @@ pub fn AddToPlaylist(item:MediaItem,mode:String,active_profile_id:ReadSignal<Opt
  let load_mode=mode.clone();let add_mode=mode.clone();
  Effect::new(move |_|{
   let _=active_profile_id.get();
-  if let Some(profile)=profile_id(){let m=load_mode.clone();spawn_local(async move{if let Ok(list)=get_playlists(&profile,&m).await{set_playlists.set(list);if let Some(first)=set_playlists.get_untracked().first(){set_selected.set(first.id.clone());}}});}
+  if let Some(profile)=profile_id(){let m=load_mode.clone();spawn_local(async move{if let Ok(list)=get_playlists(&profile,&m).await{let first_id=list.first().map(|p|p.id.clone());set_playlists.set(list);if let Some(id)=first_id{set_selected.set(id);}}});}
  });
  let add=move |_|{
   let Some(profile)=profile_id()else{set_notice.set("Sign in and select a profile first.".into());return};
@@ -101,29 +101,29 @@ pub fn PlaylistsPanel(active_profile_id:ReadSignal<Option<String>>,on_play:Callb
   spawn_local(async move{match create_playlist(&profile,&m,playlist_name).await{Ok(_)=>{set_name.set(String::new());set_notice.set("Playlist created.".into());refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});
  };
  let open=move |playlist:Playlist|{
-  let Some(profile)=profile_id()else{return};let m=mode.get();set_open_playlist(Some(playlist.clone()));set_loading_detail(true);set_detail_items(Vec::new());
+  let Some(profile)=profile_id()else{return};let m=mode.get();set_open_playlist.set(Some(playlist.clone()));set_loading_detail.set(true);set_detail_items.set(Vec::new());
   spawn_local(async move{
    let mut all=Vec::new();
    for kind in ["saved","liked","watch_history"]{if let Ok(mut items)=get_media(&profile,&m,kind).await{all.append(&mut items);}}
    let mut seen=std::collections::HashSet::new();all.retain(|item|seen.insert(item.id.clone()));
-   set_detail_items(all);set_loading_detail(false);
+   set_detail_items.set(all);set_loading_detail.set(false);
   });
  };
  let remove_playlist=move |id:String|{
   let Some(profile)=profile_id()else{return};set_busy.set(true);let m=mode.get();
-  spawn_local(async move{match delete_playlist(&profile,&id).await{Ok(_)=>{set_notice.set("Playlist deleted.".into());set_open_playlist(None);refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});
+  spawn_local(async move{match delete_playlist(&profile,&id).await{Ok(_)=>{set_notice.set("Playlist deleted.".into());set_open_playlist.set(None);refresh();},Err(e)=>set_error.set(e)}set_busy.set(false);});
  };
  let remove_item=move |video_id:String|{
   let Some(profile)=profile_id()else{return};let Some(mut playlist)=open_playlist.get()else{return};let m=mode.get();
   playlist.payload.video_ids.retain(|id|id!=&video_id);set_busy.set(true);
-  spawn_local(async move{match update_playlist(&profile,&m,&playlist).await{Ok(_)=>{set_open_playlist(Some(playlist.clone()));set_notice.set("Video removed from playlist.".into());},Err(e)=>set_error.set(e)}set_busy.set(false);});
+  spawn_local(async move{match update_playlist(&profile,&m,&playlist).await{Ok(_)=>{set_open_playlist.set(Some(playlist.clone()));set_notice.set("Video removed from playlist.".into());},Err(e)=>set_error.set(e)}set_busy.set(false);});
  };
  view!{
   <section class="section-detail playlists-panel">
    <div class="eyebrow">"PERSONAL COLLECTION"</div><h2>"Playlists"</h2>
    <p>"Create profile-specific playlists and add videos from the player. Playlists are stored separately for normal and Adult Mode."</p>
    <label class="mode-select">"Library space"<select prop:value=move || mode.get() on:change=move |ev|{set_mode.set(event_target_value(&ev));set_open_playlist(None);}><option value="normal">"Normal"</option><option value="adult">"Adult Mode"</option></select></label>
-   <div class="playlist-create"><input placeholder="New playlist name" maxlength="80" prop:value=move || name.get() on:input=move |ev|set_name.set(event_target_value(&ev)) on:keydown=move |ev|if ev.key()=="Enter"{create(())}/><button class="primary" disabled=move || busy.get() on:click=create>"＋ Create"</button></div>
+   <div class="playlist-create"><input placeholder="New playlist name" maxlength="80" prop:value=move || name.get() on:input=move |ev|set_name.set(event_target_value(&ev))/><button class="primary" disabled=move || busy.get() on:click=create>"＋ Create"</button></div>
    <div class="playlist-list">
     <Show when=move || playlists.get().is_empty() fallback=|| ()><p class="setting-note">"No playlists yet. Create one above."</p></Show>
     <For each=move || playlists.get() key=|p|p.id.clone() children=move |playlist|{
