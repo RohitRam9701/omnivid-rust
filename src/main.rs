@@ -1,5 +1,6 @@
 use axum::{extract::{Path, Query, State}, http::{header, HeaderMap, HeaderValue, StatusCode}, response::{Html,IntoResponse}, routing::get, Json, Router};
 use serde::Deserialize;
+use sqlx::Row;
 use std::{collections::HashMap, net::SocketAddr, sync::Arc, time::Duration};
 use tower_http::{compression::CompressionLayer, trace::TraceLayer};
 use omnivid_rust::{aggregator, catalog, auth};
