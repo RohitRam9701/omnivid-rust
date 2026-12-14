@@ -30,8 +30,8 @@ The Compose database password is for local development only. Set `POSTGRES_PASSW
 - Thirteen registered video providers: YouTube, Dailymotion, PeerTube, Vimeo, Internet Archive, Twitch, Reddit, Odysee, Bilibili, Niconico, TikTok, Instagram Reels and X.
 - Provider-specific search/feed support, required credential metadata, per-provider failure isolation, country restrictions and source status reporting. Several integrations use unofficial public endpoints and are best-effort, especially TikTok and Instagram.
 - Initial feed coverage includes YouTube (trending, latest, popular, Shorts-filtered and live), Dailymotion, PeerTube (including live), Vimeo, Internet Archive, Reddit (including Shorts), Odysee, Niconico, TikTok, Instagram Reels, X latest videos, Twitch live streams and Bilibili trending. Provider search is implemented separately where the source supports it.
-- Leptos UI at `/rust-ui/` with cross-provider discovery, search, country/global platform directory, saved/watch-later/history/liked views, account and profile management, profile PIN controls, provider settings, custom category/section/channel editors, and Adult Mode settings.
-- PostgreSQL-backed accounts, sessions, family profiles, encrypted profile-scoped provider credentials, custom categories/sections, normal/adult channels, saved/watch-later/history/liked entries, and isolated Adult Mode settings.
+- Leptos UI at `/rust-ui/` with cross-provider discovery, search, country/global platform directory, saved/watch-later/history/liked views, account and profile management, profile PIN controls, provider settings, custom category/section/channel/platform editors, and Adult Mode setup and management.
+- PostgreSQL-backed accounts, sessions, family profiles, encrypted profile-scoped provider credentials, custom categories/sections/platforms, normal/adult channels, saved/watch-later/history/liked entries, and isolated Adult Mode settings.
 - Adult Mode catalogue imports 99 listed sites, 7 category groups and scraper adapters for the 11 source entries marked as video providers.
 - Argon2 password hashing, SHA-256 session-token hashes, HttpOnly session cookies and XChaCha20-Poly1305 credential encryption primitives.
 
@@ -100,6 +100,6 @@ For profile-scoped provider credentials, configure `OMNIVID_CREDENTIALS_KEY` as 
 
 ## Port status
 
-This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the Leptos UI is an initial parallel implementation, not yet a full replacement. Remaining work includes provider endpoint reliability/parity tests, test-connection coverage beyond Vimeo, playlist CRUD and playlist membership, native video upload and storage adapters, clip creation, AI discovery/customization, broader mobile/accessibility testing, and desktop support. The Rust UI is still served separately at `/rust-ui/`; the integration shell remains at `/` until parity is sufficient to switch the default route.
+This is an active rewrite, not yet a feature-complete clone. The Rust API and Leptos UI cover the core discovery, directory, profile, provider-settings, channel, section, category and Adult Mode flows. Remaining work includes provider endpoint reliability/parity tests, test-connection coverage beyond Vimeo, playlist CRUD and playlist membership, native video upload and storage adapters, clip creation, AI discovery/customization, broader mobile/accessibility testing, and desktop support. The Rust UI is still served separately at `/rust-ui/`; the integration shell remains at `/` until parity is sufficient to switch the default route.
 
 See [MIGRATION.md](MIGRATION.md) and [BENCHMARKS.md](BENCHMARKS.md).
