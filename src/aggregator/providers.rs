@@ -147,6 +147,6 @@ async fn feed_provider(c:&Client,id:&str,filter:&str,country:&str,cfg:&ProviderC
  }
 }
 fn key(cfg:&ProviderConfig,name:&str)->Result<String,String>{cfg.keys.get(name).cloned().or_else(||std::env::var(name).ok()).filter(|s|!s.is_empty()).ok_or_else(||format!("{name} is not configured"))}
-fn language(country:&str)->&'static str{match country{"IN"=>"hi","JP"=>"ja","KR"=>"ko","BR"=>"pt","FR"=>"fr","DE"=>"de","ES"|"MX"=>"es",_=>""}}
+fn language(country:&str)->String{crate::catalog::country_config::get(country).languages.first().cloned().unwrap_or_default()}}
 fn country_name(country:&str)->String{crate::catalog::country_config::get(country).keyword}
 fn parse_iso_duration(v:&str)->Option<u64>{let re=regex::Regex::new(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$").ok()?;let c=re.captures(v)?;Some(c.get(1).and_then(|m|m.as_str().parse::<u64>().ok()).unwrap_or(0)*3600+c.get(2).and_then(|m|m.as_str().parse::<u64>().ok()).unwrap_or(0)*60+c.get(3).and_then(|m|m.as_str().parse::<u64>().ok()).unwrap_or(0))}
