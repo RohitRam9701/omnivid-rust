@@ -10,7 +10,9 @@ RUN cargo build --release
 RUN rustup target add wasm32-unknown-unknown \
  && curl -fsSLO https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz \
  && curl -fsSLO https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz.sha256 \
- && sha256sum -c trunk-x86_64-unknown-linux-gnu.tar.gz.sha256 \
+ && EXPECTED=$(awk '{print $1}' trunk-x86_64-unknown-linux-gnu.tar.gz.sha256) \
+ && ACTUAL=$(sha256sum trunk-x86_64-unknown-linux-gnu.tar.gz | awk '{print $1}') \
+ && test "$EXPECTED" = "$ACTUAL" \
  && tar -xzf trunk-x86_64-unknown-linux-gnu.tar.gz \
  && install trunk /usr/local/bin/trunk \
  && cd ui && trunk build --release

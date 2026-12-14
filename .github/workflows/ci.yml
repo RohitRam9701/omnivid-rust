@@ -37,7 +37,9 @@ jobs:
         run: |
           curl -fsSLO https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz
           curl -fsSLO https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz.sha256
-          sha256sum -c trunk-x86_64-unknown-linux-gnu.tar.gz.sha256
+          EXPECTED=$(awk '{print $1}' trunk-x86_64-unknown-linux-gnu.tar.gz.sha256)
+          ACTUAL=$(sha256sum trunk-x86_64-unknown-linux-gnu.tar.gz | awk '{print $1}')
+          test "$EXPECTED" = "$ACTUAL"
           tar -xzf trunk-x86_64-unknown-linux-gnu.tar.gz
           sudo install trunk /usr/local/bin/trunk
           trunk --version
