@@ -55,6 +55,8 @@ The Leptos 0.8 + WebAssembly UI is built from `ui/` with Trunk and served at `/r
 - `DELETE /api/profiles/{id}`
 - `PUT /api/profiles/{id}/pin`
 - `POST /api/profiles/{id}/unlock`
+- `GET /api/profiles/{id}/providers`
+- `PUT /api/profiles/{id}/providers/{provider_id}`
 - `GET /api/profiles/{id}/library`
 - `POST /api/profiles/{id}/library`
 - `POST /api/profiles/{id}/adult-mode`
@@ -64,7 +66,7 @@ The Leptos 0.8 + WebAssembly UI is built from `ui/` with Trunk and served at `/r
 
 Account endpoints require `DATABASE_URL`. Migrations run automatically on startup when a database URL is configured. Provider credentials are not committed; see `.env.example`.
 
-For credential encryption, configure `OMNIVID_CREDENTIALS_KEY` as 64 hexadecimal characters representing 32 random bytes. Configure `OMNIVID_COOKIE_SECURE=true` behind HTTPS.
+For profile-scoped provider credentials, configure `OMNIVID_CREDENTIALS_KEY` as 64 hexadecimal characters representing 32 random bytes (generate with `openssl rand -hex 32`). Credentials are encrypted with XChaCha20-Poly1305 before storage and never returned by the settings API. Configure `OMNIVID_COOKIE_SECURE=true` behind HTTPS. Profile PIN unlocks and Adult Mode unlocks are scoped to the authenticated session and expire after 15 minutes. Adult Mode age eligibility is based on a self-declared date of birth, not independent identity verification.
 
 ## Port status
 
