@@ -42,7 +42,9 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Per-profile saved/watch-later/history/liked library API and UI | Initial implementation; playlist membership and clips pending |
 
 | Custom section CRUD API and Leptos editor | Implemented |
-| Channel CRUD and active-channel switching | API and Leptos UI implemented |\n| Custom platform CRUD | API and Leptos editor implemented; automatic search adapters for user-added platforms are not included |\n| Upload pipeline, captions, comments and clip creation | Pending |
+| Channel CRUD and active-channel switching | API and Leptos UI implemented |
+| Custom platform CRUD | API and Leptos editor implemented; automatic search adapters for user-added platforms are not included |
+| Upload pipeline, captions, comments and clip creation | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
 | Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |
