@@ -83,6 +83,7 @@ pub fn AccountPanel(on_profile_change:Callback<Option<String>>)->impl IntoView{
     let (profiles,set_profiles)=signal(Vec::<Profile>::new());
     let (active_id,set_active_id)=signal(None::<String>);
     let (pending_profile,set_pending_profile)=signal(None::<String>);
+    let (pending_delete,set_pending_delete)=signal(None::<String>);
     let (email,set_email)=signal(String::new());
     let (password,set_password)=signal(String::new());
     let (register,set_register)=signal(false);
@@ -157,6 +158,18 @@ pub fn AccountPanel(on_profile_change:Callback<Option<String>>)->impl IntoView{
             set_busy.set(false);
         });
     };
+    let confirm_delete=move |_|{
+        let Some(id)=pending_delete.get()else{return};
+        set_busy.set(true);set_error.set(String::new());
+        spawn_local(async move{
+            match Request::delete(&format!("/api/profiles/{id}")).send().await{
+                Ok(response)if response.ok()=>{set_pending_delete.set(None);refresh_account(set_account,set_profiles,set_active_id,set_pending_profile,on_profile_change,set_error);},
+                Ok(response)=>set_error.set(format!("Profile deletion failed: HTTP {}",response.status())),
+                Err(e)=>set_error.set(e.to_string())
+            }
+            set_busy.set(false);
+        });
+    };
     let logout=move |_|{
         set_busy.set(true);
         spawn_local(async move{
@@ -191,19 +204,29 @@ pub fn AccountPanel(on_profile_change:Callback<Option<String>>)->impl IntoView{
                         <p class="setting-note">{move || account.get().map(|a|a.email).unwrap_or_default()}</p>
                         <div class="profile-list">
                             <For each=move || profiles.get() key=|p|p.id.clone() children=move |profile|{
-                                let id=profile.id.clone();let selected=profile.id.clone();
+                                let id=profile.id.clone();let selected=profile.id.clone();let delete_id=profile.id.clone();let can_delete=!profile.is_owner;
                                 view!{
-                                    <button class="profile-card" on:click=move |_|{
-                                        if profile.has_pin{set_pending_profile.set(Some(id.clone()));set_pin.set(String::new());}
-                                        else{activate_profile(id.clone(),set_active_id,on_profile_change,set_open);}
-                                    }>
-                                        <strong>{format!("{} {}",profile.avatar,profile.name)}</strong>
-                                        <small>{if profile.is_owner{"Owner profile"}else if profile.is_child{"Child profile"}else{"Standard profile"}}{if profile.has_pin{" · PIN protected"}else{""}}</small>
-                                        <small>{move || if active_id.get().as_deref()==Some(selected.as_str()){"Active"}else{"Switch profile"}}</small>
-                                    </button>
+                                    <div class="profile-entry">
+                                        <button class="profile-card" on:click=move |_|{
+                                            if profile.has_pin{set_pending_profile.set(Some(id.clone()));set_pin.set(String::new());}
+                                            else{activate_profile(id.clone(),set_active_id,on_profile_change,set_open);}
+                                        }>
+                                            <strong>{format!("{} {}",profile.avatar,profile.name)}</strong>
+                                            <small>{if profile.is_owner{"Owner profile"}else if profile.is_child{"Child profile"}else{"Standard profile"}}{if profile.has_pin{" · PIN protected"}else{""}}</small>
+                                            <small>{move || if active_id.get().as_deref()==Some(selected.as_str()){"Active"}else{"Switch profile"}}</small>
+                                        </button>
+                                        {if can_delete{view!{<button class="secondary danger" on:click=move |_|set_pending_delete.set(Some(delete_id.clone()))>"Delete"</button>}.into_any()}else{().into_any()}}
+                                    </div>
                                 }
                             }/>
-                        </div>
+                        </div>                     <Show when=move || pending_delete.get().is_some() fallback=|| ()>
+                            <div class="pin-box">
+                                <strong>"Delete this profile permanently?"</strong>
+                                <p class="setting-note">"This removes its saved library, custom settings, channels and Adult Mode data."</p>
+                                <button class="secondary danger" disabled=move || busy.get() on:click=confirm_delete>"Confirm delete"</button>
+                                <button class="secondary" on:click=move |_|set_pending_delete.set(None)>"Cancel"</button>
+                            </div>
+                        </Show>
                         <Show when=move || pending_profile.get().is_some() fallback=|| ()>
                             <div class="pin-box">
                                 <strong>"Unlock profile"</strong>
