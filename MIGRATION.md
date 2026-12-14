@@ -21,39 +21,38 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Platform metadata and official destinations | 47 records imported |
 | Axum HTTP API and health | Implemented |
 | Unified media contract | Implemented |
-| Concurrent provider fan-out and per-source error isolation | Initial implementation |
-| Unified relevance ranking | Initial implementation |
+| Concurrent provider fan-out and per-source error isolation | Implemented with provider-level status, timeout and error isolation |
+| Unified relevance ranking and provider interleaving | Implemented with source-compatible ranking, trending interleave and latest/popular ordering |
 | YouTube search, trending, latest, popular, Shorts-filtered and live feeds | Initial implementation |
-| Dailymotion search and trending/latest/popular | Initial implementation |
+| Dailymotion search and trending/latest/popular with current geo player embed | Initial implementation; optional profile-specific Player ID supported |
 | Reddit public JSON search and video feeds | Initial implementation |
 | PeerTube multi-instance search and feeds | Initial implementation |
 | Internet Archive search and feeds | Initial implementation |
 | Vimeo search and trending/latest/popular feeds | Initial implementation |
 | Twitch live streams (OAuth client credentials) | Initial implementation |
-| Bilibili search and trending | Initial implementation |
+| Bilibili search and trending | WBI-signed search and trending adapters implemented; live endpoint reliability still needs runtime checks |
 | Niconico, Odysee, TikTok, Instagram Reels and X | Initial adapters implemented; external endpoint reliability and parity tests pending |
-| Provider test-connection and full settings parity | Pending |
+| Provider test-connection and settings | Profile-scoped encrypted credential UI and Vimeo token test implemented; test coverage for other credentialed providers pending |
 | Country-aware provider availability, language/subreddit/archive mapping | Initial source-compatible restrictions and mappings imported; only selected countries have explicit language/subreddit/archive overrides |
 | Unified player and provider-specific fallbacks | Basic embed/external player implemented; hidden-browser proxy intentionally not ported because arbitrary URL proxying introduces SSRF and security risks |
 | Original 26-category taxonomy and topic/sub-related-term model | Imported and exposed in Leptos UI |
-| Custom profile category CRUD | Initial implementation; category editor UI pending |
-| Account registration, login, sessions, profile creation, owner protection and profile PIN APIs | Initial implementation |
-| Per-profile encrypted provider credentials and provider enable/disable controls | Initial implementation |
-| Per-profile saved-video library API and UI | Initial implementation; other entry types pending |
+| Custom profile category CRUD | API and Leptos create/edit/delete UI implemented; nested subcategory/topic editor pending |
+| Account registration, login, sessions, profile creation, owner protection, profile switching/deletion and PIN controls | API and Leptos UI implemented; security/integration testing remains |
+| Per-profile encrypted provider credentials and provider enable/disable controls | API and Leptos settings UI implemented; saved values are never returned to the client |
+| Per-profile saved/watch-later/history/liked library API and UI | Initial implementation; playlist membership and clips pending |
 | Custom category CRUD API | Initial implementation; category editor UI pending |
-| Custom section CRUD API | Initial implementation; UI and channels pending |
-| Upload pipeline, captions, comments and likes | Pending |
+| Custom section CRUD API and Leptos editor | Implemented |
+| Channel CRUD and active-channel switching | API and Leptos UI implemented |\n| Custom platform CRUD | API implemented; editor UI pending |\n| Upload pipeline, captions, comments and clip creation | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
-| Isolated Adult Mode setup, PIN lockout, session-scoped 15-minute unlock and adult library access checks | Initial API implementation; UI and independent age verification pending |
-| Leptos 0.8 + WASM discovery UI | Initial parallel UI at `/rust-ui/`; feed/search, categories, directory, saved videos and Adult Mode browsing exist; full feature parity and shell replacement pending |
+| Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |
+| Leptos 0.8 + WASM discovery UI | `/rust-ui/` includes feed/search, global and country directories, account/profiles, provider settings, history/liked/watch-later, custom categories/sections/channels, Adult Mode management and browsing; playlists, clips, upload and AI parity remain |
 | Tauri desktop app | Later milestone |
 
 ## Latest verification
 
-- Server tests and strict Clippy passed on commit `faeade7559eb33d8a9952c73f92713e94433b81499ddc9e0e893fc9818994c27`.
-- The Leptos WASM build was still running at the time this ledger was updated; verify the latest GitHub Actions run before treating the complete CI pipeline as green.
-- Provider registry/country-capability tests have been added after that commit and are awaiting CI.
+- Commit `2da999bfc94947b02763b772e4f41143317dc50fa7bde63f4b1d707fd3560039` passed the complete GitHub Actions pipeline: formatting, server tests, strict Clippy and Leptos WASM build.
+- Subsequent commits add custom category, Adult Mode management and profile deletion UI; their CI runs are in progress. Check the latest run before treating the current HEAD as fully green.
 
 ## Porting rules
 1. Match source behavior before redesigning.
