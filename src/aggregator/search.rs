@@ -10,4 +10,15 @@ pub fn score(item:&MediaItem,terms:&[String])->u32{
  if terms.len()>1&&matched==terms.len(){score+=10;}score
 }
 pub fn rank(items:&mut [MediaItem],query:&str){let terms=tokenize(query);if terms.is_empty(){return;}items.sort_by(|a,b|score(b,&terms).cmp(&score(a,&terms)).then_with(||a.platform_id.cmp(&b.platform_id)).then_with(||a.id.cmp(&b.id)));}
-#[cfg(test)]mod tests{use super::*;#[test]fn stop_words_removed(){assert_eq!(tokenize("the best video about rust"),vec!["best","video","rust"]);}#[test]fn empty_query_preserves_provider_order(){let mut items=vec![MediaItem::new("z","1","First","Creator","https://example.test/1"),MediaItem::new("a","2","Second","Creator","https://example.test/2")];rank(&mut items,"the and of");assert_eq!(items[0].title,"First");assert_eq!(items[1].title,"Second");}}
+#[cfg(test)]mod tests{
+ use super::*;
+ #[test]fn stop_words_removed(){assert_eq!(tokenize("the best video about rust"),vec!["best","video","rust"]);}
+ #[test]fn empty_query_preserves_provider_order(){
+  let mut items=vec![
+   MediaItem::new("z","1","First".into(),"Creator".into(),"https://example.test/1".into()),
+   MediaItem::new("a","2","Second".into(),"Creator".into(),"https://example.test/2".into())
+  ];
+  rank(&mut items,"the and of");
+  assert_eq!(items[0].title,"First");assert_eq!(items[1].title,"Second");
+ }
+}
