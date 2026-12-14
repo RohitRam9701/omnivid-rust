@@ -122,15 +122,23 @@ fn App()->impl IntoView{
     let (notice,set_notice)=signal(String::new());
     let (entry_ids,set_entry_ids)=signal(HashMap::<String,String>::new());
     let (view,set_view)=signal("browse".to_string());
+    let (adult_enabled,set_adult_enabled)=signal(false);
+    let (adult_unlocked,set_adult_unlocked)=signal(false);
+    let (adult_pin,set_adult_pin)=signal(String::new());
+    let (adult_unlock_open,set_adult_unlock_open)=signal(false);
+    let (adult_sites,set_adult_sites)=signal(Vec::<AdultSite>::new());
+    let (adult_categories,set_adult_categories)=signal(Vec::<CategorySubject>::new());
 
-    let c1=country;let f1=filter;let q1=query;let v1=view;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;let ids1=set_entry_ids;
-    Effect::new(move |_|{match v1.get().as_str(){"browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),"search"=>{let q=q1.get_untracked();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}}, "library"=>load_library(i1,ids1,l1,e1),_=>{}}});
+    let c1=country;let f1=filter;let q1=query;let v1=view;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;let ids1=set_entry_ids;let au1=adult_unlocked;
+    Effect::new(move |_|{match v1.get().as_str(){"browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),"search"=>{let q=q1.get_untracked();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}}, "adult"=>{let q=q1.get_untracked();if q.trim().len()>=2&&au1.get_untracked(){load_adult_search(q,c1.get(),i1,s1,l1,e1)}}}, "library"=>load_library(i1,ids1,l1,e1),"adult"=>if au1.get_untracked(){load_adult_feed(c1.get(),f1.get(),i1,s1,l1,e1)},_=>{}}});
     Effect::new(move |_|{
         spawn_local(async move{
             match get_json::<Vec<Country>>("/api/countries").await{Ok(v)=>set_countries.set(v),Err(e)=>set_error.set(e)}
             if let Some(profile)=profile_id(){match get_json::<CategoryResponse>(&format!("/api/profiles/{profile}/categories")).await{Ok(v)=>set_categories.set(v.categories),Err(e)=>set_error.set(e)}}else{match get_json::<Vec<CategorySubject>>("/api/categories").await{Ok(v)=>set_categories.set(v),Err(e)=>set_error.set(e)}}
         });
     });
+
+    Effect::new(move |_|{if let Some(profile)=profile_id(){spawn_local(async move{match get_json::<AdultModeStatus>(&format!("/api/profiles/{profile}/adult-mode")).await{Ok(status)=>{set_adult_enabled.set(status.enabled);set_adult_unlocked.set(status.unlocked);if status.enabled&&status.unlocked{load_adult_assets(set_adult_sites,set_adult_categories,set_error)}},Err(e)=>set_error.set(e)}});}});
 
     view!{
         <div class="app">
