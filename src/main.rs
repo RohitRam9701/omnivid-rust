@@ -121,7 +121,7 @@ async fn get_profile_providers(State(s):State<Arc<AppState>>,headers:HeaderMap,P
 async fn save_profile_provider(State(s):State<Arc<AppState>>,headers:HeaderMap,Path((id,provider_id)):Path<(Uuid,String)>,Json(b):Json<ProviderSettingsBody>)->axum::response::Response{
  let(pool,_)=match section_access(&s,&headers,id).await{Ok(v)=>v,Err(r)=>return r};
  let Some(provider)=aggregator::provider_status().into_iter().find(|p|p.id==provider_id)else{return api_error(StatusCode::NOT_FOUND,"Unknown provider.".into())};
- if b.credentials.keys().any(|k|!provider.required_env.contains(&k.as_str())){return api_error(StatusCode::BAD_REQUEST,"Credential field does not belong to this provider.".into())}
+ if b.credentials.keys().any(|k|!provider.required_env.contains(k)){return api_error(StatusCode::BAD_REQUEST,"Credential field does not belong to this provider.".into())}
  if b.credentials.values().any(|v|v.len()>4096){return api_error(StatusCode::BAD_REQUEST,"Credential value is too long.".into())}
  let existing:Option<Vec<u8>>=match sqlx::query_scalar("SELECT credentials_ciphertext FROM profile_provider_settings WHERE profile_id=$1 AND provider_id=$2").bind(id).bind(&provider_id).fetch_optional(&pool).await{Ok(v)=>v.flatten(),Err(e)=>return api_error(StatusCode::INTERNAL_SERVER_ERROR,e.to_string())};
  let mut credentials:HashMap<String,String>=if let Some(bytes)=existing{match omnivid_rust::security::decrypt_secret(&bytes).ok().and_then(|p|serde_json::from_slice(&p).ok()){Some(v)=>v,None=>return api_error(StatusCode::INTERNAL_SERVER_ERROR,"Could not decrypt existing credentials. Check OMNIVID_CREDENTIALS_KEY.".into())}}else{HashMap::new()};
