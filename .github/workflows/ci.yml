@@ -33,8 +33,13 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Install WebAssembly target
         run: rustup target add wasm32-unknown-unknown
-      - name: Build Leptos UI
+      - name: Install pinned Trunk release
         run: |
-          cargo install trunk --locked
-          cd ui
-          trunk build --release
+          curl -fsSLO https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSLO https://github.com/trunk-rs/trunk/releases/download/v0.22.2/trunk-x86_64-unknown-linux-gnu.tar.gz.sha256
+          sha256sum -c trunk-x86_64-unknown-linux-gnu.tar.gz.sha256
+          tar -xzf trunk-x86_64-unknown-linux-gnu.tar.gz
+          sudo install trunk /usr/local/bin/trunk
+          trunk --version
+      - name: Build Leptos UI
+        run: cd ui && trunk build --release
