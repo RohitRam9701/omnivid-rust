@@ -1,4 +1,5 @@
 mod account;
+mod providers;
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
@@ -162,7 +163,7 @@ fn App()->impl IntoView{
         <div class="app">
             <header class="topbar">
                 <a class="brand" href="/">"omni"<span>"vid"</span></a>
-                <div class="top-actions"><span class="edition">"RUST · LEPTOS"</span><account::AccountPanel on_profile_change=Callback::new(move |id|set_active_profile_id.set(id))/><a class="icon-btn" href="/">"⚙"</a></div>
+                <div class="top-actions"><span class="edition">"RUST · LEPTOS"</span><account::AccountPanel on_profile_change=Callback::new(move |id|set_active_profile_id.set(id))/><providers::ProviderSettingsPanel/></div>
             </header>
             <div class="layout">
                 <aside class="sidebar">
