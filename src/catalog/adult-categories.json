@@ -1,0 +1,931 @@
+{
+  "categories": [
+    {
+      "id": "video-platforms",
+      "name": "Video Platforms",
+      "icon": "🎬",
+      "color": "#ec4899",
+      "description": "Free tube sites, premium studios and the in-app Spectrum platform.",
+      "subcategories": [
+        {
+          "id": "video-platforms-free-tube-sites",
+          "name": "Free Tube Sites",
+          "topics": [
+            {
+              "name": "Amateur",
+              "subRelatedTerms": [
+                "Real Amateur",
+                "User Uploads",
+                "DIY Content"
+              ]
+            },
+            {
+              "name": "Gonzo",
+              "subRelatedTerms": [
+                "Gonzo Style",
+                "Direct-to-camera",
+                "POV-adjacent"
+              ]
+            },
+            {
+              "name": "Hardcore",
+              "subRelatedTerms": [
+                "Explicit",
+                "Hardcore Content",
+                "Uncensored"
+              ]
+            },
+            {
+              "name": "Softcore",
+              "subRelatedTerms": [
+                "Sensual",
+                "Softcore",
+                "Suggestive"
+              ]
+            },
+            {
+              "name": "Reality",
+              "subRelatedTerms": [
+                "Reality Style",
+                "Staged Reality",
+                "Pseudo-reality"
+              ]
+            },
+            {
+              "name": "Point-of-View",
+              "subRelatedTerms": [
+                "POV",
+                "First-person",
+                "Viewer POV"
+              ]
+            },
+            {
+              "name": "Verified Creators",
+              "subRelatedTerms": [
+                "Verified Amateurs",
+                "ID-verified",
+                "Real Couples"
+              ]
+            },
+            {
+              "name": "Trending",
+              "subRelatedTerms": [
+                "Popular Now",
+                "Trending Clips",
+                "Current Hits"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "video-platforms-premium-studios",
+          "name": "Premium Studios",
+          "topics": [
+            {
+              "name": "Feature Films",
+              "subRelatedTerms": [
+                "Feature-length",
+                "Producer Films",
+                "Studio Films"
+              ]
+            },
+            {
+              "name": "Series",
+              "subRelatedTerms": [
+                "Episodic",
+                "Series Content",
+                "Multi-episode"
+              ]
+            },
+            {
+              "name": "High Production",
+              "subRelatedTerms": [
+                "High-end",
+                "Cinematic",
+                "Studio Quality"
+              ]
+            },
+            {
+              "name": "Exclusive Content",
+              "subRelatedTerms": [
+                "Exclusives",
+                "Member Content",
+                "Subscriber-only"
+              ]
+            },
+            {
+              "name": "Subscriptions",
+              "subRelatedTerms": [
+                "Subscriptions",
+                "Membership",
+                "Recurring"
+              ]
+            },
+            {
+              "name": "Interracial",
+              "subRelatedTerms": [
+                "Cross-race",
+                "Interracial Content"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "video-platforms-in-app-platform",
+          "name": "In-App Platform",
+          "topics": [
+            {
+              "name": "Spectrum",
+              "subRelatedTerms": [
+                "Spectrum App",
+                "In-app Spectrum",
+                "Built-in"
+              ]
+            },
+            {
+              "name": "Own Uploads",
+              "subRelatedTerms": [
+                "User Uploads",
+                "Personal Uploads",
+                "Own Content"
+              ]
+            },
+            {
+              "name": "Private Collection",
+              "subRelatedTerms": [
+                "Private Vault",
+                "Saved Content",
+                "Personal Library"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creator-platforms",
+      "name": "Creator Platforms",
+      "icon": "🎥",
+      "color": "#8b5cf6",
+      "description": "Subscription and creator-driven platforms where performers sell content directly.",
+      "subcategories": [
+        {
+          "id": "creator-platforms-subscription-platforms",
+          "name": "Subscription Platforms",
+          "topics": [
+            {
+              "name": "Pay-per-Content",
+              "subRelatedTerms": [
+                "PPV",
+                "Pay-per-view",
+                "Per-content Payment"
+              ]
+            },
+            {
+              "name": "Custom Content",
+              "subRelatedTerms": [
+                "Custom Requests",
+                "Made-to-order",
+                "Custom Videos"
+              ]
+            },
+            {
+              "name": "Direct Messaging",
+              "subRelatedTerms": [
+                "DMs",
+                "Direct Chat",
+                "Private Messages"
+              ]
+            },
+            {
+              "name": "Tip-based",
+              "subRelatedTerms": [
+                "Tipping",
+                "Tips",
+                "Gift-based"
+              ]
+            },
+            {
+              "name": "Exclusive Feeds",
+              "subRelatedTerms": [
+                "Subscriber Feed",
+                "Exclusive Feed",
+                "Member Feed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "creator-platforms-clip-markets",
+          "name": "Clip Markets",
+          "topics": [
+            {
+              "name": "Fetish Clips",
+              "subRelatedTerms": [
+                "Fetish Clip",
+                "Niche Clips",
+                "Specialty Clips"
+              ]
+            },
+            {
+              "name": "Custom Requests",
+              "subRelatedTerms": [
+                "Requested Content",
+                "Custom Orders",
+                "Bespoke"
+              ]
+            },
+            {
+              "name": "Selling Content",
+              "subRelatedTerms": [
+                "Content Sales",
+                "Selling Clips",
+                "Creator Sales"
+              ]
+            },
+            {
+              "name": "Clip Sales",
+              "subRelatedTerms": [
+                "Clip Store",
+                "Clip Market",
+                "Selling Videos"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "live-cams",
+      "name": "Live Cams",
+      "icon": "🟡",
+      "color": "#f59e0b",
+      "description": "Live webcam and interactive adult streaming platforms.",
+      "subcategories": [
+        {
+          "id": "live-cams-live-video-cams",
+          "name": "Live Video Cams",
+          "topics": [
+            {
+              "name": "Interactive Shows",
+              "subRelatedTerms": [
+                "Live Interaction",
+                "Interactive Cam",
+                "Two-way Cam"
+              ]
+            },
+            {
+              "name": "Tip-based Shows",
+              "subRelatedTerms": [
+                "Tip Shows",
+                "Tip-driven",
+                "Tip-goal Shows"
+              ]
+            },
+            {
+              "name": "Private Shows",
+              "subRelatedTerms": [
+                "Private Sessions",
+                "Private Cam",
+                "One-on-one"
+              ]
+            },
+            {
+              "name": "Group Shows",
+              "subRelatedTerms": [
+                "Group Sessions",
+                "Multi-viewer",
+                "Public Group"
+              ]
+            },
+            {
+              "name": "Cam Performers",
+              "subRelatedTerms": [
+                "Cam Models",
+                "Cam Performers",
+                "Live Performers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "live-cams-phone-chat",
+          "name": "Phone & Chat",
+          "topics": [
+            {
+              "name": "Phone Sex",
+              "subRelatedTerms": [
+                "Phone Calls",
+                "Phone Service",
+                "Audio Calls"
+              ]
+            },
+            {
+              "name": "Text Chat",
+              "subRelatedTerms": [
+                "Texting",
+                "Chat Service",
+                "Messaging"
+              ]
+            },
+            {
+              "name": "Direct Calls",
+              "subRelatedTerms": [
+                "Direct Line",
+                "1-on-1 Calls",
+                "Personal Calls"
+              ]
+            },
+            {
+              "name": "Paid Chat",
+              "subRelatedTerms": [
+                "Paid Messaging",
+                "Paid Text",
+                "Subscription Chat"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fetish-bdsm",
+      "name": "Fetish & BDSM",
+      "icon": "🟣",
+      "color": "#7c3aed",
+      "description": "BDSM, domination and niche fetish content.",
+      "subcategories": [
+        {
+          "id": "fetish-bdsm-bdsm-domination",
+          "name": "BDSM & Domination",
+          "topics": [
+            {
+              "name": "Bondage",
+              "subRelatedTerms": [
+                "Restraint",
+                "Tie-up",
+                "Restrained Play"
+              ]
+            },
+            {
+              "name": "Domination",
+              "subRelatedTerms": [
+                "Dominant Play",
+                "Control",
+                "Power Exchange"
+              ]
+            },
+            {
+              "name": "Submission",
+              "subRelatedTerms": [
+                "Submissive Play",
+                "Surrender",
+                "Obedience"
+              ]
+            },
+            {
+              "name": "Pain Play",
+              "subRelatedTerms": [
+                "Impact Play",
+                "Pain Play",
+                "Sensation Play"
+              ]
+            },
+            {
+              "name": "Rope Play",
+              "subRelatedTerms": [
+                "Shibari",
+                "Rope Bondage",
+                "Rope Art"
+              ]
+            },
+            {
+              "name": "Discipline",
+              "subRelatedTerms": [
+                "Discipline Play",
+                "Training",
+                "Rules & Protocols"
+              ]
+            },
+            {
+              "name": "Dominant Women",
+              "subRelatedTerms": [
+                "Dominatrix",
+                "Femdom",
+                "Dominant Women"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fetish-bdsm-fetish-sites",
+          "name": "Fetish Sites",
+          "topics": [
+            {
+              "name": "Foot Fetish",
+              "subRelatedTerms": [
+                "Foot Worship",
+                "Feet Content",
+                "Foot Play"
+              ]
+            },
+            {
+              "name": "Fetish Gear",
+              "subRelatedTerms": [
+                "Leather",
+                "Latex",
+                "Fetish Equipment",
+                "Rigging Gear"
+              ]
+            },
+            {
+              "name": "Tickling",
+              "subRelatedTerms": [
+                "Tickle Play",
+                "Tickling Fetish",
+                "Tickle Content"
+              ]
+            },
+            {
+              "name": "Wet & Messy",
+              "subRelatedTerms": [
+                "WAM",
+                "Wet Play",
+                "Messy Content"
+              ]
+            },
+            {
+              "name": "Body Fetish",
+              "subRelatedTerms": [
+                "Body Worship",
+                "Body Focus",
+                "Curves"
+              ]
+            },
+            {
+              "name": "Roleplay",
+              "subRelatedTerms": [
+                "Fantasy Roleplay",
+                "Character Roleplay",
+                "Scenario Play"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erotic-media",
+      "name": "Erotic Media",
+      "icon": "📚",
+      "color": "#06b6d4",
+      "description": "Erotic literature and audio content.",
+      "subcategories": [
+        {
+          "id": "erotic-media-erotic-stories",
+          "name": "Erotic Stories",
+          "topics": [
+            {
+              "name": "Erotica",
+              "subRelatedTerms": [
+                "Erotic Writing",
+                "Erotic Literature",
+                "Sensual Fiction"
+              ]
+            },
+            {
+              "name": "Fanfiction",
+              "subRelatedTerms": [
+                "Fan Fiction",
+                "Fan Stories",
+                "Fan Works"
+              ]
+            },
+            {
+              "name": "Memoir",
+              "subRelatedTerms": [
+                "Personal Memoir",
+                "Real-life Memoir",
+                "Autobiographical"
+              ]
+            },
+            {
+              "name": "Audio Erotica",
+              "subRelatedTerms": [
+                "Audio Erotica",
+                "Erotic Audio",
+                "Audio Stories"
+              ]
+            },
+            {
+              "name": "Literary Works",
+              "subRelatedTerms": [
+                "Literary Erotica",
+                "Fiction",
+                "Written Content"
+              ]
+            },
+            {
+              "name": "Romance",
+              "subRelatedTerms": [
+                "Romantic Fiction",
+                "Romance",
+                "Love Stories"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "erotic-media-erotic-audio",
+          "name": "Erotic Audio",
+          "topics": [
+            {
+              "name": "ASMR",
+              "subRelatedTerms": [
+                "ASMR Audio",
+                "Sensory Audio",
+                "Whisper Audio"
+              ]
+            },
+            {
+              "name": "Audio Erotica",
+              "subRelatedTerms": [
+                "Audio Erotica",
+                "Erotic Audio",
+                "Sound Erotica"
+              ]
+            },
+            {
+              "name": "Soundgasm",
+              "subRelatedTerms": [
+                "Soundgasm",
+                "Audio Climax",
+                "Sound Release"
+              ]
+            },
+            {
+              "name": "Voice Roleplay",
+              "subRelatedTerms": [
+                "Voice Acting",
+                "Voice Roleplay",
+                "Voice Stories"
+              ]
+            },
+            {
+              "name": "Audio Stories",
+              "subRelatedTerms": [
+                "Audio Fiction",
+                "Narrative Audio",
+                "Story Audio"
+              ]
+            },
+            {
+              "name": "Hypnosis",
+              "subRelatedTerms": [
+                "Erotic Hypnosis",
+                "Hypnotic Audio",
+                "Trance Audio"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content-themes",
+      "name": "Content Themes",
+      "icon": "🏷️",
+      "color": "#f43f5e",
+      "description": "Genre and content-tag themes that can apply across site types.",
+      "subcategories": [
+        {
+          "id": "content-themes-performer-orientation",
+          "name": "Performer & Orientation",
+          "topics": [
+            {
+              "name": "Amateur",
+              "subRelatedTerms": [
+                "Real Amateur",
+                "Non-pro",
+                "Unprofessional"
+              ]
+            },
+            {
+              "name": "MILF",
+              "subRelatedTerms": [
+                "Mature Woman",
+                "Older Woman",
+                "MILF Content"
+              ]
+            },
+            {
+              "name": "LGBTQ+",
+              "subRelatedTerms": [
+                "Queer Content",
+                "LGBTQ+ Content",
+                "Diverse Orientation"
+              ]
+            },
+            {
+              "name": "Interracial",
+              "subRelatedTerms": [
+                "Cross-race",
+                "Interracial Content",
+                "Mixed Race"
+              ]
+            },
+            {
+              "name": "BBW",
+              "subRelatedTerms": [
+                "Fuller Figure",
+                "BBW Content",
+                "Plus-size"
+              ]
+            },
+            {
+              "name": "Transgender",
+              "subRelatedTerms": [
+                "Trans Content",
+                "Transgender",
+                "Trans Performers"
+              ]
+            },
+            {
+              "name": "Lesbian",
+              "subRelatedTerms": [
+                "Lesbian Content",
+                "Female-female",
+                "Girl-girl"
+              ]
+            },
+            {
+              "name": "Gay",
+              "subRelatedTerms": [
+                "Gay Content",
+                "Male-male",
+                "Gay Performers"
+              ]
+            },
+            {
+              "name": "Mature",
+              "subRelatedTerms": [
+                "Older Performers",
+                "Mature Content",
+                "Experienced"
+              ]
+            },
+            {
+              "name": "Verified",
+              "subRelatedTerms": [
+                "ID-verified",
+                "Verified Performers",
+                "Verified Content"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "content-themes-narrative-roleplay",
+          "name": "Narrative & Roleplay",
+          "topics": [
+            {
+              "name": "Fauxcest",
+              "subRelatedTerms": [
+                "Faux-family",
+                "Step-roleplay",
+                "Fictional Family"
+              ]
+            },
+            {
+              "name": "Step-family",
+              "subRelatedTerms": [
+                "Step-relationship",
+                "Step-roleplay",
+                "Fictional Step"
+              ]
+            },
+            {
+              "name": "Romance",
+              "subRelatedTerms": [
+                "Romantic",
+                "Romantic Content",
+                "Love-themed"
+              ]
+            },
+            {
+              "name": "Erotic Hypnosis",
+              "subRelatedTerms": [
+                "Hypnotic Play",
+                "Mind-control",
+                "Hypnotic Theme"
+              ]
+            },
+            {
+              "name": "Roleplay",
+              "subRelatedTerms": [
+                "Character Play",
+                "Scenario",
+                "Role-play"
+              ]
+            },
+            {
+              "name": "Taboo",
+              "subRelatedTerms": [
+                "Taboo Theme",
+                "Forbidden Theme",
+                "Taboo Fantasy"
+              ]
+            },
+            {
+              "name": "Hypnosis",
+              "subRelatedTerms": [
+                "Hypnotic Theme",
+                "Mind Play",
+                "Hypnotic Content"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "content-themes-anime-animation",
+          "name": "Anime & Animation",
+          "topics": [
+            {
+              "name": "Hentai",
+              "subRelatedTerms": [
+                "Hentai Content",
+                "Anime Erotica",
+                "Animated Erotica"
+              ]
+            },
+            {
+              "name": "Anime",
+              "subRelatedTerms": [
+                "Anime Style",
+                "Japanese Animation",
+                "Anime Genre"
+              ]
+            },
+            {
+              "name": "Furry",
+              "subRelatedTerms": [
+                "Furry Content",
+                "Fursuit",
+                "Anthropomorphic"
+              ]
+            },
+            {
+              "name": "Cartoon",
+              "subRelatedTerms": [
+                "Cartoon Style",
+                "Animated Cartoon",
+                "Stylized"
+              ]
+            },
+            {
+              "name": "3D Animation",
+              "subRelatedTerms": [
+                "3D Animated",
+                "CGI Erotica",
+                "3D Rendered"
+              ]
+            },
+            {
+              "name": "Illustration",
+              "subRelatedTerms": [
+                "Illustration",
+                "Artwork",
+                "Static Art"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sex-education-health",
+      "name": "Sex Education & Health",
+      "icon": "⚕️",
+      "color": "#22c55e",
+      "description": "Informative sex education and sexual wellness resources.",
+      "subcategories": [
+        {
+          "id": "sex-education-health-sex-education",
+          "name": "Sex Education",
+          "topics": [
+            {
+              "name": "Reproduction",
+              "subRelatedTerms": [
+                "Reproductive Health",
+                "Fertility",
+                "Reproduction Basics"
+              ]
+            },
+            {
+              "name": "Contraception",
+              "subRelatedTerms": [
+                "Birth Control",
+                "Contraceptive",
+                "Protection"
+              ]
+            },
+            {
+              "name": "Sexual Health",
+              "subRelatedTerms": [
+                "Sexual Wellness",
+                "Health Basics",
+                "Sexual Health Care"
+              ]
+            },
+            {
+              "name": "Consent",
+              "subRelatedTerms": [
+                "Consent Basics",
+                "Consensual Practice",
+                "Consent Education"
+              ]
+            },
+            {
+              "name": "Anatomy",
+              "subRelatedTerms": [
+                "Body Anatomy",
+                "Physiology",
+                "Anatomical Basics"
+              ]
+            },
+            {
+              "name": "STI Awareness",
+              "subRelatedTerms": [
+                "STD Awareness",
+                "Sexual Health Awareness",
+                "Infection Prevention"
+              ]
+            },
+            {
+              "name": "Relationships",
+              "subRelatedTerms": [
+                "Relational Health",
+                "Partnership",
+                "Relationship Basics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sex-education-health-sexual-wellness",
+          "name": "Sexual Wellness",
+          "topics": [
+            {
+              "name": "Pleasure",
+              "subRelatedTerms": [
+                "Pleasure Education",
+                "Enjoyment",
+                "Sensual Wellness"
+              ]
+            },
+            {
+              "name": "Wellness",
+              "subRelatedTerms": [
+                "Sexual Wellness",
+                "Wellbeing",
+                "Holistic Wellness"
+              ]
+            },
+            {
+              "name": "Communication",
+              "subRelatedTerms": [
+                "Communication Skills",
+                "Partner Communication",
+                "Talking About Sex"
+              ]
+            },
+            {
+              "name": "Boundaries",
+              "subRelatedTerms": [
+                "Setting Boundaries",
+                "Personal Limits",
+                "Boundary Setting"
+              ]
+            },
+            {
+              "name": "Self-Care",
+              "subRelatedTerms": [
+                "Self-care",
+                "Personal Wellness",
+                "Self-nurture"
+              ]
+            },
+            {
+              "name": "Intimacy",
+              "subRelatedTerms": [
+                "Intimate Health",
+                "Closeness",
+                "Intimate Wellness"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
