@@ -317,19 +317,19 @@ fn App()->impl IntoView{
                 </div>
             </Show>
 
-            {move || selected.get().map(|item|view!{
+            {move || selected.get().map(|item|{let item_for_save=item.clone();let item_for_like=item.clone();view!{
                 <div class="player-overlay" on:click=move |_|set_selected.set(None)>
                     <div class="player-panel" on:click=|ev|ev.stop_propagation()>
                         <button class="close" on:click=move |_|set_selected.set(None)>"✕"</button>
                         <h2>{item.title.clone()}</h2>
                         {if let Some(url)=item.embed_url.clone(){view!{<iframe src=url title=item.title.clone() allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=true></iframe>}.into_any()}else{view!{<p>{item.note.clone().unwrap_or_else(||"This source does not provide an embeddable player.".into())}</p><a class="primary" href=item.url.clone() target="_blank" rel="noopener noreferrer">"Watch on source platform ↗"</a>}.into_any()}}
                         <div class="player-actions">
-                            <button class="primary" on:click=move |_|{let value=item.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
-                            <button class="secondary" on:click=move |_|{let value=item.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
+                            <button class="primary" on:click=move |_|{let value=item_for_save.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
+                            <button class="secondary" on:click=move |_|{let value=item_for_like.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
                         </div>
                     </div>
                 </div>
-            })}
+            })})}
         </div>
     }
 }
