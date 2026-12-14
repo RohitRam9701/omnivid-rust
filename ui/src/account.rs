@@ -89,6 +89,7 @@ pub fn AccountPanel(on_profile_change:Callback<Option<String>>)->impl IntoView{
     let (profile_name,set_profile_name)=signal(String::new());
     let (child,set_child)=signal(false);
     let (pin,set_pin)=signal(String::new());
+    let (new_pin,set_new_pin)=signal(String::new());
     let (busy,set_busy)=signal(false);
     let (error,set_error)=signal(String::new());
 
@@ -129,6 +130,30 @@ pub fn AccountPanel(on_profile_change:Callback<Option<String>>)->impl IntoView{
                 Ok(_)=>{set_pin.set(String::new());set_pending_profile.set(None);activate_profile(id,set_active_id,on_profile_change,set_open);}
                 Err(e)=>set_error.set(e)
             }
+            set_busy.set(false);
+        });
+    };
+    let save_profile_pin=move |_|{
+        let Some(id)=active_id.get()else{set_error.set("Select a profile first.".into());return};
+        let value=new_pin.get();
+        if value.len()<4||value.len()>12||!value.chars().all(|c|c.is_ascii_digit()){set_error.set("Profile PIN must contain 4 to 12 digits.".into());return}
+        set_busy.set(true);set_error.set(String::new());
+        spawn_local(async move{
+            let body=serde_json::json!({"pin":value});
+            let raw=serde_json::to_string(&body).unwrap_or_default();
+            let result=Request::put(&format!("/api/profiles/{id}/pin")).header("Content-Type","application/json").body(raw).map_err(|e|e.to_string());
+            match result{Ok(req)=>match req.send().await{Ok(response)if response.ok()=>{set_new_pin.set(String::new());refresh_account(set_account,set_profiles,set_active_id,set_pending_profile,on_profile_change,set_error);},Ok(response)=>set_error.set(format!("PIN update failed: HTTP {}",response.status())),Err(e)=>set_error.set(e.to_string())},Err(e)=>set_error.set(e)}
+            set_busy.set(false);
+        });
+    };
+    let remove_profile_pin=move |_|{
+        let Some(id)=active_id.get()else{return};
+        set_busy.set(true);set_error.set(String::new());
+        spawn_local(async move{
+            let body=serde_json::json!({"pin":null});
+            let raw=serde_json::to_string(&body).unwrap_or_default();
+            let result=Request::put(&format!("/api/profiles/{id}/pin")).header("Content-Type","application/json").body(raw).map_err(|e|e.to_string());
+            match result{Ok(req)=>match req.send().await{Ok(response)if response.ok()=>{set_new_pin.set(String::new());refresh_account(set_account,set_profiles,set_active_id,set_pending_profile,on_profile_change,set_error);},Ok(response)=>set_error.set(format!("PIN removal failed: HTTP {}",response.status())),Err(e)=>set_error.set(e.to_string())},Err(e)=>set_error.set(e)}
             set_busy.set(false);
         });
     };
@@ -190,6 +215,16 @@ pub fn AccountPanel(on_profile_change:Callback<Option<String>>)->impl IntoView{
                             <label>"New profile name"<input maxlength="32" prop:value=move || profile_name.get() on:input=move |ev|set_profile_name.set(event_target_value(&ev))/></label>
                             <label class="check-label"><input type="checkbox" prop:checked=move || child.get() on:change=move |ev|set_child.set(event_target_checked(&ev))/>"Child profile"</label>
                         </div>
+                        <Show when=move || active_id.get().is_some() fallback=|| ()>
+                            <div class="pin-box">
+                                <strong>{move || if active_id.get().and_then(|id|profiles.get().into_iter().find(|p|p.id==id).map(|p|p.has_pin)).unwrap_or(false){"Change profile PIN"}else{"Set profile PIN"}}</strong>
+                                <input type="password" inputmode="numeric" maxlength="12" placeholder="4 to 12 digit PIN" prop:value=move || new_pin.get() on:input=move |ev|set_new_pin.set(event_target_value(&ev))/>
+                                <button class="primary" disabled=move || busy.get() on:click=save_profile_pin>"Save PIN"</button>
+                                <Show when=move || active_id.get().and_then(|id|profiles.get().into_iter().find(|p|p.id==id).map(|p|p.has_pin)).unwrap_or(false) fallback=|| ()>
+                                    <button class="secondary" disabled=move || busy.get() on:click=remove_profile_pin>"Remove PIN"</button>
+                                </Show>
+                            </div>
+                        </Show>
                         <div class="account-actions">
                             <button class="primary" disabled=move || busy.get() on:click=add_profile>"Add profile"</button>
                             <button class="secondary" disabled=move || busy.get() on:click=logout>"Sign out"</button>
