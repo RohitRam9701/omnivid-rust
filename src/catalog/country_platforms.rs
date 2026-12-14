@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
-struct Platform { name: String, url: String, icon: String, color: String, region: String, category: Vec<String>, description: String, access: String, access_note: String }
+struct Platform { name: String, url: String, icon: String, color: String, description: String, access: String, access_note: String }
 #[derive(Deserialize)]
 struct Catalogue { #[serde(rename = "countryPlatforms")] country_platforms: HashMap<String, Vec<String>> }
 #[derive(Clone, Debug, Serialize)]
