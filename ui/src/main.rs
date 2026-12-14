@@ -130,7 +130,15 @@ fn App()->impl IntoView{
     let (adult_categories,set_adult_categories)=signal(Vec::<CategorySubject>::new());
 
     let c1=country;let f1=filter;let q1=query;let v1=view;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;let ids1=set_entry_ids;let au1=adult_unlocked;
-    Effect::new(move |_|{match v1.get().as_str(){"browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),"search"=>{let q=q1.get_untracked();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}}, "adult"=>{let q=q1.get_untracked();if q.trim().len()>=2&&au1.get_untracked(){load_adult_search(q,c1.get(),i1,s1,l1,e1)}}}, "library"=>load_library(i1,ids1,l1,e1),"adult"=>if au1.get_untracked(){load_adult_feed(c1.get(),f1.get(),i1,s1,l1,e1)},_=>{}}});
+    Effect::new(move |_|{
+        match v1.get().as_str(){
+            "browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),
+            "search"=>{let q=q1.get();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}},
+            "library"=>load_library(i1,ids1,l1,e1),
+            "adult"=>if au1.get(){load_adult_feed(c1.get(),f1.get(),i1,s1,l1,e1)},
+            _=>{}
+        }
+    });
     Effect::new(move |_|{
         spawn_local(async move{
             match get_json::<Vec<Country>>("/api/countries").await{Ok(v)=>set_countries.set(v),Err(e)=>set_error.set(e)}
