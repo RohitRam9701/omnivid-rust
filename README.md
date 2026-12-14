@@ -100,6 +100,6 @@ For profile-scoped provider credentials, configure `OMNIVID_CREDENTIALS_KEY` as 
 
 ## Port status
 
-This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the Leptos UI is an initial parallel implementation, not yet a full replacement. Remaining work includes provider endpoint reliability/parity tests, test-connection coverage beyond Vimeo, custom platform editor UI, playlist CRUD and playlist membership, native video upload and storage adapters, clip creation, AI discovery/customization, broader mobile/accessibility testing, and desktop support. The Rust UI is still served separately at `/rust-ui/`; the integration shell remains at `/` until parity is sufficient to switch the default route.
+This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the Leptos UI is an initial parallel implementation, not yet a full replacement. Remaining work includes provider endpoint reliability/parity tests, test-connection coverage beyond Vimeo, playlist CRUD and playlist membership, native video upload and storage adapters, clip creation, AI discovery/customization, broader mobile/accessibility testing, and desktop support. The Rust UI is still served separately at `/rust-ui/`; the integration shell remains at `/` until parity is sufficient to switch the default route.
 
 See [MIGRATION.md](MIGRATION.md) and [BENCHMARKS.md](BENCHMARKS.md).

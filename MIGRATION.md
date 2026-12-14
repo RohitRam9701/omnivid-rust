@@ -42,7 +42,7 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Per-profile saved/watch-later/history/liked library API and UI | Initial implementation; playlist membership and clips pending |
 | Custom category CRUD API | Initial implementation; category editor UI pending |
 | Custom section CRUD API and Leptos editor | Implemented |
-| Channel CRUD and active-channel switching | API and Leptos UI implemented |\n| Custom platform CRUD | API implemented; editor UI pending |\n| Upload pipeline, captions, comments and clip creation | Pending |
+| Channel CRUD and active-channel switching | API and Leptos UI implemented |\n| Custom platform CRUD | API and Leptos editor implemented; automatic search adapters for user-added platforms are not included |\n| Upload pipeline, captions, comments and clip creation | Pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
 | Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |
@@ -51,8 +51,8 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 
 ## Latest verification
 
-- Commit `2da999bfc94947b02763b772e4f41143317dc50fa7bde63f4b1d707fd3560039` passed the complete GitHub Actions pipeline: formatting, server tests, strict Clippy and Leptos WASM build.
-- Subsequent commits add custom category, Adult Mode management and profile deletion UI; their CI runs are in progress. Check the latest run before treating the current HEAD as fully green.
+- Code commit `f5657ebf1815eae17555230d62955c060a19cd935aea28c25b1b2c30386e6833` passed the complete GitHub Actions pipeline: formatting, server tests, strict Clippy and Leptos WASM build.
+- Subsequent commits add benchmark documentation and a reusable k6 script. Their workflow runs are being checked separately.
 
 ## Porting rules
 1. Match source behavior before redesigning.
