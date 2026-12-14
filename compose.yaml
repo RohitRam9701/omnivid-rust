@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: omnivid
+      POSTGRES_USER: omnivid
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-only-change-this}
+    volumes:
+      - omnivid-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omnivid -d omnivid"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://omnivid:${POSTGRES_PASSWORD:-local-dev-only-change-this}@db:5432/omnivid
+      OMNIVID_COOKIE_SECURE: "false"
+      RUST_LOG: info
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  omnivid-postgres:

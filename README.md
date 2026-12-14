@@ -1,43 +1,59 @@
 # OmniVid Rust
 
-Independent Rust-first rewrite of [OmniVid](https://github.com/RohitRam9701/v0-video-platform-aggregation). The original application is preserved as the feature and design reference.
+Independent Rust-first rewrite of [OmniVid](https://github.com/RohitRam9701/v0-video-platform-aggregation). The original application remains untouched as the feature and design reference.
 
-## Run
+## Run locally
 
-Install Rust stable, then:
+Install Rust stable and PostgreSQL, set `DATABASE_URL`, then:
 
 ```powershell
 cargo run
 ```
 
-Open http://localhost:3000. Health: http://localhost:3000/api/health
+Open http://localhost:3000.
 
-## Current Rust foundation
+Or start the full local stack with Docker:
 
-- Axum HTTP server and Tokio concurrency.
-- reqwest with rustls for provider requests.
-- Country catalogue and country-to-platform mapping.
-- Unified media model and relevance ranking.
-- Concurrent provider execution with per-provider status and timeout isolation.
-- Initial YouTube, Dailymotion, Reddit, PeerTube, Internet Archive and Vimeo adapters.
-- Provider API keys can be supplied in profile-scoped POST bodies or environment variables.
-- Responsive directory/feed/search interface.
+```powershell
+docker compose up --build
+```
+
+The Compose database password is for local development only. Set `POSTGRES_PASSWORD` before using this setup beyond a local machine.
+
+## Current implementation
+
+- Axum HTTP server and Tokio asynchronous execution.
+- reqwest + rustls outbound provider client.
+- Original country directory: 195 countries, 195 country mappings and 47 platform metadata entries.
+- Original 26 built-in categories with subcategories, topics and sub-related terms.
+- Unified media contract, source-level status/error isolation and relevance ranking.
+- Initial adapters: YouTube, Dailymotion, Reddit, PeerTube, Internet Archive and Vimeo.
+- Responsive discovery UI with feed filters, cross-provider search, category navigation, platform directory and embed/external playback.
+- PostgreSQL schema for accounts, sessions, profiles, provider settings, custom categories/sections, channels, library, uploads, storage configuration and Adult Mode state.
+- Argon2 password hashing, SHA-256 session-token hashes, HttpOnly session cookies and XChaCha20-Poly1305 credential encryption primitives.
 
 ## API
 
 - `GET /api/health`
 - `GET /api/countries`
 - `GET /api/platforms/{country_code}`
+- `GET /api/categories`
 - `GET /api/providers`
 - `GET /api/feed?filter=trending&country=WORLD`
-- `POST /api/feed` with `filter`, `country`, `keys`, `disabledProviders`
+- `POST /api/feed`
 - `GET /api/search?q=rust&country=WORLD`
-- `POST /api/search` with `q`, `country`, `keys`, `disabledProviders`
+- `POST /api/search`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/me`
 
-The provider response reports `ok`, `empty`, `no-key`, `unsupported` or `error` per source. A successful HTTP response does not imply every upstream provider succeeded.
+Account endpoints require `DATABASE_URL`. Migrations run automatically on startup when a database URL is configured. Provider credentials are not committed; see `.env.example`.
 
-## Credentials
+For credential encryption, configure `OMNIVID_CREDENTIALS_KEY` as 64 hexadecimal characters representing 32 random bytes. Configure `OMNIVID_COOKIE_SECURE=true` behind HTTPS.
 
-Do not commit real credentials. Use environment variables or the profile settings in the app. See `.env.example`.
+## Port status
 
-See [MIGRATION.md](MIGRATION.md) for the full feature-parity ledger and [BENCHMARKS.md](BENCHMARKS.md) for the comparison protocol.
+This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the complete Leptos UI, all provider adapters, full profile/library mutations, native uploads/storage backends, discovery assistant, Adult Mode and desktop app remain on the migration ledger.
+
+See [MIGRATION.md](MIGRATION.md) and [BENCHMARKS.md](BENCHMARKS.md).
