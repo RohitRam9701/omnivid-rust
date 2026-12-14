@@ -48,21 +48,21 @@ async fn delete_playlist(profile:&str,playlist_id:&str)->Result<(),String>{
 }
 
 #[component]
-pub fn AddToPlaylist(item:MediaItem,mode:String,active_profile_id:ReadSignal<Option<String>>)->impl IntoView{
+pub fn AddToPlaylist(item:MediaItem,mode:ReadSignal<String>,active_profile_id:ReadSignal<Option<String>>)->impl IntoView{
  let (playlists,set_playlists)=signal(Vec::<Playlist>::new());
  let (selected,set_selected)=signal(String::new());
  let (notice,set_notice)=signal(String::new());
  let (busy,set_busy)=signal(false);
- let load_mode=mode.clone();let add_mode=mode.clone();
+ 
  Effect::new(move |_|{
   let _=active_profile_id.get();
-  if let Some(profile)=profile_id(){let m=load_mode.clone();spawn_local(async move{if let Ok(list)=get_playlists(&profile,&m).await{let first_id=list.first().map(|p|p.id.clone());set_playlists.set(list);if let Some(id)=first_id{set_selected.set(id);}}});}
+  if let Some(profile)=profile_id(){let m=mode.get();spawn_local(async move{if let Ok(list)=get_playlists(&profile,&m).await{let first_id=list.first().map(|p|p.id.clone());set_playlists.set(list);if let Some(id)=first_id{set_selected.set(id);}}});}
  });
  let add=move |_|{
   let Some(profile)=profile_id()else{set_notice.set("Sign in and select a profile first.".into());return};
   let Some(mut playlist)=playlists.get().into_iter().find(|p|p.id==selected.get())else{set_notice.set("Create a playlist first.".into());return};
   if playlist.payload.video_ids.contains(&item.id){set_notice.set("This video is already in that playlist.".into());return}
-  playlist.payload.video_ids.push(item.id.clone());let m=add_mode.clone();set_busy.set(true);set_notice.set(String::new());
+  playlist.payload.video_ids.push(item.id.clone());let m=mode.get();set_busy.set(true);set_notice.set(String::new());
   spawn_local(async move{match update_playlist(&profile,&m,&playlist).await{Ok(_)=>{set_notice.set(format!("Added to {}.",playlist.payload.name));set_playlists.update(|all|if let Some(p)=all.iter_mut().find(|p|p.id==playlist.id){*p=playlist;});},Err(e)=>set_notice.set(e)}set_busy.set(false);});
  };
  view!{

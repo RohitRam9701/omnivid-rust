@@ -339,7 +339,7 @@ fn App()->impl IntoView{
                         <h2>{item.title.clone()}</h2>
                         {if let Some(url)=item.embed_url.clone(){view!{<iframe src=url title=item.title.clone() allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=true></iframe>}.into_any()}else{view!{<p>{item.note.clone().unwrap_or_else(||"This source does not provide an embeddable player.".into())}</p><a class="primary" href=item.url.clone() target="_blank" rel="noopener noreferrer">"Watch on source platform ↗"</a>}.into_any()}}
                         <div class="player-actions">
-                            <playlists::AddToPlaylist item=item.clone() mode=selected_mode.get() active_profile_id=active_profile_id/>
+                            <playlists::AddToPlaylist item=item.clone() mode=selected_mode active_profile_id=active_profile_id/>
                             <button class="primary" on:click=move |_|{let value=item_for_save.clone();let mode=selected_mode.get();spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
                             <button class="secondary" on:click=move |_|{let value=item_for_like.clone();let mode=selected_mode.get();spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
                         </div>
