@@ -12,25 +12,32 @@ struct ProviderDefinition {
     required_env: &'static [&'static str],
     search: bool,
     countries: Option<&'static [&'static str]>,
+    country_aware: bool,
 }
 const PROVIDERS: &[ProviderDefinition] = &[
-    ProviderDefinition { id:"youtube", name:"YouTube", feeds:&["trending","latest","popular","shorts","live"], required_env:&["YOUTUBE_API_KEY"], search:true, countries:None },
-    ProviderDefinition { id:"dailymotion", name:"Dailymotion", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:None },
-    ProviderDefinition { id:"peertube", name:"PeerTube", feeds:&["trending","latest","popular","live"], required_env:&[], search:true, countries:None },
-    ProviderDefinition { id:"vimeo", name:"Vimeo", feeds:&["trending","latest","popular"], required_env:&["VIMEO_ACCESS_TOKEN"], search:true, countries:None },
-    ProviderDefinition { id:"internet-archive", name:"Internet Archive", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["IN","WORLD"]) },
-    ProviderDefinition { id:"twitch", name:"Twitch", feeds:&["live"], required_env:&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"], search:false, countries:None },
-    ProviderDefinition { id:"reddit-video", name:"Reddit", feeds:&["trending","latest","popular","shorts"], required_env:&[], search:true, countries:None },
-    ProviderDefinition { id:"odysee", name:"Odysee", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["WORLD"]) },
-    ProviderDefinition { id:"bilibili", name:"Bilibili", feeds:&["trending"], required_env:&[], search:true, countries:Some(&["WORLD"]) },
-    ProviderDefinition { id:"niconico", name:"Niconico", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["JP","WORLD"]) },
-    ProviderDefinition { id:"tiktok", name:"TikTok", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None },
-    ProviderDefinition { id:"instagram-reels", name:"Instagram Reels", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None },
-    ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], search:true, countries:None },
+    ProviderDefinition { id:"youtube", name:"YouTube", feeds:&["trending","latest","popular","shorts","live"], required_env:&["YOUTUBE_API_KEY"], search:true, countries:None, country_aware:true },
+    ProviderDefinition { id:"dailymotion", name:"Dailymotion", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:None, country_aware:true },
+    ProviderDefinition { id:"peertube", name:"PeerTube", feeds:&["trending","latest","popular","live"], required_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"vimeo", name:"Vimeo", feeds:&["trending","latest","popular"], required_env:&["VIMEO_ACCESS_TOKEN"], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"internet-archive", name:"Internet Archive", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["IN","WORLD"]), country_aware:false },
+    ProviderDefinition { id:"twitch", name:"Twitch", feeds:&["live"], required_env:&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"], search:false, countries:None, country_aware:false },
+    ProviderDefinition { id:"reddit-video", name:"Reddit", feeds:&["trending","latest","popular","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"odysee", name:"Odysee", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
+    ProviderDefinition { id:"bilibili", name:"Bilibili", feeds:&["trending"], required_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
+    ProviderDefinition { id:"niconico", name:"Niconico", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["JP","WORLD"]), country_aware:false },
+    ProviderDefinition { id:"tiktok", name:"TikTok", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"instagram-reels", name:"Instagram Reels", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], search:true, countries:None, country_aware:false },
 ];
 
 fn supports_country(provider: &ProviderDefinition, country: &str) -> bool {
-    provider.countries.is_none_or(|codes| codes.contains(&country))
+    if country == "WORLD" {
+        provider.countries.is_none_or(|codes| codes.contains(&"WORLD"))
+    } else if provider.country_aware {
+        true
+    } else {
+        provider.countries.is_some_and(|codes| codes.contains(&country))
+    }
 }
 
 pub fn status() -> Vec<super::types::ProviderStatus> {
@@ -290,6 +297,10 @@ mod tests {
         assert!(supports_country(provider("odysee"), "WORLD"));
         assert!(!supports_country(provider("odysee"), "IN"));
         assert!(supports_country(provider("niconico"), "JP"));
+        assert!(!supports_country(provider("peertube"), "IN"));
+        assert!(supports_country(provider("peertube"), "WORLD"));
+        assert!(!supports_country(provider("vimeo"), "IN"));
+        assert!(supports_country(provider("dailymotion"), "IN"));
         assert!(!supports_country(provider("niconico"), "IN"));
         assert!(supports_country(provider("internet-archive"), "IN"));
         assert!(!supports_country(provider("internet-archive"), "JP"));
