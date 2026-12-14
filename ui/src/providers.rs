@@ -63,7 +63,7 @@ pub fn ProviderSettingsPanel()->impl IntoView{
       <Show when=move || !loading.get() fallback=|| ()>
        <div class="provider-settings-list">
         <For each=move || providers.get() key=|p|p.id.clone() children=move |provider|{
-         let id=provider.id.clone();let value_id=provider.id.clone();let toggle_id=provider.id.clone();
+         let id=provider.id.clone();let field_prefix=provider.id.clone();let value_id=provider.id.clone();let toggle_id=provider.id.clone();
          let envs=provider.required_env.iter().chain(provider.optional_env.iter()).cloned().collect::<Vec<_>>();let is_vimeo=provider.id=="vimeo";
          view!{
           <article class="provider-setting">
@@ -73,7 +73,7 @@ pub fn ProviderSettingsPanel()->impl IntoView{
            </div>
            <div class="setting-note">{move || if provider.configured{"Configured on server or saved for this profile"}else{"Credentials not configured"}}</div>
            <For each=move || envs.clone() key=|key|key.clone() children=move |key|{
-            let field_id=format!("provider-{}-{}",id,key);
+            let field_id=format!("provider-{}-{}",field_prefix,key);
             let provider_id=value_id.clone();let provider_id_change=value_id.clone();
             let key_value=key.clone();let key_change=key.clone();
             view!{
