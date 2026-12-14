@@ -243,7 +243,7 @@ fn App()->impl IntoView{
                                             <div class="video-creator">{item.creator.clone()}</div>
                                             <div class="video-meta"><span>{if item.is_live{format!("LIVE · {} watching",item.viewers.unwrap_or(0))}else{format!("{} views",item.views.unwrap_or(0))}}</span><span>{duration(item.duration_seconds)}</span></div><div class="video-meta"><span>{item.likes.map(|v|format!("{v} likes")).unwrap_or_default()}</span><span>{item.published_at.clone().unwrap_or_default()}</span></div><div class="platform-tag">{item.kind.to_uppercase()}</div>
                                             <div class="platform-tag">{item.platform_id.to_uppercase()}</div>
-                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let item_id=v.id.clone();let n=set_notice;let current_view=view;let ids=entry_ids;let all_items=set_items;let all_ids=set_entry_ids;let load_error=set_error;let load_state=set_loading;spawn_local(async move{if ["library","watch-later","history","liked","manage:library"].contains(&current_view.get_untracked().as_str()){if let Some(id)=ids.get_untracked().get(&item_id).cloned(){n.set(match delete_saved(id).await{Ok(_)=>"Removed from your library.".into(),Err(e)=>e});let kind=match current_view.get_untracked().as_str(){"history"=>"watch_history","liked"=>"liked",_=>"saved"};load_library(kind.into(),"normal".into(),all_items,all_ids,load_state,load_error);}}else{let mode=if current_view.get_untracked()=="adult"{"adult"}else{"normal"};n.set(match save_video(v,mode).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});}});}>{move || if view.get()=="library"{"Remove"}else{"＋ Save"}}</button>
+                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let item_id=v.id.clone();let n=set_notice;let current_view=view;let ids=entry_ids;let all_items=set_items;let all_ids=set_entry_ids;let load_error=set_error;let load_state=set_loading;spawn_local(async move{if ["library","watch-later","history","liked","manage:library"].contains(&current_view.get_untracked().as_str()){if let Some(id)=ids.get_untracked().get(&item_id).cloned(){n.set(match delete_saved(id).await{Ok(_)=>"Removed from your library.".into(),Err(e)=>e});let kind=match current_view.get_untracked().as_str(){"history"=>"watch_history","liked"=>"liked",_=>"saved"};load_library(kind.into(),"normal".into(),all_items,all_ids,load_state,load_error);}}else{let mode=if current_view.get_untracked()=="adult"{"adult"}else{"normal"};n.set(match save_video(v,mode).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});}});}>{move || if ["library","watch-later","history","liked","manage:library"].contains(&view.get().as_str()){"Remove"}else{"＋ Save"}}</button>
                                         </div>
                                         <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected,if view.get()=="adult"{"adult".into()}else{"normal".into()})></button>
                                     </article>
@@ -284,6 +284,13 @@ fn App()->impl IntoView{
                             </section>
                         })}
                     </Show>
+                    <Show when=move || ["playlists","my-videos","clips","manage:sections","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
+                        <section class="section-detail">
+                            <div class="eyebrow">"FEATURE PORTING"</div>
+                            <h2>{move || match view.get().as_str(){"playlists"=>"Playlists","my-videos"=>"Your videos","clips"=>"Clips","manage:sections"=>"Custom sections","manage:ai"=>"AI customization",_=>"Feature"}}</h2>
+                            <p>{move || match view.get().as_str(){"playlists"=>"Playlist creation and editing are not connected to the Rust library API yet.","my-videos"=>"Native video upload and storage-provider integration are not ported yet.","clips"=>"Clip creation and time-range editing are not ported yet.","manage:sections"=>"The Rust backend supports custom sections. The Leptos management editor is the next UI port.","manage:ai"=>"The discovery assistant and AI customization workflow are not ported yet.",_=>""}}</p>
+                        </section>
+                    </Show>
                     <Show when=move || view.get()=="platforms" fallback=|| ()>
                         <div class="section-head"><div><div class="eyebrow">"DIRECTORY"</div><h2>"Platforms by country"</h2></div></div>
                         <Show when=move || profile_id().is_some() fallback=|| ()>
@@ -316,6 +323,10 @@ fn App()->impl IntoView{
                         <button class="close" on:click=move |_|set_selected.set(None)>"✕"</button>
                         <h2>{item.title.clone()}</h2>
                         {if let Some(url)=item.embed_url.clone(){view!{<iframe src=url title=item.title.clone() allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=true></iframe>}.into_any()}else{view!{<p>{item.note.clone().unwrap_or_else(||"This source does not provide an embeddable player.".into())}</p><a class="primary" href=item.url.clone() target="_blank" rel="noopener noreferrer">"Watch on source platform ↗"</a>}.into_any()}}
+                        <div class="player-actions">
+                            <button class="primary" on:click=move |_|{let value=item.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
+                            <button class="secondary" on:click=move |_|{let value=item.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
+                        </div>
                     </div>
                 </div>
             })}
