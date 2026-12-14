@@ -5,23 +5,23 @@ use serde_json::Value;
 use std::time::Duration;
 
 const PROVIDERS:&[(&str,&str,&[&str],&[&str])]=&[
- ("youtube","YouTube",&["trending","latest","popular","shorts","live"],&["YOUTUBE_API_KEY"]),
+ ("youtube","YouTube",&["trending"],&["YOUTUBE_API_KEY"]),
  ("dailymotion","Dailymotion",&["trending","latest","popular"],&[]),
- ("peertube","PeerTube",&["trending","latest","popular","live"],&[]),
- ("vimeo","Vimeo",&["trending","latest","popular"],&["VIMEO_ACCESS_TOKEN"]),
+ ("peertube","PeerTube",&["trending","latest","popular"],&[]),
+ ("vimeo","Vimeo",&[],&["VIMEO_ACCESS_TOKEN"]),
  ("internet-archive","Internet Archive",&["trending","latest","popular"],&[]),
- ("twitch","Twitch",&["live"],&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"]),
+ ("twitch","Twitch",&[],&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"]),
  ("reddit-video","Reddit",&["trending","latest","popular","shorts"],&[]),
- ("odysee","Odysee",&["trending","latest","popular"],&[]),
- ("bilibili","Bilibili",&["trending"],&[]),
- ("niconico","Niconico",&["trending","latest","popular"],&["NICONICO_ACCESS_TOKEN"]),
- ("tiktok","TikTok",&["latest"],&["TIKTOK_ACCESS_TOKEN"]),
- ("instagram","Instagram",&["latest"],&["INSTAGRAM_ACCESS_TOKEN"]),
- ("x-video","X",&["latest"],&["X_BEARER_TOKEN"]),
+ ("odysee","Odysee",&[],&[]),
+ ("bilibili","Bilibili",&[],&[]),
+ ("niconico","Niconico",&[],&["NICONICO_ACCESS_TOKEN"]),
+ ("tiktok","TikTok",&[],&["TIKTOK_ACCESS_TOKEN"]),
+ ("instagram","Instagram",&[],&["INSTAGRAM_ACCESS_TOKEN"]),
+ ("x-video","X",&[],&["X_BEARER_TOKEN"]),
 ];
-pub fn status()->Vec<super::types::ProviderStatus>{PROVIDERS.iter().map(|(id,name,feeds,keys)|super::types::ProviderStatus{id:(*id).into(),name:(*name).into(),configured:keys.is_empty()||keys.iter().all(|k|std::env::var(k).is_ok()),feeds:feeds.iter().map(|s|s.to_string()).collect(),search:true,required_env:keys.iter().map(|s|s.to_string()).collect()}).collect()}
+pub fn status()->Vec<super::types::ProviderStatus>{PROVIDERS.iter().map(|(id,name,feeds,keys)|super::types::ProviderStatus{id:(*id).into(),name:(*name).into(),configured:keys.is_empty()||keys.iter().all(|k|std::env::var(k).is_ok()),feeds:feeds.iter().map(|s|s.to_string()).collect(),search:["youtube","dailymotion","peertube","vimeo","internet-archive","reddit-video"].contains(id),required_env:keys.iter().map(|s|s.to_string()).collect()}).collect()}
 pub async fn search_all(c:&Client,q:&str,country:&str,platform:Option<&str>,cfg:&ProviderConfig)->Vec<(SourceStatus,Vec<MediaItem>)>{
- let mut jobs=Vec::new();for (id,name,_,keys) in PROVIDERS {if platform.is_some_and(|p|p!=*id)||cfg.disabled_providers.iter().any(|x|x==id){continue;}let id=id.to_string();let name=name.to_string();let keys=keys.to_vec();let q=q.to_string();let country=country.to_string();let client=c.clone();let cfg=cfg.clone();jobs.push(async move{run_one(&client,&id,&name,&keys,&cfg,|client|search_provider(client,&id,&q,&country,&cfg)).await});}
+ let mut jobs=Vec::new();for (id,name,_,keys) in PROVIDERS {if !["youtube","dailymotion","peertube","vimeo","internet-archive","reddit-video"].contains(id){continue;}if platform.is_some_and(|p|p!=*id)||cfg.disabled_providers.iter().any(|x|x==id){continue;}let id=id.to_string();let name=name.to_string();let keys=keys.to_vec();let q=q.to_string();let country=country.to_string();let client=c.clone();let cfg=cfg.clone();jobs.push(async move{run_one(&client,&id,&name,&keys,&cfg,|client|search_provider(client,&id,&q,&country,&cfg)).await});}
  futures::future::join_all(jobs).await
 }
 pub async fn feed_all(c:&Client,filter:&str,country:&str,platform:Option<&str>,cfg:&ProviderConfig)->Vec<(SourceStatus,Vec<MediaItem>)>{
@@ -29,7 +29,7 @@ pub async fn feed_all(c:&Client,filter:&str,country:&str,platform:Option<&str>,c
  futures::future::join_all(jobs).await
 }
 async fn run_one<F,Fut>(c:&Client,id:&str,name:&str,required:&[&str],cfg:&ProviderConfig,work:F)->(SourceStatus,Vec<MediaItem>)where F:FnOnce(&Client)->Fut,Fut:std::future::Future<Output=Result<Vec<MediaItem>,String>>{
- let missing:Vec<_>=required.iter().filter(|k|cfg.keys.get(**k).or_else(||std::env::var(k).ok().as_ref()).is_none()).copied().collect();
+ let missing:Vec<_>=required.iter().filter(|k|!cfg.keys.get(**k).map(|v|!v.is_empty()).unwrap_or_else(||std::env::var(**k).map(|v|!v.is_empty()).unwrap_or(false))).copied().collect();
  if !missing.is_empty(){return(SourceStatus{platform_id:id.into(),name:name.into(),state:"no-key".into(),count:0,message:Some(format!("Configure {}",missing.join(", ")))},vec![]);}
  match tokio::time::timeout(Duration::from_secs(9),work(c)).await {Ok(Ok(items))=>{let count=items.len();(SourceStatus{platform_id:id.into(),name:name.into(),state:if count>0{"ok"}else{"empty"}.into(),count,message:None},items)},Ok(Err(e))=>(SourceStatus{platform_id:id.into(),name:name.into(),state:"error".into(),count:0,message:Some(e)},vec![]),Err(_)=>(SourceStatus{platform_id:id.into(),name:name.into(),state:"error".into(),count:0,message:Some("Timed out".into())},vec![])}
 }
