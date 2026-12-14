@@ -6,7 +6,7 @@ use std::collections::HashMap;
 #[derive(Clone,Debug,Deserialize,PartialEq)]
 #[serde(rename_all="camelCase")]
 struct ProviderSetting{
- id:String,name:String,required_env:Vec<String>,feeds:Vec<String>,configured:bool,disabled:bool,
+ id:String,name:String,required_env:Vec<String>,optional_env:Vec<String>,feeds:Vec<String>,configured:bool,disabled:bool,
  #[serde(skip)]credentials:HashMap<String,String>,
 }
 #[derive(Deserialize)]struct ProviderResponse{providers:Vec<ProviderSetting>}
@@ -64,7 +64,7 @@ pub fn ProviderSettingsPanel()->impl IntoView{
        <div class="provider-settings-list">
         <For each=move || providers.get() key=|p|p.id.clone() children=move |provider|{
          let id=provider.id.clone();let value_id=provider.id.clone();let toggle_id=provider.id.clone();
-         let envs=provider.required_env.clone();let is_vimeo=provider.id=="vimeo";
+         let envs=provider.required_env.iter().chain(provider.optional_env.iter()).cloned().collect::<Vec<_>>();let is_vimeo=provider.id=="vimeo";
          view!{
           <article class="provider-setting">
            <div class="provider-setting-head">

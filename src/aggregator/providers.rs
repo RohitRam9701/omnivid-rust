@@ -10,24 +10,25 @@ struct ProviderDefinition {
     name: &'static str,
     feeds: &'static [&'static str],
     required_env: &'static [&'static str],
+    optional_env: &'static [&'static str],
     search: bool,
     countries: Option<&'static [&'static str]>,
     country_aware: bool,
 }
 const PROVIDERS: &[ProviderDefinition] = &[
-    ProviderDefinition { id:"youtube", name:"YouTube", feeds:&["trending","latest","popular","shorts","live"], required_env:&["YOUTUBE_API_KEY"], search:true, countries:None, country_aware:true },
-    ProviderDefinition { id:"dailymotion", name:"Dailymotion", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:None, country_aware:true },
-    ProviderDefinition { id:"peertube", name:"PeerTube", feeds:&["trending","latest","popular","live"], required_env:&[], search:true, countries:None, country_aware:false },
-    ProviderDefinition { id:"vimeo", name:"Vimeo", feeds:&["trending","latest","popular"], required_env:&["VIMEO_ACCESS_TOKEN"], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"youtube", name:"YouTube", feeds:&["trending","latest","popular","shorts","live"], required_env:&["YOUTUBE_API_KEY"], optional_env:&[], search:true, countries:None, country_aware:true },
+    ProviderDefinition { id:"dailymotion", name:"Dailymotion", feeds:&["trending","latest","popular"], required_env:&[], optional_env:&["DAILYMOTION_PLAYER_ID"], search:true, countries:None, country_aware:true },
+    ProviderDefinition { id:"peertube", name:"PeerTube", feeds:&["trending","latest","popular","live"], required_env:&[], optional_env:&[], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"vimeo", name:"Vimeo", feeds:&["trending","latest","popular"], required_env:&["VIMEO_ACCESS_TOKEN"], optional_env:&[], search:true, countries:None, country_aware:false },
     ProviderDefinition { id:"internet-archive", name:"Internet Archive", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["IN","WORLD"]), country_aware:false },
-    ProviderDefinition { id:"twitch", name:"Twitch", feeds:&["live"], required_env:&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"], search:false, countries:None, country_aware:false },
+    ProviderDefinition { id:"twitch", name:"Twitch", feeds:&["live"], required_env:&["TWITCH_CLIENT_ID","TWITCH_CLIENT_SECRET"], optional_env:&[], search:false, countries:None, country_aware:false },
     ProviderDefinition { id:"reddit-video", name:"Reddit", feeds:&["trending","latest","popular","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
     ProviderDefinition { id:"odysee", name:"Odysee", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
     ProviderDefinition { id:"bilibili", name:"Bilibili", feeds:&["trending"], required_env:&[], search:true, countries:Some(&["WORLD"]), country_aware:false },
     ProviderDefinition { id:"niconico", name:"Niconico", feeds:&["trending","latest","popular"], required_env:&[], search:true, countries:Some(&["JP","WORLD"]), country_aware:false },
     ProviderDefinition { id:"tiktok", name:"TikTok", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
     ProviderDefinition { id:"instagram-reels", name:"Instagram Reels", feeds:&["trending","shorts"], required_env:&[], search:true, countries:None, country_aware:false },
-    ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], search:true, countries:None, country_aware:false },
+    ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], optional_env:&[], search:true, countries:None, country_aware:false },
 ];
 
 fn supports_country(provider: &ProviderDefinition, country: &str) -> bool {
@@ -47,6 +48,7 @@ pub fn status() -> Vec<super::types::ProviderStatus> {
         feeds:p.feeds.iter().map(|s|s.to_string()).collect(),
         search:p.search,
         required_env:p.required_env.iter().map(|s|s.to_string()).collect(),
+        optional_env:p.optional_env.iter().map(|s|s.to_string()).collect(),
         countries:match p.countries { Some(codes)=>serde_json::json!(codes), None=>serde_json::json!("all") },
     }).collect()
 }

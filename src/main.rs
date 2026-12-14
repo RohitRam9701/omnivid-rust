@@ -192,13 +192,13 @@ async fn get_profile_providers(State(s):State<Arc<AppState>>,headers:HeaderMap,P
  let(pool,_)=match section_access(&s,&headers,id).await{Ok(v)=>v,Err(r)=>return r};
  let rows=match sqlx::query("SELECT provider_id,credentials_ciphertext,disabled FROM profile_provider_settings WHERE profile_id=$1").bind(id).fetch_all(&pool).await{Ok(v)=>v,Err(e)=>return api_error(StatusCode::INTERNAL_SERVER_ERROR,e.to_string())};
  let mut saved=HashMap::new();for r in rows{let pid:String=r.get("provider_id");let configured:bool=r.get::<Option<Vec<u8>>,_>("credentials_ciphertext").is_some();let disabled:bool=r.get("disabled");saved.insert(pid,(configured,disabled));}
- let result:Vec<_>=aggregator::provider_status().into_iter().map(|p|{let(configured,disabled)=saved.get(&p.id).copied().unwrap_or((false,false));serde_json::json!({"id":p.id,"name":p.name,"requiredEnv":p.required_env,"search":p.search,"feeds":p.feeds,"countries":p.countries,"configured":configured||p.required_env.iter().all(|k|std::env::var(k).is_ok()),"disabled":disabled})}).collect();
+ let result:Vec<_>=aggregator::provider_status().into_iter().map(|p|{let(configured,disabled)=saved.get(&p.id).copied().unwrap_or((false,false));serde_json::json!({"id":p.id,"name":p.name,"requiredEnv":p.required_env,"optionalEnv":p.optional_env,"search":p.search,"feeds":p.feeds,"countries":p.countries,"configured":configured||p.required_env.iter().all(|k|std::env::var(k).is_ok()),"disabled":disabled})}).collect();
  Json(serde_json::json!({"providers":result})).into_response()
 }
 async fn save_profile_provider(State(s):State<Arc<AppState>>,headers:HeaderMap,Path((id,provider_id)):Path<(Uuid,String)>,Json(b):Json<ProviderSettingsBody>)->axum::response::Response{
  let(pool,_)=match section_access(&s,&headers,id).await{Ok(v)=>v,Err(r)=>return r};
  let Some(provider)=aggregator::provider_status().into_iter().find(|p|p.id==provider_id)else{return api_error(StatusCode::NOT_FOUND,"Unknown provider.".into())};
- if b.credentials.keys().any(|k|!provider.required_env.contains(k)){return api_error(StatusCode::BAD_REQUEST,"Credential field does not belong to this provider.".into())}
+ if b.credentials.keys().any(|k|!provider.required_env.contains(k)&&!provider.optional_env.contains(k)){return api_error(StatusCode::BAD_REQUEST,"Credential field does not belong to this provider.".into())}
  if b.credentials.values().any(|v|v.len()>4096){return api_error(StatusCode::BAD_REQUEST,"Credential value is too long.".into())}
  let existing=match sqlx::query("SELECT credentials_ciphertext,disabled FROM profile_provider_settings WHERE profile_id=$1 AND provider_id=$2").bind(id).bind(&provider_id).fetch_optional(&pool).await{Ok(v)=>v,Err(e)=>return api_error(StatusCode::INTERNAL_SERVER_ERROR,e.to_string())};
  let (existing_credentials,existing_disabled)=if let Some(row)=existing{(row.get::<Option<Vec<u8>>,_>("credentials_ciphertext"),row.get::<bool,_>("disabled"))}else{(None,false)};
