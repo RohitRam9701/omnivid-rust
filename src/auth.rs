@@ -17,7 +17,7 @@ pub async fn register(pool:&PgPool,email:&str,password:&str)->Result<(String,Ses
  let password_hash=crate::security::hash_password(password)?;
  let mut tx=pool.begin().await.map_err(|e|e.to_string())?;
  let user_id=sqlx::query_scalar::<_,Uuid>("INSERT INTO accounts(email,password_hash) VALUES($1,$2) RETURNING id").bind(&email).bind(password_hash).fetch_one(&mut *tx).await.map_err(|_|"An account with this email may already exist.".to_string())?;
- sqlx::query("INSERT INTO profiles(account_id,name,avatar,is_child,language,sort_order) VALUES($1,'Main Profile','🙂',false,'en',0)").bind(user_id).execute(&mut *tx).await.map_err(|e|e.to_string())?;
+ sqlx::query("INSERT INTO profiles(account_id,name,avatar,is_child,language,sort_order,is_owner) VALUES($1,'Main Profile','🙂',false,'en',0,true)").bind(user_id).execute(&mut *tx).await.map_err(|e|e.to_string())?;
  tx.commit().await.map_err(|e|e.to_string())?;
  let token=create_session(pool,user_id).await?;Ok((token,SessionUser{id:user_id,email}))
 }
