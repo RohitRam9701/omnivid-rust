@@ -1,16 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090c11"><meta name="description" content="Explore video platforms by country with OmniVid Rust."><title>OmniVid Rust | Video platform directory</title><link rel="stylesheet" href="/assets/app.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b10">
+<title>OmniVid Rust</title><link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="/">omni<b>vid</b><span class="edition">RUST EDITION</span></a><a href="https://github.com/RohitRam9701/omnivid-rust" target="_blank" rel="noopener noreferrer">Source code ↗</a></header>
-<main>
-<section class="hero"><div><div class="eyebrow">THE WORLD, IN MOTION</div><h1>Every platform.<br><em>One directory.</em></h1><p>Explore video platforms and regional services by country. This first Rust milestone ports the original country catalogue and platform mapping. Search and provider integrations are being built separately.</p></div><div class="stat"><strong id="country-count">195</strong><small>COUNTRIES IN DIRECTORY</small></div></section>
-<section class="filters"><input id="query" type="search" placeholder="Filter platforms in selected country..." aria-label="Filter platforms"><select id="country" aria-label="Select country"><option>Loading countries…</option></select></section>
-<section class="heading"><h2>Platforms in this country</h2><span><b id="count">0</b> DIRECTORY ENTRIES</span></section>
-<section id="platforms" class="grid" aria-live="polite"><div class="empty">Loading catalogue…</div></section>
-</main>
-<footer><span>OMNIVID RUST · INDEPENDENT PORT</span><span>Rust · Axum · Tokio</span><span>Feature parity in progress</span></footer>
+<div class="app">
+<header class="topbar"><a class="brand" href="/">omni<span>vid</span></a><div class="top-actions"><span class="edition">RUST EDITION</span><button id="settingsBtn" class="icon-btn" aria-label="Provider settings">⚙</button></div></header>
+<div class="layout">
+<aside class="sidebar"><div class="side-label">DISCOVER</div><button class="nav active" data-view="browse">⌂ <span>Browse</span></button><button class="nav" data-view="search">⌕ <span>Search</span></button><button class="nav" data-view="platforms">▦ <span>Platforms</span></button><div class="side-label region-label">REGION</div><select id="country"><option value="WORLD">Worldwide</option></select><div class="side-label">FEED TYPE</div><div class="feed-filters"><button class="filter active" data-filter="trending">Trending</button><button class="filter" data-filter="latest">Latest</button><button class="filter" data-filter="popular">Popular</button><button class="filter" data-filter="shorts">Shorts</button><button class="filter" data-filter="live">Live</button></div><div class="sidebar-foot">Independent Rust implementation<br><span>Feature parity in progress</span></div></aside>
+<main class="main">
+<section class="hero"><div><div class="eyebrow">ONE PLACE FOR VIDEO DISCOVERY</div><h1>Explore beyond<br><em>one platform.</em></h1><p>Search and discover videos across independent platforms, in one place.</p></div><div class="hero-stat"><strong>195</strong><span>COUNTRIES</span></div></section>
+<section class="searchbar"><span>⌕</span><input id="query" type="search" placeholder="Search videos across platforms..." autocomplete="off"><button id="searchBtn">Search</button></section>
+<div class="section-head"><div><div class="eyebrow" id="sectionEyebrow">YOUR WORLDWIDE FEED</div><h2 id="sectionTitle">Trending videos</h2></div><div class="result-meta" id="resultMeta">Connecting to sources…</div></div>
+<div id="sourceStatus" class="sources"></div>
+<section id="results" class="video-grid" aria-live="polite"><div class="loading">Loading video sources…</div></section>
+<section id="platformView" class="hidden"><div class="section-head"><div><div class="eyebrow">DIRECTORY</div><h2>Platforms by country</h2></div></div><div id="platformGrid" class="platform-grid"></div></section>
+</main></div></div>
+<dialog id="playerDialog" class="player-dialog"><form method="dialog"><button class="close">✕</button></form><div id="playerContent"></div></dialog>
+<dialog id="settingsDialog" class="settings-dialog"><form method="dialog"><button class="close">✕</button></form><h2>Provider configuration</h2><p>Credentials stay in this browser session unless you save them in your local profile settings. Never share this device with untrusted users.</p><div id="providerSettings"></div><button id="saveSettings" class="primary">Save provider keys</button></dialog>
 <script src="/assets/app.js" defer></script>
 </body></html>
