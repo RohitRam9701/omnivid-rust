@@ -268,4 +268,6 @@ mod playlist_payload_tests {
         assert!(!valid_playlist_payload(&serde_json::json!({"name":"Playlist","videoIds":ids})));
     }
 }
-\n#[cfg(test)]\nmod clip_payload_tests { use super::*; #[test] fn accepts_valid_clip_metadata(){assert!(valid_clip_payload(&serde_json::json!({"title":"Highlight","startSeconds":12.5,"endSeconds":42.0,"video":{"id":"v1","url":"https://video.example/watch/v1"}})));} #[test] fn rejects_invalid_clip_ranges(){assert!(!valid_clip_payload(&serde_json::json!({"title":"Bad","startSeconds":42,"endSeconds":12,"video":{"id":"v1","url":"https://video.example/watch/v1"}})));} #[test] fn rejects_non_http_video_urls(){assert!(!valid_clip_payload(&serde_json::json!({"title":"Bad","startSeconds":1,"endSeconds":4,"video":{"id":"v1","url":"javascript:alert(1)"}})));} }\n
+
+#[cfg(test)]\nmod clip_payload_tests { use super::*; #[test] fn accepts_valid_clip_metadata(){assert!(valid_clip_payload(&serde_json::json!({"title":"Highlight","startSeconds":12.5,"endSeconds":42.0,"video":{"id":"v1","url":"https://video.example/watch/v1"}})));} #[test] fn rejects_invalid_clip_ranges(){assert!(!valid_clip_payload(&serde_json::json!({"title":"Bad","startSeconds":42,"endSeconds":12,"video":{"id":"v1","url":"https://video.example/watch/v1"}})));} #[test] fn rejects_non_http_video_urls(){assert!(!valid_clip_payload(&serde_json::json!({"title":"Bad","startSeconds":1,"endSeconds":4,"video":{"id":"v1","url":"javascript:alert(1)"}})));}
+ }
