@@ -31,7 +31,7 @@ fn decode_text(value:&str)->String{value.replace("&amp;","&").replace("&quot;","
 fn scrape_html(html:&str,site:&AdultSite,limit:usize)->Vec<MediaItem>{
  let Some(template)=site.watch_url.as_deref()else{return vec![]};let Some(re)=id_regex(template)else{return vec![]};let mut seen=std::collections::HashSet::new();let mut out=Vec::new();
  for cap in re.captures_iter(html){let Some(m)=cap.get(0)else{continue};let Some(id)=cap.get(1).map(|x|x.as_str())else{continue};if id.is_empty()||!seen.insert(id.to_string()){continue}
-  let start=m.start().saturating_sub(600);let end=(m.start()+600).min(html.len());let window=&html[start..end];
+  let mut start=m.start().saturating_sub(600);let mut end=(m.start()+600).min(html.len());while start>0&&!html.is_char_boundary(start){start-=1;}while end<html.len()&&!html.is_char_boundary(end){end+=1;}let window=&html[start..end];
   let title=TITLE.captures(window).and_then(|c|c.get(1)).map(|x|decode_text(x.as_str().trim()));
   let thumbnail=IMAGE.captures(window).and_then(|c|c.get(1)).map(|x|x.as_str().to_owned());
   let duration_seconds=DURATION.captures(window).and_then(|c|c.get(1)).and_then(|x|parse_runtime(x.as_str()));
@@ -60,3 +60,5 @@ pub async fn run_feed(client:&Client,filter:&str,country:&str)->FeedResponse{
  if !["trending","latest","popular"].contains(&filter){return FeedResponse::error(country,filter,None)}
  let(mut items,sources)=collect(client,None).await;let mut seen=std::collections::HashSet::new();items.retain(|x|seen.insert(x.id.clone()));if filter=="latest"{items.sort_by(|a,b|b.published_at.cmp(&a.published_at));}items.truncate(200);FeedResponse::new(items,sources,country,filter,None)
 }
+
+#[cfg(test)]mod tests{use super::*;#[test]fn matches_source_watch_url_template(){let r=id_regex("https://www.pornhub.com/view_video.php?viewkey={id}").unwrap();let c=r.captures("https://www.pornhub.com/view_video.php?viewkey=abc123").unwrap();assert_eq!(&c[1],"abc123");}#[test]fn parses_runtime(){assert_eq!(parse_runtime("1:02:03"),Some(3723));}#[test]fn parses_compact_views(){assert_eq!(parse_count("1.2M views"),Some(1_200_000));}#[test]fn scrapes_video_metadata(){let site=AdultSite{id:"example".into(),name:"Example".into(),url:"https://example.test".into(),categories:vec!["video-platforms".into()],kind:"video".into(),search_url:Some("https://example.test/search?q={q}".into()),watch_url:Some("https://example.test/watch/{id}".into()),embed_url:Some("https://example.test/embed/{id}".into()),thumb_pattern:None};let html=r#"<a href="https://example.test/watch/vid123" title="Test clip"><img src="https://example.test/thumb.jpg"></a>"#;let items=scrape_html(html,&site,30);assert_eq!(items.len(),1);assert_eq!(items[0].title,"Test clip");assert_eq!(items[0].embed_url.as_deref(),Some("https://example.test/embed/vid123"));}}
