@@ -99,7 +99,7 @@ async fn get(c:&Client,url:&str,headers:&[(&str,String)])->Result<Value,String>{
 fn s(v:&Value,k:&str)->String{v.get(k).and_then(Value::as_str).unwrap_or("").to_string()}
 fn n(v:&Value,k:&str)->Option<u64>{v.get(k).and_then(|x|x.as_u64().or_else(||x.as_str().and_then(|s|s.parse().ok())))}
 fn item(platform:&str,id:String,title:String,creator:String,url:String)->MediaItem{MediaItem::new(platform,&id,if title.is_empty(){"Untitled video".into()}else{title},if creator.is_empty(){platform.into()}else{creator},url)}
-fn kind(duration:Option<u64>,live:bool)->String{if live{"live".into()}else if duration.is_some_and(|d|d<=60){"short".into()}else{"long".into()}}
+fn kind(duration:Option<u64>,live:bool)->String{if live{"live".into()}else if duration.is_some_and(|d|d<=180){"short".into()}else{"long".into()}}
 fn search_url(base:&str,params:&[(&str,String)])->String{let mut u=Url::parse(base).expect("provider URL");for(k,v)in params{if !v.is_empty(){u.query_pairs_mut().append_pair(k,v);}}u.to_string()}
 
 async fn post(c:&Client,url:&str,body:&Value,headers:&[(&str,String)])->Result<Value,String>{let mut r=c.post(url).json(body);for(k,v)in headers{r=r.header(*k,v);}let res=r.send().await.map_err(|e|e.to_string())?;if !res.status().is_success(){return Err(format!("HTTP {}",res.status()));}res.json().await.map_err(|e|e.to_string())}
@@ -395,5 +395,17 @@ mod dailymotion_tests {
         let dailymotion=status().into_iter().find(|p|p.id=="dailymotion").unwrap();
         assert!(dailymotion.required_env.is_empty());
         assert!(dailymotion.optional_env.contains(&"DAILYMOTION_PLAYER_ID".to_string()));
+    }
+}
+
+#[cfg(test)]
+mod media_kind_tests {
+    use super::*;
+    #[test]
+    fn classifies_short_form_up_to_three_minutes() {
+        assert_eq!(kind(Some(60),false),"short");
+        assert_eq!(kind(Some(180),false),"short");
+        assert_eq!(kind(Some(181),false),"long");
+        assert_eq!(kind(None,true),"live");
     }
 }
