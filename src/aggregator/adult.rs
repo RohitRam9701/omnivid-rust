@@ -1,11 +1,12 @@
 use crate::{catalog::adult_sites,domain::{adult::AdultSite,media::MediaItem}};
-use super::types::{FeedResponse,SourceStatus};
+use super::types::{FeedResponse,ProviderStatus,SourceStatus};
 use chrono::{Duration,Utc};
 use futures::future::join_all;
 use regex::Regex;
 use reqwest::Client;
 use std::sync::LazyLock;
 
+pub fn provider_status()->Vec<ProviderStatus>{adult_sites::video_sites().into_iter().map(|site|ProviderStatus{id:site.id,name:site.name,configured:true,feeds:vec!["trending".into(),"latest".into(),"popular".into()],search:site.search_url.is_some(),required_env:vec![],countries:serde_json::json!("all")}).collect()}
 const PER_SITE:usize=30;
 static TITLE:LazyLock<Regex>=LazyLock::new(||Regex::new(r#"(?i)title="([^"]{1,200})""#).unwrap());
 static IMAGE:LazyLock<Regex>=LazyLock::new(||Regex::new(r#"(?i)(?:data-src|src)="(https?://[^"]+\.(?:jpg|jpeg|png|webp)(?:\?[^"]*)?)""#).unwrap());
@@ -62,3 +63,5 @@ pub async fn run_feed(client:&Client,filter:&str,country:&str)->FeedResponse{
 }
 
 #[cfg(test)]mod tests{use super::*;#[test]fn matches_source_watch_url_template(){let r=id_regex("https://www.pornhub.com/view_video.php?viewkey={id}").unwrap();let c=r.captures("https://www.pornhub.com/view_video.php?viewkey=abc123").unwrap();assert_eq!(&c[1],"abc123");}#[test]fn parses_runtime(){assert_eq!(parse_runtime("1:02:03"),Some(3723));}#[test]fn parses_compact_views(){assert_eq!(parse_count("1.2M views"),Some(1_200_000));}#[test]fn scrapes_video_metadata(){let site=AdultSite{id:"example".into(),name:"Example".into(),url:"https://example.test".into(),categories:vec!["video-platforms".into()],kind:"video".into(),search_url:Some("https://example.test/search?q={q}".into()),watch_url:Some("https://example.test/watch/{id}".into()),embed_url:Some("https://example.test/embed/{id}".into()),thumb_pattern:None};let html=r#"<a href="https://example.test/watch/vid123" title="Test clip"><img src="https://example.test/thumb.jpg"></a>"#;let items=scrape_html(html,&site,30);assert_eq!(items.len(),1);assert_eq!(items[0].title,"Test clip");assert_eq!(items[0].embed_url.as_deref(),Some("https://example.test/embed/vid123"));}}
+
+#[cfg(test)]mod status_tests{use super::*;#[test]fn adult_status_contains_only_scraper_video_sites(){let p=provider_status();assert_eq!(p.len(),11);assert!(p.iter().all(|x|x.required_env.is_empty()&&x.feeds.contains(&"trending".to_string())));}}
