@@ -29,6 +29,10 @@ const PROVIDERS: &[ProviderDefinition] = &[
     ProviderDefinition { id:"x-video", name:"X", feeds:&["latest"], required_env:&["X_BEARER_TOKEN"], search:true, countries:None },
 ];
 
+fn supports_country(provider: &ProviderDefinition, country: &str) -> bool {
+    provider.countries.is_none_or(|codes| codes.contains(&country))
+}
+
 pub fn status() -> Vec<super::types::ProviderStatus> {
     PROVIDERS.iter().map(|p| super::types::ProviderStatus {
         id:p.id.into(), name:p.name.into(),
@@ -46,7 +50,7 @@ pub async fn search_all(c:&Client,q:&str,country:&str,platform:Option<&str>,cfg:
         if !p.search || platform.is_some_and(|id|id!=p.id) || cfg.disabled_providers.iter().any(|x|x==p.id) { continue; }
         let id=p.id.to_string(); let name=p.name.to_string(); let keys=p.required_env.to_vec();
         let q=q.to_string(); let country=country.to_string(); let client=c.clone(); let cfg=cfg.clone();
-        let supported=p.countries.is_none_or(|codes|codes.contains(&country.as_str()));
+        let supported=supports_country(p,&country);
         jobs.push(async move {
             if !supported {
                 return (SourceStatus { platform_id:id, name, state:"unsupported".into(), count:0,
@@ -200,3 +204,41 @@ async fn feed_provider(c:&Client,id:&str,filter:&str,country:&str,cfg:&ProviderC
 fn key(cfg:&ProviderConfig,name:&str)->Result<String,String>{cfg.keys.get(name).cloned().or_else(||std::env::var(name).ok()).filter(|s|!s.is_empty()).ok_or_else(||format!("{name} is not configured"))}
 fn language(country:&str)->String{crate::catalog::country_config::get(country).languages.first().cloned().unwrap_or_default()}
 fn parse_iso_duration(v:&str)->Option<u64>{let re=regex::Regex::new(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$").ok()?;let c=re.captures(v)?;Some(c.get(1).and_then(|m|m.as_str().parse::<u64>().ok()).unwrap_or(0)*3600+c.get(2).and_then(|m|m.as_str().parse::<u64>().ok()).unwrap_or(0)*60+c.get(3).and_then(|m|m.as_str().parse::<u64>().ok()).unwrap_or(0))}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn provider_ids_are_unique() {
+        let mut ids = std::collections::HashSet::new();
+        assert!(PROVIDERS.iter().all(|provider| ids.insert(provider.id)));
+    }
+
+    #[test]
+    fn regional_provider_availability_matches_source_contract() {
+        let provider = |id: &str| PROVIDERS.iter().find(|p| p.id == id).unwrap();
+        assert!(supports_country(provider("odysee"), "WORLD"));
+        assert!(!supports_country(provider("odysee"), "IN"));
+        assert!(supports_country(provider("niconico"), "JP"));
+        assert!(!supports_country(provider("niconico"), "IN"));
+        assert!(supports_country(provider("internet-archive"), "IN"));
+        assert!(!supports_country(provider("internet-archive"), "JP"));
+        assert!(supports_country(provider("youtube"), "IN"));
+    }
+
+    #[test]
+    fn provider_capabilities_are_explicit() {
+        let provider = |id: &str| PROVIDERS.iter().find(|p| p.id == id).unwrap();
+        assert!(provider("peertube").feeds.contains(&"live"));
+        assert!(provider("reddit-video").feeds.contains(&"shorts"));
+        assert!(!provider("twitch").search);
+        assert!(provider("vimeo").required_env.contains(&"VIMEO_ACCESS_TOKEN"));
+    }
+
+    #[test]
+    fn provider_status_includes_all_catalogued_providers() {
+        assert_eq!(status().len(), 13);
+        assert!(status().iter().any(|p| p.id == "odysee" && p.countries == serde_json::json!(["WORLD"])));
+    }
+}
