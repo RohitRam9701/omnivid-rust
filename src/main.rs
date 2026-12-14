@@ -189,7 +189,7 @@ async fn get_profile_providers(State(s):State<Arc<AppState>>,headers:HeaderMap,P
  let(pool,_)=match section_access(&s,&headers,id).await{Ok(v)=>v,Err(r)=>return r};
  let rows=match sqlx::query("SELECT provider_id,credentials_ciphertext,disabled FROM profile_provider_settings WHERE profile_id=$1").bind(id).fetch_all(&pool).await{Ok(v)=>v,Err(e)=>return api_error(StatusCode::INTERNAL_SERVER_ERROR,e.to_string())};
  let mut saved=HashMap::new();for r in rows{let pid:String=r.get("provider_id");let configured:bool=r.get::<Option<Vec<u8>>,_>("credentials_ciphertext").is_some();let disabled:bool=r.get("disabled");saved.insert(pid,(configured,disabled));}
- let result:Vec<_>=aggregator::provider_status().into_iter().map(|p|{let(configured,disabled)=saved.get(&p.id).copied().unwrap_or((false,false));serde_json::json!({"id":p.id,"name":p.name,"requiredEnv":p.required_env,"search":p.search,"feeds":p.feeds,"configured":configured||p.required_env.iter().all(|k|std::env::var(k).is_ok()),"disabled":disabled})}).collect();
+ let result:Vec<_>=aggregator::provider_status().into_iter().map(|p|{let(configured,disabled)=saved.get(&p.id).copied().unwrap_or((false,false));serde_json::json!({"id":p.id,"name":p.name,"requiredEnv":p.required_env,"search":p.search,"feeds":p.feeds,"countries":p.countries,"configured":configured||p.required_env.iter().all(|k|std::env::var(k).is_ok()),"disabled":disabled})}).collect();
  Json(serde_json::json!({"providers":result})).into_response()
 }
 async fn save_profile_provider(State(s):State<Arc<AppState>>,headers:HeaderMap,Path((id,provider_id)):Path<(Uuid,String)>,Json(b):Json<ProviderSettingsBody>)->axum::response::Response{
