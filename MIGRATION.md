@@ -39,12 +39,12 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Custom profile category CRUD | API and Leptos create/edit/delete UI implemented; nested subcategory/topic editor pending |
 | Account registration, login, sessions, profile creation, owner protection, profile switching/deletion and PIN controls | API and Leptos UI implemented; security/integration testing remains |
 | Per-profile encrypted provider credentials and provider enable/disable controls | API and Leptos settings UI implemented; saved values are never returned to the client |
-| Per-profile saved/watch-later/history/liked library and playlist CRUD/membership | API and Leptos UI implemented; clips pending |
+| Per-profile saved/watch-later/history/liked library and playlist CRUD/membership | API and Leptos UI implemented; clip API accepts validated source metadata and time ranges, UI pending |
 
 | Custom section CRUD API and Leptos editor | Implemented |
 | Channel CRUD and active-channel switching | API and Leptos UI implemented |
 | Custom platform CRUD | API and Leptos editor implemented; automatic search adapters for user-added platforms are not included |
-| Upload pipeline, captions, comments and clip creation | Pending |
+| Upload pipeline, captions and comments | Pending |\n| Clip metadata and time-range validation in profile library API | Implemented; Leptos clip creation/browsing UI pending |
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
 | Isolated Adult Mode setup, PIN lockout, session-scoped 30-minute unlock, disable/data deletion and adult library access checks | API and Leptos settings/browse UI implemented; independent age verification pending |\n| Missing runtime support tables for profile unlocks, PIN attempts, active channels, custom platforms and Adult Mode unlocks | Added in migration 0002; runtime migration still needs database-backed smoke testing |
