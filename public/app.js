@@ -1,1 +1,37 @@
-const countrySelect=document.querySelector('#country');const query=document.querySelector('#query');const grid=document.querySelector('#platforms');const count=document.querySelector('#count');const countryCount=document.querySelector('#country-count');let current=[];async function loadCountries(){const r=await fetch('/api/countries');const countries=await r.json();countryCount.textContent=countries.length;for(const c of countries){const o=document.createElement('option');o.value=c.code;o.textContent=`${c.name} (${c.code})`;countrySelect.append(o)}countrySelect.value='IN';await loadPlatforms()}async function loadPlatforms(){const code=countrySelect.value;const r=await fetch(`/api/platforms/${code}`);current=await r.json();render()}function render(){const q=query.value.trim().toLowerCase();const list=current.filter(x=>x.toLowerCase().includes(q));grid.replaceChildren();count.textContent=list.length;for(const name of list){const card=document.createElement('article');card.className='card';const title=document.createElement('strong');title.textContent=name;const hint=document.createElement('small');hint.textContent='Listed platform · official destination not yet verified';const tag=document.createElement('span');tag.className='tag';tag.textContent='DIRECTORY ENTRY';card.append(title,hint,tag);grid.append(card)}if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No platforms found for this country and search.';grid.append(empty)}}countrySelect.addEventListener('change',loadPlatforms);query.addEventListener('input',render);loadCountries().catch(e=>{grid.textContent=`Unable to load catalogue: ${e.message}`});
+const countrySelect=document.querySelector("#country");
+const query=document.querySelector("#query");
+const grid=document.querySelector("#platforms");
+const count=document.querySelector("#count");
+const countryCount=document.querySelector("#country-count");
+let current=[];
+async function loadCountries(){
+ const response=await fetch("/api/countries");
+ if(!response.ok) throw new Error("Country catalogue request failed");
+ const countries=await response.json();
+ countryCount.textContent=countries.length;
+ for(const country of countries){const option=document.createElement("option");option.value=country.code;option.textContent=`${country.name} (${country.code})`;countrySelect.append(option);}
+ countrySelect.value="IN";await loadPlatforms();
+}
+async function loadPlatforms(){
+ const response=await fetch(`/api/platforms/${encodeURIComponent(countrySelect.value)}`);
+ if(!response.ok) throw new Error("Platform catalogue request failed");
+ current=await response.json();render();
+}
+function render(){
+ const term=query.value.trim().toLowerCase();
+ const list=current.filter(item=>item.name.toLowerCase().includes(term)||item.description.toLowerCase().includes(term));
+ grid.replaceChildren();count.textContent=list.length;
+ for(const item of list){
+  const card=document.createElement("a");card.className="card";card.href=item.url;card.target="_blank";card.rel="noopener noreferrer";
+  const icon=document.createElement("span");icon.className="icon";icon.style.background=item.color;icon.textContent=item.icon;
+  const title=document.createElement("strong");title.textContent=item.name;
+  const description=document.createElement("small");description.textContent=item.description;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=item.access==="api"?"API IN ORIGINAL APP":item.access==="link"?"OFFICIAL WEBSITE":"FIND OFFICIAL SITE";
+  card.append(icon,title,description,tag);grid.append(card);
+ }
+ if(!list.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No platforms found for this country and search.";grid.append(empty);}
+}
+countrySelect.addEventListener("change",()=>loadPlatforms().catch(showError));
+query.addEventListener("input",render);
+function showError(error){grid.textContent=`Unable to load catalogue: ${error.message}`;}
+loadCountries().catch(showError);
