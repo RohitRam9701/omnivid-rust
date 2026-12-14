@@ -68,8 +68,8 @@ async fn delete_saved(entry_id:String)->Result<(),String>{
 fn load_feed(country:String,filter:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
     loading.set(true);error.set(String::new());
     spawn_local(async move{
-        let url=format!("/api/feed?filter={filter}&country={country}");
-        match get_json::<FeedResponse>(&url).await{
+        let body=serde_json::json!({"filter":filter,"country":country,"profileId":profile_id()});
+        match post_json::<FeedResponse,_>("/api/feed",&body).await{
             Ok(data)=>{items.set(data.items);sources.set(data.sources);if let Some(e)=data.error{error.set(e)}},
             Err(e)=>error.set(e)
         }
@@ -80,7 +80,7 @@ fn load_search(query:String,country:String,items:WriteSignal<Vec<MediaItem>>,sou
     if query.trim().len()<2{error.set("Enter at least two characters to search.".into());return;}
     loading.set(true);error.set(String::new());
     spawn_local(async move{
-        let body=serde_json::json!({"q":query,"country":country});
+        let body=serde_json::json!({"q":query,"country":country,"profileId":profile_id()});
         match post_json::<FeedResponse,_>("/api/search",&body).await{
             Ok(data)=>{items.set(data.items);sources.set(data.sources);if let Some(e)=data.error{error.set(e)}},
             Err(e)=>error.set(e)
