@@ -177,12 +177,12 @@ fn App()->impl IntoView{
                             }/>
                         </section>
                     </Show>
-                    <Show when=move || view.get()=="categories">
+                    <Show when=move || view.get()=="categories" fallback=|| ()>
                         <div class="section-head"><div><div class="eyebrow">"SUBJECT NAVIGATION"</div><h2>"Explore by category"</h2></div></div>
                         <div class="category-grid">
                             <For each=move || categories.get() key=|c|c.id.clone() children=move |category|{
                                 let c=category.clone();
-                                view!{<button class="category-card" on:click=move |_|set_selected_category.set(Some(c.clone()))><span>{category.icon.clone()}</span><strong>{category.name.clone()}</strong><small>{category.description.clone()}</small></button>}
+                                view!{<button class="category-card" style:border-color=category.color.clone() on:click=move |_|set_selected_category.set(Some(c.clone()))><span>{category.icon.clone()}</span><strong>{category.name.clone()}</strong><small>{category.description.clone()}</small></button>}
                             }/>
                         </div>
                         {move || selected_category.get().map(|category|view!{
@@ -198,9 +198,9 @@ fn App()->impl IntoView{
                             </section>
                         })}
                     </Show>
-                    <Show when=move || view.get()=="platforms">
+                    <Show when=move || view.get()=="platforms" fallback=|| ()>
                         <div class="section-head"><div><div class="eyebrow">"DIRECTORY"</div><h2>"Platforms by country"</h2></div></div>
-                        <div class="platform-grid"><For each=move || platforms.get() key=|p|p.id.clone() children=move |p|view!{<a class="platform-card" href=p.url target="_blank" rel="noopener noreferrer"><span class="platform-icon" style:background=p.color>{p.icon}</span><span><strong>{p.name}</strong><small>{p.access_note}</small></span></a>}/></div>
+                        <div class="platform-grid"><For each=move || platforms.get() key=|p|p.id.clone() children=move |p|view!{<a class="platform-card" href=p.url target="_blank" rel="noopener noreferrer"><span class="platform-icon" style:background=p.color>{p.icon}</span><span><strong>{p.name}</strong><small title=p.description>{p.access_note}</small></span></a>}/></div>
                     </Show>
                 </main>
             </div>
