@@ -4,14 +4,14 @@ Reference commit: a3e237faf6b7c579010c214b0cbc021b21fe3133
 
 | Capability | Rust target | Status |
 |---|---|---|
-| 195-country catalogue | Rust data model | Pending import |
-| Country-to-platform mapping | Rust data model | Pending import |
-| Platform directory UI | Leptos or server-rendered HTML | Pending |
+| 195-country catalogue | Rust data model | Ported; 195 entries imported |
+| Country-to-platform mapping | Rust data model | Ported; 195 country mappings imported |
+| Country directory UI | Axum + HTML/CSS + small browser JS | First milestone implemented |
 | Provider abstraction | Rust traits | Pending |
 | Concurrent provider fan-out | Tokio | Pending |
 | YouTube / Dailymotion / Vimeo | Official API adapters | Pending verification and credentials |
 | PeerTube / Reddit / other providers | Provider adapters | Pending policy and rate-limit review |
-| Unified search and ranking | Rust search service | Pending |
+| Search ranking | Rust search module | Initial tokenizer and relevance scoring foundation |
 | Unified player and embeds | Browser media + Rust-controlled UI | Pending; provider rules apply |
 | Categories and custom taxonomy | Rust domain model | Pending |
 | Family accounts and profiles | PostgreSQL + authorization | Pending |
