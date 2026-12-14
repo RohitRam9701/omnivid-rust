@@ -47,6 +47,10 @@ The Compose database password is for local development only. Set `POSTGRES_PASSW
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
 - `GET /api/me`
+- `POST /api/profiles`
+- `DELETE /api/profiles/{id}`
+- `PUT /api/profiles/{id}/pin`
+- `POST /api/profiles/{id}/unlock`
 
 Account endpoints require `DATABASE_URL`. Migrations run automatically on startup when a database URL is configured. Provider credentials are not committed; see `.env.example`.
 
