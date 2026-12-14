@@ -4,6 +4,7 @@ mod sections;
 mod channels;
 mod categories;
 mod adult_settings;
+mod custom_platforms;
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
@@ -200,6 +201,7 @@ fn App()->impl IntoView{
                     <button class=move || if view.get()=="manage:sections"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:sections".into())>"▣ "<span>"Custom sections"</span></button>
                     <button class=move || if view.get()=="manage:channels"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:channels".into())>"◉ "<span>"Channels"</span></button>
                     <button class=move || if view.get()=="manage:categories"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:categories".into())>"✦ "<span>"Custom categories"</span></button>
+                    <button class=move || if view.get()=="manage:platforms"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:platforms".into())>"▦ "<span>"Custom platforms"</span></button>
                     <button class=move || if view.get()=="manage:adult-settings"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:adult-settings".into())>"18+ "<span>"Adult Mode settings"</span></button>
                     <button class=move || if view.get()=="manage:ai"{"nav active"}else{"nav"} on:click=move |_|set_view.set("manage:ai".into())>"✧ "<span>"AI customization"</span></button>
                     <Show when=move || adult_enabled.get() fallback=|| ()>
@@ -290,6 +292,7 @@ fn App()->impl IntoView{
                         })}
                     </Show>
                     <Show when=move || view.get()=="manage:sections" fallback=|| ()><sections::SectionsPanel active_profile_id=active_profile_id/></Show>
+                    <Show when=move || view.get()=="manage:platforms" fallback=|| ()><custom_platforms::CustomPlatformsPanel active_profile_id=active_profile_id/></Show>
                     <Show when=move || view.get()=="manage:adult-settings" fallback=|| ()><adult_settings::AdultSettingsPanel active_profile_id=active_profile_id on_status_change=Callback::new(move |(enabled,unlocked)|{set_adult_enabled.set(enabled);set_adult_unlocked.set(unlocked);})/></Show>
                     <Show when=move || view.get()=="manage:categories" fallback=|| ()><categories::CategoriesPanel active_profile_id=active_profile_id/></Show>
                     <Show when=move || view.get()=="manage:channels" fallback=|| ()><channels::ChannelsPanel active_profile_id=active_profile_id/></Show>
