@@ -5,6 +5,7 @@ mod channels;
 mod categories;
 mod adult_settings;
 mod custom_platforms;
+mod playlists;
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
@@ -296,11 +297,12 @@ fn App()->impl IntoView{
                     <Show when=move || view.get()=="manage:adult-settings" fallback=|| ()><adult_settings::AdultSettingsPanel active_profile_id=active_profile_id on_status_change=Callback::new(move |(enabled,unlocked)|{set_adult_enabled.set(enabled);set_adult_unlocked.set(unlocked);})/></Show>
                     <Show when=move || view.get()=="manage:categories" fallback=|| ()><categories::CategoriesPanel active_profile_id=active_profile_id/></Show>
                     <Show when=move || view.get()=="manage:channels" fallback=|| ()><channels::ChannelsPanel active_profile_id=active_profile_id/></Show>
-                    <Show when=move || ["playlists","my-videos","clips","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
+                    <Show when=move || view.get()=="playlists" fallback=|| ()><playlists::PlaylistsPanel active_profile_id=active_profile_id on_play=Callback::new(move |item|set_selected.set(Some(item))) /></Show>
+                    <Show when=move || ["my-videos","clips","manage:ai"].contains(&view.get().as_str()) fallback=|| ()>
                         <section class="section-detail">
                             <div class="eyebrow">"FEATURE PORTING"</div>
-                            <h2>{move || match view.get().as_str(){"playlists"=>"Playlists","my-videos"=>"Your videos","clips"=>"Clips","manage:ai"=>"AI customization",_=>"Feature"}}</h2>
-                            <p>{move || match view.get().as_str(){"playlists"=>"Playlist creation and editing are not connected to the Rust library API yet.","my-videos"=>"Native video upload and storage-provider integration are not ported yet.","clips"=>"Clip creation and time-range editing are not ported yet.","manage:ai"=>"The discovery assistant and AI customization workflow are not ported yet.",_=>""}}</p>
+                            <h2>{move || match view.get().as_str(){"my-videos"=>"Your videos","clips"=>"Clips","manage:ai"=>"AI customization",_=>"Feature"}}</h2>
+                            <p>{move || match view.get().as_str(){"my-videos"=>"Native video upload and storage-provider integration are not ported yet.","clips"=>"Clip creation and time-range editing are not ported yet.","manage:ai"=>"The discovery assistant and AI customization workflow are not ported yet.",_=>""}}</p>
                         </section>
                     </Show>
                     <Show when=move || view.get()=="platforms" fallback=|| ()>
@@ -336,6 +338,7 @@ fn App()->impl IntoView{
                         <h2>{item.title.clone()}</h2>
                         {if let Some(url)=item.embed_url.clone(){view!{<iframe src=url title=item.title.clone() allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen=true></iframe>}.into_any()}else{view!{<p>{item.note.clone().unwrap_or_else(||"This source does not provide an embeddable player.".into())}</p><a class="primary" href=item.url.clone() target="_blank" rel="noopener noreferrer">"Watch on source platform ↗"</a>}.into_any()}}
                         <div class="player-actions">
+                            <playlists::AddToPlaylist item=item.clone() mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()} active_profile_id=active_profile_id/>
                             <button class="primary" on:click=move |_|{let value=item_for_save.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match save_video(value,&mode).await{Ok(_)=>"Saved to Watch later.".into(),Err(e)=>e});});}>"＋ Watch later"</button>
                             <button class="secondary" on:click=move |_|{let value=item_for_like.clone();let mode=if view.get()=="adult"{"adult".to_string()}else{"normal".to_string()};spawn_local(async move{set_notice.set(match like_video(value,&mode).await{Ok(_)=>"Added to Liked videos.".into(),Err(e)=>e});});}>"♡ Like"</button>
                         </div>
