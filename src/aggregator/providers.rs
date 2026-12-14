@@ -284,3 +284,40 @@ mod tests {
         assert!(status().iter().any(|p| p.id == "odysee" && p.countries == serde_json::json!(["WORLD"])));
     }
 }
+
+#[cfg(test)]
+mod bilibili_tests {
+    use super::*;
+
+    #[test]
+    fn extracts_wbi_key_from_asset_url() {
+        assert_eq!(bilibili_key_from_url("https://i0.hdslb.com/bfs/wbi/abc123.png"), "abc123");
+    }
+
+    #[test]
+    fn derives_a_32_character_mixin_key() {
+        let key=bilibili_mixin_key("0123456789abcdef0123456789abcdef","fedcba9876543210fedcba9876543210");
+        assert_eq!(key.len(),32);
+    }
+
+    #[test]
+    fn signs_sorted_wbi_parameters() {
+        let signed=bilibili_wbi_sign(&[("keyword","rust video".into()),("search_type","video".into())],"0123456789abcdef0123456789abcdef",1_700_000_000);
+        assert_eq!(signed.last().unwrap().0,"w_rid");
+        assert_eq!(signed.iter().find(|(k,_)|k=="wts").unwrap().1,"1700000000");
+        assert_eq!(signed.iter().find(|(k,_)|k=="w_rid").unwrap().1.len(),32);
+        assert!(signed.windows(2).take(signed.len()-2).all(|w|w[0].0<=w[1].0));
+    }
+
+    #[test]
+    fn maps_bilibili_popular_and_search_shapes() {
+        let popular=serde_json::json!({"bvid":"BV1x","title":"<em>Rust</em> video","owner":{"name":"Creator"},"stat":{"view":1200,"like":90},"duration":75,"pic":"//i.example/thumb.jpg","desc":"Description"});
+        let item=bilibili_item(&popular);
+        assert_eq!(item.title,"Rust video");
+        assert_eq!(item.creator,"Creator");
+        assert_eq!(item.views,Some(1200));
+        assert_eq!(item.likes,Some(90));
+        assert_eq!(item.duration_seconds,Some(75));
+        assert_eq!(item.thumbnail.as_deref(),Some("https://i.example/thumb.jpg"));
+    }
+}
