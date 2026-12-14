@@ -31,7 +31,7 @@ struct CategorySubcategory { id:String, name:String, topics:Vec<CategoryTopic> }
 struct CategorySubject { id:String, name:String, icon:String, color:String, description:String, subcategories:Vec<CategorySubcategory> }
 #[derive(Deserialize)]struct CategoryResponse{categories:Vec<CategorySubject>}
 #[derive(Clone,Debug,Deserialize)]#[serde(rename_all="camelCase")]struct AdultModeStatus{configured:bool,enabled:bool,unlocked:bool,locked:bool}
-#[derive(Clone,Debug,Deserialize)]#[serde(rename_all="camelCase")]struct AdultSite{id:String,name:String,url:String,#[serde(default)]categories:Vec<String>,#[serde(default)]kind:String,search_url:Option<String>}
+#[derive(Clone,Debug,Deserialize)]#[serde(rename_all="camelCase")]struct AdultSite{id:String,name:String,url:String,#[serde(default)]categories:Vec<String>,#[serde(default)]kind:String}
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
 struct PlatformEntry { id:String, name:String, url:String, icon:String, color:String, description:String, access:String, access_note:String }
@@ -146,7 +146,7 @@ fn App()->impl IntoView{
         });
     });
 
-    Effect::new(move |_|{if let Some(profile)=profile_id(){spawn_local(async move{match get_json::<AdultModeStatus>(&format!("/api/profiles/{profile}/adult-mode")).await{Ok(status)=>{set_adult_enabled.set(status.enabled);set_adult_unlocked.set(status.unlocked);if status.enabled&&status.unlocked{load_adult_assets(set_adult_sites,set_adult_categories,set_error)}},Err(e)=>set_error.set(e)}});}});
+    Effect::new(move |_|{if let Some(profile)=profile_id(){spawn_local(async move{match get_json::<AdultModeStatus>(&format!("/api/profiles/{profile}/adult-mode")).await{Ok(status)=>{set_adult_enabled.set(status.configured&&status.enabled);set_adult_unlocked.set(status.unlocked);if status.locked{set_error.set("Adult Mode is temporarily locked after failed PIN attempts.".into())}if status.enabled&&status.unlocked{load_adult_assets(set_adult_sites,set_adult_categories,set_error)}},Err(e)=>set_error.set(e)}});}});
 
     view!{
         <div class="app">
@@ -225,7 +225,7 @@ fn App()->impl IntoView{
                         <section class="adult-mode-content">
                             <div class="adult-banner"><div><div class="eyebrow">"PROFILE-ISOLATED CONTENT"</div><h2>"Adult Mode"</h2><p>"Separate adult catalogue and feed. Access is controlled by this profile's Adult Mode PIN and session unlock."</p></div><span>"18+"</span></div>
                             <div class="section-head"><div><div class="eyebrow">"CURATED SOURCES"</div><h2>"Adult platforms"</h2></div><div class="result-meta">{move || format!("{} listed",adult_sites.get().len())}</div></div>
-                            <div class="adult-site-grid"><For each=move || adult_sites.get() key=|s|s.id.clone() children=move |site|view!{<a class="adult-site-card" href=site.url.clone() target="_blank" rel="noopener noreferrer"><strong>{site.name.clone()}</strong><small>{if site.kind=="video"{"Scraper-backed source"}else{"External site"}}</small></a>}/></div>
+                            <div class="adult-site-grid"><For each=move || adult_sites.get() key=|s|s.id.clone() children=move |site|view!{<a class="adult-site-card" href=site.url.clone() target="_blank" rel="noopener noreferrer"><strong>{site.name.clone()}</strong><small>{if site.kind=="video"{"Scraper-backed source"}else{"External site"}}{" · "}{site.categories.join(", ")}</small></a>}/></div>
                             <div class="section-head"><div><div class="eyebrow">"ADULT TAXONOMY"</div><h2>"Browse categories"</h2></div></div>
                             <div class="category-grid"><For each=move || adult_categories.get() key=|c|c.id.clone() children=move |category|{let cat=category.clone();view!{<button class="category-card" style:border-color=category.color.clone() on:click=move |_|set_selected_category.set(Some(cat.clone()))><span>{category.icon.clone()}</span><strong>{category.name.clone()}</strong><small>{category.description.clone()}</small></button>}}/></div>
                             {move || selected_category.get().map(|category|view!{<section class="category-detail"><h3>{category.name.clone()}</h3><For each=move || category.subcategories.clone() key=|s|s.id.clone() children=move |sub|view!{<div class="topic-group"><h4>{sub.name.clone()}</h4><For each=move || sub.topics.clone() key=|t|t.name.clone() children=move |topic|{let terms=topic.sub_related_terms.clone();let name=topic.name.clone();view!{<button class="topic-chip" title=terms.join(", ") on:click=move |_|{let q=std::iter::once(name.clone()).chain(terms.clone()).collect::<Vec<_>>().join(" ");set_query.set(q.clone());load_adult_search(q,country.get(),set_items,set_sources,set_loading,set_error)}>{topic.name.clone()}</button>}}/></div>}/></section>})}
