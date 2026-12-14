@@ -9,7 +9,8 @@ use uuid::Uuid;
 pub struct SessionUser{pub id:Uuid,pub email:String}
 
 fn hex(bytes:&[u8])->String{const HEX:&[u8;16]=b"0123456789abcdef";let mut out=String::with_capacity(bytes.len()*2);for b in bytes{out.push(HEX[(b>>4)as usize]as char);out.push(HEX[(b&15)as usize]as char);}out}
-fn new_token()->(String,Vec<u8>){let mut bytes=[0u8;32];OsRng.fill_bytes(&mut bytes);let token=hex(&bytes);let hash=Sha256::digest(token.as_bytes()).to_vec();(token,hash)}
+pub fn token_hash(token:&str)->Vec<u8>{Sha256::digest(token.as_bytes()).to_vec()}
+fn new_token()->(String,Vec<u8>){let mut bytes=[0u8;32];OsRng.fill_bytes(&mut bytes);let token=hex(&bytes);let hash=token_hash(&token);(token,hash)}
 async fn create_session(pool:&PgPool,user_id:Uuid)->Result<String,String>{let(token,hash)=new_token();let expires=Utc::now()+Duration::days(30);sqlx::query("INSERT INTO sessions(account_id,token_hash,expires_at) VALUES($1,$2,$3)").bind(user_id).bind(hash).bind(expires).execute(pool).await.map_err(|e|e.to_string())?;Ok(token)}
 
 pub async fn register(pool:&PgPool,email:&str,password:&str)->Result<(String,SessionUser),String>{
@@ -32,4 +33,4 @@ pub async fn current_user(pool:&PgPool,token:&str)->Option<SessionUser>{
  let row=sqlx::query("SELECT a.id,a.email FROM sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=$1 AND s.expires_at>now()").bind(hash).fetch_optional(pool).await.ok()??;
  Some(SessionUser{id:row.try_get("id").ok()?,email:row.try_get("email").ok()?})
 }
-pub async fn logout(pool:&PgPool,token:&str){if token.len()==64{let hash=Sha256::digest(token.as_bytes()).to_vec();let _=sqlx::query("DELETE FROM sessions WHERE token_hash=$1").bind(hash).execute(pool).await;}}
+pub async fn logout(pool:&PgPool,token:&str){if token.len()==64{let hash=token_hash(token);let _=sqlx::query("DELETE FROM profile_unlocks WHERE session_token_hash=$1").bind(&hash).execute(pool).await;let _=sqlx::query("DELETE FROM sessions WHERE token_hash=$1").bind(hash).execute(pool).await;}}
