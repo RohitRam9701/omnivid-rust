@@ -372,3 +372,28 @@ mod bilibili_tests {
         assert_eq!(item.thumbnail.as_deref(),Some("https://i.example/thumb.jpg"));
     }
 }
+
+#[cfg(test)]
+mod dailymotion_tests {
+    use super::*;
+
+    #[test]
+    fn uses_the_public_default_dailymotion_player_id() {
+        let config=ProviderConfig::default();
+        assert_eq!(dailymotion_embed_url("video123",&config),"https://geo.dailymotion.com/player/x8lr5.html?video=video123");
+    }
+
+    #[test]
+    fn uses_a_profile_specific_dailymotion_player_id() {
+        let mut config=ProviderConfig::default();
+        config.keys.insert("DAILYMOTION_PLAYER_ID".into(),"custom-player".into());
+        assert_eq!(dailymotion_embed_url("video123",&config),"https://geo.dailymotion.com/player/custom-player.html?video=video123");
+    }
+
+    #[test]
+    fn exposes_dailymotion_player_id_as_optional_configuration() {
+        let dailymotion=status().into_iter().find(|p|p.id=="dailymotion").unwrap();
+        assert!(dailymotion.required_env.is_empty());
+        assert!(dailymotion.optional_env.contains(&"DAILYMOTION_PLAYER_ID".to_string()));
+    }
+}
