@@ -27,9 +27,12 @@ The Compose database password is for local development only. Set `POSTGRES_PASSW
 - Original country directory: 195 countries, 195 country mappings and 47 platform metadata entries.
 - Original 26 built-in categories with subcategories, topics and sub-related terms.
 - Unified media contract, source-level status/error isolation and relevance ranking.
-- Initial adapters: YouTube (search, trending, latest, popular, Shorts-filtered and live feeds), Dailymotion, Reddit, PeerTube, Internet Archive, Vimeo search, Twitch live streams and Bilibili search/trending.
-- Responsive discovery UI with feed filters, cross-provider search, category navigation, platform directory and embed/external playback.
-- PostgreSQL schema for accounts, sessions, profiles, provider settings, custom categories/sections, channels, library, uploads, storage configuration and Adult Mode state.
+- Thirteen registered video providers: YouTube, Dailymotion, PeerTube, Vimeo, Internet Archive, Twitch, Reddit, Odysee, Bilibili, Niconico, TikTok, Instagram Reels and X.
+- Provider-specific search/feed support, required credential metadata, per-provider failure isolation, country restrictions and source status reporting. Several integrations use unofficial public endpoints and are best-effort, especially TikTok and Instagram.
+- Initial feed coverage includes YouTube (trending, latest, popular, Shorts-filtered and live), Dailymotion, PeerTube (including live), Vimeo, Internet Archive, Reddit (including Shorts), Odysee, Niconico, TikTok, Instagram Reels, X latest videos, Twitch live streams and Bilibili trending. Provider search is implemented separately where the source supports it.
+- Responsive Leptos discovery UI with feed filters, cross-provider search, category navigation, country platform directory, saved-video library and embed/external playback.
+- PostgreSQL schema and APIs for accounts, sessions, profiles, provider settings, custom categories/sections, channels, saved-video library, and isolated Adult Mode state.
+- Adult Mode catalogue imports 99 listed sites, 7 category groups and scraper adapters for the 11 source entries marked as video providers.
 - Argon2 password hashing, SHA-256 session-token hashes, HttpOnly session cookies and XChaCha20-Poly1305 credential encryption primitives.
 
 ## UI and API
@@ -78,6 +81,6 @@ For profile-scoped provider credentials, configure `OMNIVID_CREDENTIALS_KEY` as 
 
 ## Port status
 
-This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the Leptos UI is an initial parallel implementation, not yet a full replacement. Remaining work includes provider coverage, category/section editors, full library and profile controls, uploads and storage adapters, the discovery assistant, Adult Mode UI and desktop support.
+This is an active rewrite, not yet a feature-complete clone. Provider integrations and account foundations are underway; the Leptos UI is an initial parallel implementation, not yet a full replacement. Remaining work includes end-to-end verification of all provider endpoints, provider credential test UI, complete profile/category/section/channel editors, full library entry types, upload and storage adapters, discovery assistant, complete Adult Mode management UI, and desktop support.
 
 See [MIGRATION.md](MIGRATION.md) and [BENCHMARKS.md](BENCHMARKS.md).

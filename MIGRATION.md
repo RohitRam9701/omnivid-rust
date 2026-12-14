@@ -28,13 +28,13 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Reddit public JSON search and video feeds | Initial implementation |
 | PeerTube multi-instance search and feeds | Initial implementation |
 | Internet Archive search and feeds | Initial implementation |
-| Vimeo search | Initial implementation |
+| Vimeo search and trending/latest/popular feeds | Initial implementation |
 | Twitch live streams (OAuth client credentials) | Initial implementation |
 | Bilibili search and trending | Initial implementation |
-| Niconico, Odysee, TikTok, Instagram, X | Pending |
+| Niconico, Odysee, TikTok, Instagram Reels and X | Initial adapters implemented; external endpoint reliability and parity tests pending |
 | Provider test-connection and full settings parity | Pending |
-| Full country-aware behavior and language/subreddit mapping | Pending |
-| Unified player and provider-specific fallbacks | Basic embed/external player implemented |
+| Country-aware provider availability, language/subreddit/archive mapping | Initial source-compatible restrictions and mappings imported; only selected countries have explicit language/subreddit/archive overrides |
+| Unified player and provider-specific fallbacks | Basic embed/external player implemented; hidden-browser proxy intentionally not ported because arbitrary URL proxying introduces SSRF and security risks |
 | Original 26-category taxonomy and topic/sub-related-term model | Imported and exposed in Leptos UI |
 | Custom profile category CRUD | Initial implementation; category editor UI pending |
 | Account registration, login, sessions, profile creation, owner protection and profile PIN APIs | Initial implementation |
@@ -46,8 +46,14 @@ Reference: [original OmniVid](https://github.com/RohitRam9701/v0-video-platform-
 | Local / Telegram / WebDAV storage adapters | Pending |
 | AI customization and discovery agent | Pending |
 | Isolated Adult Mode setup, PIN lockout, session-scoped 15-minute unlock and adult library access checks | Initial API implementation; UI and independent age verification pending |
-| Leptos 0.8 + WASM discovery UI | Initial parallel UI at `/rust-ui/`; full feature parity and shell replacement pending |
+| Leptos 0.8 + WASM discovery UI | Initial parallel UI at `/rust-ui/`; feed/search, categories, directory, saved videos and Adult Mode browsing exist; full feature parity and shell replacement pending |
 | Tauri desktop app | Later milestone |
+
+## Latest verification
+
+- Server tests and strict Clippy passed on commit `faeade7559eb33d8a9952c73f92713e94433b81499ddc9e0e893fc9818994c27`.
+- The Leptos WASM build was still running at the time this ledger was updated; verify the latest GitHub Actions run before treating the complete CI pipeline as green.
+- Provider registry/country-capability tests have been added after that commit and are awaiting CI.
 
 ## Porting rules
 1. Match source behavior before redesigning.
