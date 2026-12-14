@@ -1,6 +1,7 @@
 use gloo_net::http::Request;
 use leptos::{mount::mount_to_body, prelude::*, task::spawn_local};
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
@@ -19,6 +20,8 @@ struct MediaItem {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all="camelCase")]
 struct FeedResponse { items:Vec<MediaItem>, sources:Vec<SourceStatus>, #[serde(default)] error:Option<String> }
+#[derive(Clone,Debug,Deserialize)]#[serde(rename_all="camelCase")]struct LibraryEntry{id:String,payload:MediaItem}
+#[derive(Deserialize)]struct LibraryResponse{entries:Vec<LibraryEntry>}
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 #[serde(rename_all="camelCase")]
 struct CategoryTopic { name:String, sub_related_terms:Vec<String> }
@@ -50,6 +53,17 @@ fn duration(value:Option<u64>)->String{
     if s>=3600{format!("{}:{:02}:{:02}",s/3600,(s%3600)/60,s%60)}else{format!("{}:{:02}",s/60,s%60)}
 }
 fn open_player(item:MediaItem,selected:WriteSignal<Option<MediaItem>>){selected.set(Some(item));}
+
+fn load_library(items:WriteSignal<Vec<MediaItem>>,entry_ids:WriteSignal<HashMap<String,String>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
+ let Some(profile)=profile_id()else{error.set("Choose a profile in the Profiles menu first.".into());return};
+ loading.set(true);error.set(String::new());
+ spawn_local(async move{match get_json::<LibraryResponse>(&format!("/api/profiles/{profile}/library?type=saved")).await{Ok(data)=>{let mut ids=HashMap::new();let mut videos=Vec::new();for entry in data.entries{ids.insert(entry.payload.id.clone(),entry.id);videos.push(entry.payload);}entry_ids.set(ids);items.set(videos)},Err(e)=>error.set(e)}loading.set(false);});
+}
+async fn delete_saved(entry_id:String)->Result<(),String>{
+ let profile=profile_id().ok_or("Choose a profile first.")?;
+ let response=Request::delete(&format!("/api/profiles/{profile}/library/{entry_id}")).send().await.map_err(|e|e.to_string())?;
+ if response.ok(){Ok(())}else{Err(format!("Remove failed: HTTP {}",response.status()))}
+}
 
 fn load_feed(country:String,filter:String,items:WriteSignal<Vec<MediaItem>>,sources:WriteSignal<Vec<SourceStatus>>,loading:WriteSignal<bool>,error:WriteSignal<String>){
     loading.set(true);error.set(String::new());
@@ -98,10 +112,11 @@ fn App()->impl IntoView{
     let (loading,set_loading)=signal(false);
     let (error,set_error)=signal(String::new());
     let (notice,set_notice)=signal(String::new());
+    let (entry_ids,set_entry_ids)=signal(HashMap::<String,String>::new());
     let (view,set_view)=signal("browse".to_string());
 
-    let c1=country;let f1=filter;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;
-    Effect::new(move |_|{load_feed(c1.get(),f1.get(),i1,s1,l1,e1);});
+    let c1=country;let f1=filter;let q1=query;let v1=view;let i1=set_items;let s1=set_sources;let l1=set_loading;let e1=set_error;let ids1=set_entry_ids;
+    Effect::new(move |_|{match v1.get().as_str(){"browse"=>load_feed(c1.get(),f1.get(),i1,s1,l1,e1),"search"=>{let q=q1.get_untracked();if q.trim().len()>=2{load_search(q,c1.get(),i1,s1,l1,e1)}}, "library"=>load_library(i1,ids1,l1,e1),_=>{}}});
     Effect::new(move |_|{
         spawn_local(async move{
             match get_json::<Vec<Country>>("/api/countries").await{Ok(v)=>set_countries.set(v),Err(e)=>set_error.set(e)}
@@ -169,7 +184,7 @@ fn App()->impl IntoView{
                                             <div class="video-creator">{item.creator.clone()}</div>
                                             <div class="video-meta"><span>{if item.is_live{format!("LIVE · {} watching",item.viewers.unwrap_or(0))}else{format!("{} views",item.views.unwrap_or(0))}}</span><span>{duration(item.duration_seconds)}</span></div><div class="video-meta"><span>{item.likes.map(|v|format!("{v} likes")).unwrap_or_default()}</span><span>{item.published_at.clone().unwrap_or_default()}</span></div><div class="platform-tag">{item.kind.to_uppercase()}</div>
                                             <div class="platform-tag">{item.platform_id.to_uppercase()}</div>
-                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let n=notice;spawn_local(async move{n.set(match save_video(v).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});});}>"＋ Save"</button>
+                                            <button class="save-btn" on:click=move |_|{let v=item_for_save.clone();let item_id=v.id.clone();let n=notice;let current_view=view;let ids=entry_ids;let all_items=set_items;let all_ids=set_entry_ids;let load_error=set_error;let load_state=set_loading;spawn_local(async move{if current_view.get_untracked()=="library"{if let Some(id)=ids.get_untracked().get(&item_id).cloned(){n.set(match delete_saved(id).await{Ok(_)=>"Removed from your library.".into(),Err(e)=>e});load_library(all_items,all_ids,load_state,load_error);}}else{n.set(match save_video(v).await{Ok(_)=>"Saved to profile library.".into(),Err(e)=>e});}});}>{move || if view.get()=="library"{"Remove"}else{"＋ Save"}}</button>
                                         </div>
                                         <button class="card-open" aria-label="Play video" on:click=move |_|open_player(item_for_player.clone(),set_selected)></button>
                                     </article>
