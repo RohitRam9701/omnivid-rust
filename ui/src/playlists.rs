@@ -122,7 +122,7 @@ pub fn PlaylistsPanel(active_profile_id:ReadSignal<Option<String>>,on_play:Callb
   <section class="section-detail playlists-panel">
    <div class="eyebrow">"PERSONAL COLLECTION"</div><h2>"Playlists"</h2>
    <p>"Create profile-specific playlists and add videos from the player. Playlists are stored separately for normal and Adult Mode."</p>
-   <label class="mode-select">"Library space"<select prop:value=move || mode.get() on:change=move |ev|{set_mode.set(event_target_value(&ev));set_open_playlist(None);}><option value="normal">"Normal"</option><option value="adult">"Adult Mode"</option></select></label>
+   <label class="mode-select">"Library space"<select prop:value=move || mode.get() on:change=move |ev|{set_mode.set(event_target_value(&ev));set_open_playlist.set(None);}><option value="normal">"Normal"</option><option value="adult">"Adult Mode"</option></select></label>
    <div class="playlist-create"><input placeholder="New playlist name" maxlength="80" prop:value=move || name.get() on:input=move |ev|set_name.set(event_target_value(&ev))/><button class="primary" disabled=move || busy.get() on:click=create>"＋ Create"</button></div>
    <div class="playlist-list">
     <Show when=move || playlists.get().is_empty() fallback=|| ()><p class="setting-note">"No playlists yet. Create one above."</p></Show>
@@ -133,7 +133,7 @@ pub fn PlaylistsPanel(active_profile_id:ReadSignal<Option<String>>,on_play:Callb
    </div>
    <Show when=move || open_playlist.get().is_some() fallback=|| ()>
     <div class="playlist-detail">
-     <div class="playlist-detail-head"><strong>{move || open_playlist.get().map(|p|p.payload.name).unwrap_or_default()}</strong><button class="secondary" on:click=move |_|set_open_playlist(None)>"Close"</button></div>
+     <div class="playlist-detail-head"><strong>{move || open_playlist.get().map(|p|p.payload.name).unwrap_or_default()}</strong><button class="secondary" on:click=move |_|set_open_playlist.set(None)>"Close"</button></div>
      <Show when=move || loading_detail.get() fallback=|| ()><p class="setting-note">"Loading playlist videos…"</p></Show>
      <For each=move || open_playlist.get().map(|p|p.payload.video_ids).unwrap_or_default() key=|id|id.clone() children=move |video_id|{
       let id_for_remove=video_id.clone();
