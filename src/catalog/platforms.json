@@ -1,0 +1,472 @@
+[
+  {
+    "id": "prism",
+    "name": "Prism",
+    "url": "https://prism.omnvid.local",
+    "icon": "PR",
+    "color": "#7C3AED",
+    "description": "Your own uploaded videos — the in-app Prism platform for normal-mode content.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "jiohotstar",
+    "name": "JioHotstar",
+    "url": "https://www.jiohotstar.com",
+    "icon": "JH",
+    "color": "#1F80E0",
+    "description": "Indian movies, series and live sports streaming.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "zee5",
+    "name": "ZEE5",
+    "url": "https://www.zee5.com",
+    "icon": "Z5",
+    "color": "#8230C6",
+    "description": "Indian movies, shows and original series.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "sonyliv",
+    "name": "SonyLIV",
+    "url": "https://www.sonyliv.com",
+    "icon": "SL",
+    "color": "#E0301E",
+    "description": "Indian entertainment, sports and news streaming.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "moj",
+    "name": "Moj",
+    "url": "https://mojapp.in",
+    "icon": "MJ",
+    "color": "#FF4F00",
+    "description": "Short-form videos in Indian languages.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "josh",
+    "name": "Josh",
+    "url": "https://joshapp.com",
+    "icon": "JS",
+    "color": "#FF2D55",
+    "description": "Short vertical videos from Indian creators.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "chingari",
+    "name": "Chingari",
+    "url": "https://chingari.io",
+    "icon": "CH",
+    "color": "#7C3AED",
+    "description": "Short videos and a regional creator community.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "sharechat",
+    "name": "ShareChat",
+    "url": "https://sharechat.com",
+    "icon": "SC",
+    "color": "#E73C52",
+    "description": "Regional-language social video feed.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "url": "https://www.youtube.com",
+    "icon": "YT",
+    "color": "#FF0000",
+    "description": "Videos, Shorts and live streams from YouTube.",
+    "access": "api",
+    "accessNote": "YouTube Data API v3. Needs YOUTUBE_API_KEY. Regional feeds use YouTube region codes."
+  },
+  {
+    "id": "dailymotion",
+    "name": "Dailymotion",
+    "url": "https://www.dailymotion.com",
+    "icon": "DM",
+    "color": "#0066DC",
+    "description": "Public video platform with country-level trending.",
+    "access": "api",
+    "accessNote": "Dailymotion public Data API. No key needed. Country filter applied to feeds."
+  },
+  {
+    "id": "vimeo",
+    "name": "Vimeo",
+    "url": "https://vimeo.com",
+    "icon": "VM",
+    "color": "#1AB7EA",
+    "description": "Creator-focused video hosting and staff picks.",
+    "access": "api",
+    "accessNote": "Vimeo API. Needs VIMEO_ACCESS_TOKEN. The API has no country filter, so regional feeds use keyword search."
+  },
+  {
+    "id": "peertube",
+    "name": "PeerTube",
+    "url": "https://joinpeertube.org",
+    "icon": "PT",
+    "color": "#F2690D",
+    "description": "Federated, open-source video network with many independent instances.",
+    "access": "api",
+    "accessNote": "PeerTube REST API across several public instances. No key needed. Language filter applied."
+  },
+  {
+    "id": "internet-archive",
+    "name": "Internet Archive",
+    "url": "https://archive.org/details/movies",
+    "icon": "IA",
+    "color": "#5C6F7B",
+    "description": "Free public-domain and archival films, including Indian-language titles.",
+    "access": "api",
+    "accessNote": "Internet Archive advanced search. No key needed. India feed covers Indian-language films."
+  },
+  {
+    "id": "odysee",
+    "name": "Odysee",
+    "url": "https://odysee.com",
+    "icon": "OD",
+    "color": "#EF1A6C",
+    "description": "Decentralized video platform on the LBRY network.",
+    "access": "api",
+    "accessNote": "Odysee claim search. No key needed. Worldwide feed only."
+  },
+  {
+    "id": "reddit-video",
+    "name": "Reddit",
+    "url": "https://www.reddit.com/r/videos",
+    "icon": "RD",
+    "color": "#FF4500",
+    "description": "Video posts from Reddit communities.",
+    "access": "api",
+    "accessNote": "Reddit video posts. No key needed: uses Reddit's public JSON when no OAuth keys are set; OAuth (REDDIT_CLIENT_ID/SECRET) is used when configured for higher rate limits."
+  },
+  {
+    "id": "amazon-prime-video",
+    "name": "Amazon Prime Video",
+    "url": "https://www.primevideo.com",
+    "icon": "AV",
+    "color": "#00A8E1",
+    "description": "Amazon's subscription streaming service with films, series and live channels.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "rumble",
+    "name": "Rumble",
+    "url": "https://rumble.com",
+    "icon": "RB",
+    "color": "#85C742",
+    "description": "Video platform for news, commentary and creators.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "bitchute",
+    "name": "BitChute",
+    "url": "https://www.bitchute.com",
+    "icon": "BC",
+    "color": "#EE6E1D",
+    "description": "Creator video platform.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "nebula",
+    "name": "Nebula",
+    "url": "https://nebula.tv",
+    "icon": "NB",
+    "color": "#4B3EFF",
+    "description": "Creator-owned video streaming service.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "crunchyroll",
+    "name": "Crunchyroll",
+    "url": "https://www.crunchyroll.com",
+    "icon": "CR",
+    "color": "#F47521",
+    "description": "Anime and Asian drama streaming.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "linkedin-video",
+    "name": "LinkedIn Video",
+    "url": "https://www.linkedin.com/feed/",
+    "icon": "LI",
+    "color": "#0A66C2",
+    "description": "Professional video posts and live events.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "facebook-watch",
+    "name": "Facebook Watch",
+    "url": "https://www.facebook.com/watch/",
+    "icon": "FW",
+    "color": "#1877F2",
+    "description": "Long-form and live video on Facebook.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "facebook-reels",
+    "name": "Facebook Reels",
+    "url": "https://www.facebook.com/reel/",
+    "icon": "FR",
+    "color": "#1877F2",
+    "description": "Vertical short videos on Facebook.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "instagram-reels",
+    "name": "Instagram Reels",
+    "url": "https://www.instagram.com/reels/",
+    "icon": "IG",
+    "color": "#E1306C",
+    "description": "Vertical short videos on Instagram.",
+    "access": "api",
+    "accessNote": "Instagram Reels via Instagram's internal web_profile_info endpoint (popular accounts' public reels). No key needed. Unofficial; may change without notice."
+  },
+  {
+    "id": "tiktok",
+    "name": "TikTok",
+    "url": "https://www.tiktok.com",
+    "icon": "TT",
+    "color": "#010101",
+    "description": "Short-form video platform for creators worldwide.",
+    "access": "api",
+    "accessNote": "TikTok trending via TikTok Creative Center's public Top Contents endpoint. No key needed. Unofficial; may change without notice."
+  },
+  {
+    "id": "snapchat-spotlight",
+    "name": "Snapchat Spotlight",
+    "url": "https://www.snapchat.com/spotlight",
+    "icon": "SS",
+    "color": "#FFFC00",
+    "description": "Public short videos from Snapchat.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "pinterest-video",
+    "name": "Pinterest Video",
+    "url": "https://www.pinterest.com/videos/",
+    "icon": "PV",
+    "color": "#E60023",
+    "description": "Video pins and idea clips.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "twitch",
+    "name": "Twitch",
+    "url": "https://www.twitch.tv",
+    "icon": "TV",
+    "color": "#9146FF",
+    "description": "Live game, music and talk streams.",
+    "access": "api",
+    "accessNote": "Twitch Helix API. Needs TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET. Live streams filtered by language."
+  },
+  {
+    "id": "kick",
+    "name": "Kick",
+    "url": "https://kick.com",
+    "icon": "KK",
+    "color": "#53FC18",
+    "description": "Live streaming platform for gaming and talk.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "afreecatv",
+    "name": "AfreecaTV",
+    "url": "https://www.afreecatv.com",
+    "icon": "AF",
+    "color": "#1A8BFF",
+    "description": "Live broadcasting from Korean creators.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "bigo-live",
+    "name": "BIGO LIVE",
+    "url": "https://www.bigo.tv",
+    "icon": "BG",
+    "color": "#F7B500",
+    "description": "Live video streaming app.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "bilibili",
+    "name": "Bilibili",
+    "url": "https://www.bilibili.com",
+    "icon": "BL",
+    "color": "#00A1D6",
+    "description": "Chinese video platform with an official worldwide ranking.",
+    "access": "api",
+    "accessNote": "Bilibili public ranking API. No key needed. Worldwide ranking, mostly Chinese-language."
+  },
+  {
+    "id": "niconico",
+    "name": "Niconico",
+    "url": "https://www.nicovideo.jp",
+    "icon": "NC",
+    "color": "#252525",
+    "description": "Japanese video platform with timed comments.",
+    "access": "api",
+    "accessNote": "Niconico Snapshot Search API. No key needed. Popular feed via keyword-less view-count search. May be blocked on some networks."
+  },
+  {
+    "id": "douyin",
+    "name": "Douyin",
+    "url": "https://www.douyin.com",
+    "icon": "DY",
+    "color": "#161823",
+    "description": "China's short-video app and TikTok's sister app.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "kuaishou",
+    "name": "Kuaishou",
+    "url": "https://www.kuaishou.com",
+    "icon": "KS",
+    "color": "#FF5000",
+    "description": "Short videos and live streaming.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "kwai",
+    "name": "Kwai",
+    "url": "https://www.kwai.com",
+    "icon": "KW",
+    "color": "#FF7A00",
+    "description": "International short-video app from Kuaishou.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "likee",
+    "name": "Likee",
+    "url": "https://likee.video",
+    "icon": "LK",
+    "color": "#FF4DA6",
+    "description": "Short-form video and creator app.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "youku",
+    "name": "Youku",
+    "url": "https://www.youku.com",
+    "icon": "YK",
+    "color": "#1E9DFF",
+    "description": "Chinese long-form video platform.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "iqiyi",
+    "name": "iQIYI",
+    "url": "https://www.iq.com",
+    "icon": "IQ",
+    "color": "#00BE06",
+    "description": "Chinese streaming service for series and films.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "tencent-video",
+    "name": "Tencent Video",
+    "url": "https://v.qq.com",
+    "icon": "TX",
+    "color": "#FF6600",
+    "description": "Tencent's long-form video streaming service.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "naver-tv",
+    "name": "Naver TV",
+    "url": "https://tv.naver.com",
+    "icon": "NV",
+    "color": "#03C75A",
+    "description": "Korean video, clips and live content on Naver.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "vidio",
+    "name": "Vidio",
+    "url": "https://www.vidio.com",
+    "icon": "VD",
+    "color": "#E4002B",
+    "description": "Indonesian streaming service for shows and sports.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "globoplay",
+    "name": "Globoplay",
+    "url": "https://globoplay.globo.com",
+    "icon": "GP",
+    "color": "#E50A1F",
+    "description": "Brazilian streaming service for TV channels and shows.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "x-video",
+    "name": "X (Twitter) Video",
+    "url": "https://x.com/explore/tabs/videos",
+    "icon": "X",
+    "color": "#010101",
+    "description": "Video posts on X.",
+    "access": "api",
+    "accessNote": "X API v2 search. Needs X_BEARER_TOKEN. Only the latest feed is available via the search API."
+  },
+  {
+    "id": "vk-video",
+    "name": "VK Video",
+    "url": "https://vk.com/video",
+    "icon": "VK",
+    "color": "#0077FF",
+    "description": "Russian video platform owned by VK.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "rutube",
+    "name": "Rutube",
+    "url": "https://rutube.ru",
+    "icon": "RT",
+    "color": "#00A3FF",
+    "description": "Russian video-sharing platform.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  },
+  {
+    "id": "shahid",
+    "name": "Shahid",
+    "url": "https://shahid.mbc.net",
+    "icon": "SH",
+    "color": "#6B1F7C",
+    "description": "Arabic streaming service for series and films.",
+    "access": "link",
+    "accessNote": "Opens on the platform website."
+  }
+]
